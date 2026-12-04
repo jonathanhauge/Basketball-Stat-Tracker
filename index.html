@@ -188,7 +188,7 @@ body.bench::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area
 .bench .p .nm{grid-area:nm}
 .bench .p .dots{grid-area:dots}
 .bench .roster .h small{display:none}
-.bench .tiles{grid-template-columns:repeat(3,1fr)}
+.bench .tiles{grid-template-columns:repeat(4,1fr)}
 .bench .tile.O{order:1}.bench .tile.D{order:2}
 .tagstrip{margin-top:10px;border:2px solid var(--navy);border-radius:8px;padding:10px;background:var(--panel)}
 .taghead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1810,7 +1810,11 @@ function render(){
     <div class="tile O"><div class="l">Our rebounds</div><div class="v3"><span><b>${O.orb}</b>Off</span><span><b>${D.dmiss}</b>Def</span><span><b>${O.orb+D.dmiss}</b>Total</span></div></div>
     <div class="tile D"><div class="l">Their rebounds</div><div class="v3"><span><b>${D.orb}</b>Off</span><span><b>${O.dmiss}</b>Def</span><span><b>${D.orb+O.dmiss}</b>Total</span></div></div>
     <div class="tile O"><div class="l">Our free throws</div><div class="v">${O.ftm}/${O.fta}</div><div class="s">${pct(O.ftm,O.fta)} made</div></div>
-    <div class="tile D"><div class="l">Their free throws</div><div class="v">${D.ftm}/${D.fta}</div><div class="s">${pct(D.ftm,D.fta)} made</div></div>`;
+    <div class="tile D"><div class="l">Their free throws</div><div class="v">${D.ftm}/${D.fta}</div><div class="s">${pct(D.ftm,D.fta)} made</div></div>
+    <div class="tile O"><div class="l">Our 2s</div><div class="v">${O.t2m}/${O.t2a}</div><div class="s">${pct(O.t2m,O.t2a)} made</div></div>
+    <div class="tile D"><div class="l">Their 2s</div><div class="v">${D.t2m}/${D.t2a}</div><div class="s">${pct(D.t2m,D.t2a)} made</div></div>
+    <div class="tile O"><div class="l">Our 3s</div><div class="v">${O.t3m}/${O.t3a}</div><div class="s">${pct(O.t3m,O.t3a)} made</div></div>
+    <div class="tile D"><div class="l">Their 3s</div><div class="v">${D.t3m}/${D.t3a}</div><div class="s">${pct(D.t3m,D.t3a)} made</div></div>`;
   const row=(l,a,b)=>`<tr><td>${l}</td><td>${a}</td><td>${b}</td></tr>`;
   { const L=flowLines();
     $('flowStrip').innerHTML=`<div><span>Current run</span><b>${esc(L.run)}</b></div><div><span>Longest run</span><b>${esc(L.longest)}</b></div><div><span>Largest lead</span><b>${esc(L.lead)}</b></div><div><span>Lead changes</span><b>${esc(L.changes)}</b></div><div><span>Drought (empty poss.)</span><b>${esc(L.dry)}</b></div>`;
