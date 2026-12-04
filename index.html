@@ -166,7 +166,8 @@ body.bench::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area
 .bench .grid{grid-template-columns:repeat(4,1fr);gap:10px}
 .bench .k{min-height:78px;font-size:28px}
 .bench .k span{font-size:11px}
-.bench .k.foulk{grid-column:1 / -1;grid-row:auto;min-height:60px;flex-direction:row;gap:12px}
+.bench .k.foulk{grid-column:2 / -1;grid-row:auto;min-height:60px;flex-direction:row;gap:12px}
+.bench .k.obk{grid-column:1;grid-row:auto;min-height:60px;font-size:22px}
 .bench .side{padding:12px 14px}
 .bench .side .lab{font-size:28px}
 .bench .undo{width:56px;height:56px}
@@ -318,8 +319,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .k.reb.hot{background:var(--warn);border-color:var(--warn);color:#fff}
 .k.reb.hot span{color:#fff}
 .k[disabled]{opacity:.35;cursor:not-allowed}
-.k.foulk{grid-column:5;grid-row:1 / span 2;border-color:var(--warn);color:var(--warn)}
-@media (max-width:480px){.grid{grid-template-columns:repeat(4,1fr)}.k.foulk{grid-column:1 / -1;grid-row:auto;min-height:52px}}
+.k.foulk{grid-column:5;grid-row:1;border-color:var(--warn);color:var(--warn)}
+.k.obk{grid-column:5;grid-row:2;border-color:var(--ink);color:var(--ink)}
+.sfbar{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:2px solid var(--warn);border-radius:4px;padding:8px 10px;background:var(--panel)}
+.sfbar span{font-size:13px;font-weight:600;color:var(--ink)}
+.sfbar .sfbtn{background:var(--warn);border-color:var(--warn);color:#fff;font-weight:700;min-height:48px;padding:8px 16px}
+.obbox{margin-top:8px;border:2px solid var(--ink);border-radius:4px;padding:10px;background:var(--panel)}
+.obbox .obkeep{border-color:var(--off);color:var(--off);font-weight:700}
+.obbox .oblose{border-color:var(--def);color:var(--def);font-weight:700}
+@media (max-width:480px){.grid{grid-template-columns:repeat(4,1fr)}.k.foulk{grid-column:2 / -1;grid-row:auto;min-height:52px}.k.obk{grid-column:1;grid-row:auto;min-height:52px}}
 .ftsheet{border-color:var(--navy)}
 .fthead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .fthead>div:first-child{flex:1;min-width:120px}
@@ -390,6 +398,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .tile .v{font-family:var(--body);font-weight:700;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
 .tile .s{font-size:11px;color:var(--text)}
 .tile.O{border-top-color:var(--off)} .tile.D{border-top-color:var(--def)}
+.tile .v3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:2px}
+.tile .v3 span{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.tile .v3 b{display:block;font-size:24px;line-height:1.1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
 th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--hair);font-size:13px;color:var(--text)}
 th:first-child,td:first-child{text-align:left;color:var(--ink);font-weight:500}
@@ -469,6 +480,7 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
       <button class="k to" data-a="to">TO<span>Turnover</span></button>
       <button class="k reb" data-a="orb">RB<span>Off reb</span></button>
       <button class="k reb" data-a="drb">DR<span>Def reb</span></button>
+      <button class="k obk" data-a="ob">OB<span>Out of bounds</span></button>
       <button class="k foulk" data-a="foul">FOUL<span>Either team</span></button>
     </div>
     <div class="tagstrip" id="tagStrip" hidden>
@@ -484,6 +496,12 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
         <button class="btn" data-ff="oto">Offensive · turnover</button><button class="btn" data-ff="ground">No shots</button><button class="btn" data-ff="tech">Technical · 2 FT</button>
       </div>
       <div class="ffhint" id="ffHint"></div>
+    </div>
+    <div class="sfbar" id="sfBar" hidden><span id="sfTxt"></span><button class="btn sfbtn" id="sfBtn"></button></div>
+    <div class="obbox" id="obBox" hidden>
+      <div class="fftitle" id="obTxt">Out of bounds. Whose ball?</div>
+      <div class="ffbtns"><button class="btn obkeep" id="obKeep"></button><button class="btn oblose" id="obLose"></button><button class="btn" id="obCancel">Cancel</button></div>
+      <div class="ffhint" id="obHint"></div>
     </div>
     <div class="and1" id="and1" hidden><span id="and1Txt"></span>
       <button class="btn" id="and1Btn" style="font-weight:700">And-1 free throw</button><button class="btn fbbtn" id="fbBtn">Fast break</button></div>
@@ -696,19 +714,21 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
 <script>
 (function(){
 const KEY='fbBenchTracker.v1';
-const ROSTER=[[0,'Nolan Stringer'],[1,'Kaden Ralston'],[2,'Kaleb Moore'],[3,'Ashton Adams'],[4,'Frank Mugisha'],[5,'Kam Thornton'],[10,'Carter Loyd'],[11,'Sawyer Newman'],[12,'Jadney Kasule'],[15,'Jaxen Overfield'],[21,'Chase Cordelle'],[23,'Jaden Hawker'],[24,'Jayden McGraw'],[25,'Cayden Brown'],[30,'Brett Hilty']];
+const ROSTER=[[0,'Jaion Walker'],[1,'Ashton Adams'],[2,'Hudson Lane'],[3,'Cayden Brown'],[4,'Reagan Heffner'],[5,'Vinny Seaton'],[10,'Carter Loyd'],[11,'Jadney Kasule'],[12,'Quentin Bray'],[15,'Theo VonHandorf'],[21,''],[23,'Eli Caldwell'],[24,'Jayden McGraw'],[25,'Eli Wade'],[30,'Jayce McGraw']];
+// Earlier default roster. A saved roster that still matches it gets swapped for the new default once.
+const OLD_ROSTER='0 Nolan Stringer|1 Kaden Ralston|2 Kaleb Moore|3 Ashton Adams|4 Frank Mugisha|5 Kam Thornton|10 Carter Loyd|11 Sawyer Newman|12 Jadney Kasule|15 Jaxen Overfield|21 Chase Cordelle|23 Jaden Hawker|24 Jayden McGraw|25 Cayden Brown|30 Brett Hilty';
 const PER=['Q1','Q2','Q3','Q4','OT'];
 const $=id=>document.getElementById(id);
 
 function newGid(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function newInfo(prev){return {date:todayISO(),site:prev&&prev.site||'home',loc:'',conf:true,usCode:prev&&prev.usCode||'',oppCode:''};}
-function ensureState(){ if(!S.info)S.info=newInfo(); if(!S.oppRoster)S.oppRoster=[]; if(!S.starters)S.starters={us:[],them:[]}; if(!S.track)S.track={}; if(!S.gid)S.gid=newGid(); }
+function ensureState(){ if(!S.info)S.info=newInfo(); if(!S.oppRoster)S.oppRoster=[]; if(!S.starters)S.starters={us:[],them:[]}; if(!S.track)S.track={}; if(!S.gid)S.gid=newGid(); if(!S.pf)S.pf={us:S.tf.us.slice(),them:S.tf.them.slice()}; }
 function blank(roster){
   return {us:'FAIRMONT',opp:'Opponent',notes:'',period:0,cur:{side:'O',ev:[]},awaitReb:false,poss:[],
     roster:(roster||ROSTER.map(([n,name])=>({n,name}))).map(p=>({n:p.n,name:p.name,f:0})),
     tf:{us:[0,0,0,0],them:[0,0,0,0]},to:{us:{full:0,s30:0},them:{full:0,s30:0}},
-    arrow:'us',feed:[],sample:false,track:{},info:newInfo(),oppRoster:[],starters:{us:[],them:[]},gid:newGid(),final:false};
+    arrow:'us',feed:[],sample:false,track:{},info:newInfo(),oppRoster:[],starters:{us:[],them:[]},gid:newGid(),final:false,pf:{us:[0,0,0,0],them:[0,0,0,0]}};
 }
 function sample(){
   const s=blank(); s.opp='Miamisburg'; s.sample=true; s.notes='#10 shooter (3s). #23 all 2s.';
@@ -716,7 +736,7 @@ function sample(){
   seq.forEach(([side,ev],i)=>{ s.period=i<10?0:1; closeInto(s,{side,ev:ev.filter(e=>e!=='drb')},endOf(ev)); });
   s.cur={side:'O',ev:[]}; s.period=1;
   s.roster[0].f=2; s.roster[7].f=3; s.roster[5].f=1; s.roster[12].f=1;
-  s.tf.us=[4,3,0,0]; s.tf.them=[2,1,0,0]; s.to.us.full=1; s.to.them.s30=1;
+  s.tf.us=[4,3,0,0]; s.tf.them=[2,1,0,0]; s.pf={us:s.tf.us.slice(),them:s.tf.them.slice()}; s.to.us.full=1; s.to.them.s30=1;
   s.feed.unshift({q:0,txt:'Timeout Miamisburg (30s)',sc:'9-5'});
   s.feed.unshift({q:1,txt:'Timeout FAIRMONT (full)',sc:'17-10'});
   return s;
@@ -729,6 +749,7 @@ function closeInto(s,cur,end){
   const p={side:cur.side,q:cur.q!=null?cur.q:s.period,ev:cur.ev.slice(),pts:ptsOf(cur.ev),end};
   if(cur.and1)p.and1=true;
   if(cur.tg)p.tg=cur.tg;
+  if(cur.after2)p.after2=true;
   s.poss.push(p);
   if(s.tag&&s.tag.p==='cur')s.tag.p=s.poss.length-1;
   const [u,t]=score({poss:s.poss,cur:{side:'O',ev:[]}});
@@ -738,7 +759,10 @@ function closeInto(s,cur,end){
 function labelParts(p){
   const m={m2:'made 2',m3:'made 3',x2:'missed 2',x3:'missed 3',orb:'off reb',to:'turnover',jb:'jump ball, kept on arrow'};
   const parts=p.ev.map((e,i)=>(e==='ft:1/1'?'FT make':e==='ft:0/1'?'FT miss':e.startsWith('ft:')?'FT '+e.slice(3):m[e])+tagTxt(p,i,e));
-  if(p.end==='miss')parts.push('def reb'+tagTxt(p,'end','end')); if(p.end==='other')parts.push('ended'); if(p.end==='jump')parts.push('jump ball, lost on arrow'); if(p.fb)parts.push('fast break');
+  if(p.after2)parts.unshift('kept after miss');
+  if(p.end==='miss')parts.push(p.ob?'out of bounds, lost it (team def reb)':'def reb'+tagTxt(p,'end','end')); if(p.end==='other')parts.push('ended');
+  if(p.end==='ob')parts.push(p.obReb?'out of bounds, kept it (team off reb)':'out of bounds, kept it');
+  if(p.ob&&p.end==='to')parts.push('out of bounds'); if(p.end==='jump')parts.push('jump ball, lost on arrow'); if(p.fb)parts.push('fast break');
   return parts;
 }
 function label(p){ return labelParts(p).join(', ')+(p.pts?'  (+'+p.pts+')':''); }
@@ -746,6 +770,7 @@ function label(p){ return labelParts(p).join(', ')+(p.pts?'  (+'+p.pts+')':''); 
 let S, hist=[];
 try{const raw=localStorage.getItem(KEY); S=raw?JSON.parse(raw):null;}catch(e){S=null}
 if(!S)S=sample();
+try{ if(S&&Array.isArray(S.roster)&&S.roster.map(p=>p.n+' '+p.name).join('|')===OLD_ROSTER){ const f={}; S.roster.forEach(p=>f[p.n]=p.f||0); S.roster=ROSTER.map(([n,name])=>({n,name,f:f[n]||0})); if(S.starters)S.starters.us=(S.starters.us||[]).filter(n=>S.roster.some(p=>p.n===n)); localStorage.setItem(KEY,JSON.stringify(S)); } }catch(e){}
 if(!S.us)S.us='FAIRMONT';
 ensureState();
 function save(){ if(viewKeep)return; try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(S.final&&!S.sample)seasonUpsertSoon(); syncLiveSoon(); }
@@ -755,7 +780,21 @@ function commit(){save();render();}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),1400);}
 
 /* Actions */
-function closeSheets(){['foulSheet','tipSheet'].forEach(id=>$(id).hidden=true);}
+function closeSheets(){['foulSheet','tipSheet'].forEach(id=>$(id).hidden=true); obOpen=false;}
+let obOpen=false;
+function obKeep(){
+  snap(); obOpen=false; const c=S.cur, side=c.side, wasReb=!!S.awaitReb; S.tag=null; S.foulFT=false;
+  closeInto(S,c,'ob'); const p=S.poss[S.poss.length-1]; if(wasReb)p.obReb=true;
+  const [u,t]=score(S); S.feed[0].txt=(p.side==='O'?usName():S.opp)+': '+label(p); S.feed[0].sc=u+'-'+t;
+  S.cur={side,ev:[]}; if(wasReb)S.cur.after2=true;
+  commit(); toast((side==='O'?usName():S.opp)+' keeps it. New possession');
+}
+function obLose(){
+  snap(); obOpen=false; const c=S.cur; S.tag=null; S.foulFT=false;
+  S.awaitReb=false;  // out of bounds to the defense is always a turnover and a stop, even after a miss
+  c.ev.push('to'); const i=c.ev.length-1; closeInto(S,c,'to'); const p=S.poss[S.poss.length-1]; p.ob=true;
+  S.feed[0].txt=(p.side==='O'?usName():S.opp)+': '+label(p); queueTag(S.poss.length-1,i); commit(); toast('Out of bounds turnover');
+}
 function openFoul(){
   closeSheets();
   $('foulRow').innerHTML=S.roster.map((p,i)=>`<button class="btn fchip ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-fi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f}${techs(p)?' ('+techs(p)+'T)':''}</small></button>`).join('');
@@ -768,7 +807,7 @@ function openFoul(){
   try{$('foulSheet').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}
 }
 function oppFoul(pi){
-  snap();const q=Math.min(S.period,3);S.tf.them[q]++;const [u,t]=score(S);
+  snap();const q=Math.min(S.period,3);S.tf.them[q]++;pfAdd('them',1);const [u,t]=score(S);
   const op=pi!=null?oppR()[pi]:null; if(op)op.f=(op.f||0)+1;
   S.feed.unshift({q:S.period,txt:'Foul on '+S.opp+(op?' #'+op.n+' '+op.name.split(' ').pop()+' ('+op.f+')':'')+' ('+S.tf.them[q]+' this qtr)',sc:u+'-'+t});afterFoul('them');commit();
   toast(S.tf.them[q]===5?'5th team foul. '+usName()+' in the bonus':'Foul on '+S.opp+' ('+S.tf.them[q]+')');
@@ -812,6 +851,7 @@ function foulType(kind){
 function act(a){
   if(a==='ft'){closeSheets();openFT();return;}
   if(a==='foul'){openFoul();return;}
+  if(a==='ob'){closeSheets();obOpen=true;render();try{$('obBox').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}return;}
   snap();
   const c=S.cur; S.tag=null; S.foulFT=false;
   if(a==='m2'||a==='m3'){c.ev.push(a);const i=c.ev.length-1;closeInto(S,c,'score');queueTag(S.poss.length-1,i);}
@@ -844,7 +884,7 @@ function slotsFor(p){
       else { if(t.stl)push(i,'by','stl','us',e); if(t.to&&oppOn())push(i,'tob','tov','them',e); }
     }
   });
-  if(p.end==='miss'&&t.reb&&on(dfn))push('end','by','dreb',dfn,'end');
+  if(p.end==='miss'&&!p.ob&&t.reb&&on(dfn))push('end','by','dreb',dfn,'end');
   return out;
 }
 const getTag=(p,key,field)=>p&&p.tg&&p.tg[key]?p.tg[key][field]:undefined;
@@ -1059,8 +1099,8 @@ function addAnd1(m){
 }
 function foul(i,fromPad){
   snap(); const p=S.roster[i]; const q=Math.min(S.period,3);
-  if(fixMode&&!fromPad){ if(p.f>0){p.f--; if(techs(p)>p.f)p.t=p.f; S.tf.us[q]=Math.max(0,S.tf.us[q]-1);} fixMode=false; }
-  else { S.lastFoulPi=i; p.f++; S.tf.us[q]++; const [u,t]=score(S); S.feed.unshift({q:S.period,txt:'Foul #'+p.n+' '+p.name.split(' ').pop()+' ('+p.f+')',sc:u+'-'+t}); afterFoul('us'); toast('Foul #'+p.n+' ('+p.f+'), team '+S.tf.us[q]); if(p.f===4)toast('#'+p.n+' has 4 fouls'); if(p.f>=5)toast('#'+p.n+' fouled out'); if(S.tf.us[q]===5)setTimeout(()=>toast('5th team foul. '+S.opp+' in the bonus'),p.f>=4?1500:0); }
+  if(fixMode&&!fromPad){ if(p.f>0){p.f--; if(techs(p)>p.f)p.t=p.f; S.tf.us[q]=Math.max(0,S.tf.us[q]-1); pfAdd('us',-1);} fixMode=false; }
+  else { S.lastFoulPi=i; p.f++; S.tf.us[q]++; pfAdd('us',1); const [u,t]=score(S); S.feed.unshift({q:S.period,txt:'Foul #'+p.n+' '+p.name.split(' ').pop()+' ('+p.f+')',sc:u+'-'+t}); afterFoul('us'); toast('Foul #'+p.n+' ('+p.f+'), team '+S.tf.us[q]); if(p.f===4)toast('#'+p.n+' has 4 fouls'); if(p.f>=5)toast('#'+p.n+' fouled out'); if(S.tf.us[q]===5)setTimeout(()=>toast('5th team foul. '+S.opp+' in the bonus'),p.f>=4?1500:0); }
   commit();
 }
 const usName=()=>S.us||'FAIRMONT';
@@ -1119,13 +1159,23 @@ function timeout(team,kind){
 
 /* Stats */
 let filt='game';
+// team fouls by period (OT kept apart here; the bonus count still folds OT into Q4)
+function pfAdd(k,d){ if(!S.pf)S.pf={us:S.tf.us.slice(),them:S.tf.them.slice()}; const a=S.pf[k]; while(a.length<=S.period)a.push(0); a[S.period]=Math.max(0,(a[S.period]||0)+d); }
+function foulsIn(k){ const a=(S.pf&&S.pf[k])||S.tf[k], g=i=>a[i]||0;
+  if(filt==='game')return a.reduce((x,y)=>x+(y||0),0);
+  if(filt==='h1')return g(0)+g(1);
+  if(filt==='h2')return a.slice(2).reduce((x,y)=>x+(y||0),0);
+  if(filt[0]==='q')return filt==='q4'?a.slice(4).reduce((x,y)=>x+(y||0),0):g(+filt.slice(1));
+  return 0; }
+const FLAB={game:'Game',h1:'1st half',h2:'2nd half',q0:'Q1',q1:'Q2',q2:'Q3',q3:'Q4',q4:'OT'};
 function inFilt(q){ if(filt==='game')return true; if(filt==='h1')return q<=1; if(filt==='h2')return q>=2; if(filt[0]==='q')return q===+filt.slice(1); return true; }
 function stats(pred){
   pred=pred||(p=>inFilt(p.q)); const all=S.poss; const z=()=>({dmiss:0,scp:0,pts:0,poss:0,fgm:0,fga:0,t2m:0,t2a:0,t3m:0,t3a:0,ftm:0,fta:0,to:0,orb:0,stops:0,pot:0,tof:0,paint:0,fb:0,bench:0,benchOK:false,paintN:0});
   const r={O:z(),D:z()};
   all.forEach((p,i)=>{
-    if(!pred(p))return; const x=r[p.side]; x.poss++; x.pts+=p.pts; if(p.pts===0)x.stops++;
-    const oi=p.ev.indexOf('orb'); if(oi>=0)x.scp+=ptsOf(p.ev.slice(oi+1));
+    if(!pred(p))return; const x=r[p.side]; const split=p.end==='ob'; if(!split)x.poss++; x.pts+=p.pts; if(p.pts===0&&!split)x.stops++;  // out of bounds kept: not a possession or a stop
+    const oi=p.ev.indexOf('orb'); if(p.after2)x.scp+=p.pts; else if(oi>=0)x.scp+=ptsOf(p.ev.slice(oi+1));
+    if(p.obReb)x.orb++;
     if(p.end==='miss')x.dmiss++;
     if(p.fb)x.fb+=p.pts;
     const team=p.side==='O'?'us':'them', st=(S.starters&&S.starters[team])||[];
@@ -1171,7 +1221,7 @@ function flow(){
       if(lead===0&&(u+t)>0)ties++;
       if(lead!==0)lastLead=lead;
       dry[p.side]=0;
-    } else dry[p.side]++;
+    } else if(p.end!=='ob')dry[p.side]++;
   });
   return {run,best,maxU,maxT,changes,ties,dry};
 }
@@ -1697,7 +1747,20 @@ function render(){
   $('sideLab').textContent=side==='O'?'Offense · our ball':'Defense · '+S.opp;
   $('trail').textContent=S.cur.ev.length?label({ev:S.cur.ev,pts:ptsOf(S.cur.ev)})+(S.awaitReb?' … who got the rebound?':''):'New possession';
   document.querySelectorAll('.k.reb').forEach(b=>{b.classList.toggle('hot',S.awaitReb);b.disabled=!S.awaitReb||!!S.ft;});
-  document.querySelectorAll('.k:not(.reb):not(.foulk)').forEach(b=>b.disabled=S.awaitReb||!!S.ft);
+  document.querySelectorAll('.k:not(.reb):not(.foulk):not(.obk)').forEach(b=>b.disabled=S.awaitReb||!!S.ft);
+  document.querySelectorAll('.k.obk').forEach(b=>b.disabled=!!S.ft);
+  if(obOpen&&S.ft)obOpen=false;
+  $('obBox').hidden=!obOpen;
+  { const le=S.cur.ev[S.cur.ev.length-1], showSF=!!S.awaitReb&&!S.ft&&!obOpen&&(le==='x2'||le==='x3');
+    $('sfBar').hidden=!showSF;
+    if(showSF){ const n=le==='x3'?3:2, weShot=S.cur.side==='O';
+      $('sfTxt').textContent=(weShot?usName():S.opp)+' missed a '+(n===3?'3':'2')+'. Fouled on the shot?';
+      $('sfBtn').textContent='Shooting foul · '+n+' FT'+(weShot?(oppOn()?'':' (on '+S.opp+')'):' · pick our player'); } }
+  if(obOpen){ const off=S.cur.side==='O'?usName():S.opp, def=S.cur.side==='O'?S.opp:usName();
+    $('obKeep').textContent=off+' keeps it';
+    $('obLose').textContent=def+"'s ball · turnover";
+    $('obHint').textContent=S.awaitReb?'After a miss, keeping it counts as a team offensive rebound. Points after it count as 2nd chance points. Losing it is a turnover and a stop.':'Keeping it resets the play for '+off+'. It does not count as a possession or a stop. Losing it is a turnover and a stop.';
+    $('tagStrip').hidden=true; }
   renderFT(); renderTag();
   const showFF=!!S.foulFT&&!S.ft&&!S.awaitReb; $('foulFT').hidden=!showFF;
   if(showFF){ const def=S.foulFT===true||S.foulFT.def; const fouler=S.foulFT.by?tName(S.foulFT.by):'';
@@ -1741,7 +1804,13 @@ function render(){
     <div class="tile O"><div class="l">Pts off their TOs</div><div class="v">${O.pot}</div><div class="s">off ${O.tof} forced TOs</div></div>
     <div class="tile D"><div class="l">Pts off our TOs</div><div class="v">${D.pot}</div><div class="s">off ${D.tof} of our TOs</div></div>
     <div class="tile O"><div class="l">Our 2nd chance pts</div><div class="v">${O.scp}</div><div class="s">off ${O.orb} off rebounds</div></div>
-    <div class="tile D"><div class="l">Their 2nd chance pts</div><div class="v">${D.scp}</div><div class="s">off ${D.orb} of their off rebounds</div></div>`;
+    <div class="tile D"><div class="l">Their 2nd chance pts</div><div class="v">${D.scp}</div><div class="s">off ${D.orb} of their off rebounds</div></div>
+    <div class="tile O"><div class="l">Our team fouls</div><div class="v">${foulsIn('us')}</div><div class="s">${filt==='game'?'all game':'in '+FLAB[filt]}</div></div>
+    <div class="tile D"><div class="l">Their team fouls</div><div class="v">${foulsIn('them')}</div><div class="s">${filt==='game'?'all game':'in '+FLAB[filt]}</div></div>
+    <div class="tile O"><div class="l">Our rebounds</div><div class="v3"><span><b>${O.orb}</b>Off</span><span><b>${D.dmiss}</b>Def</span><span><b>${O.orb+D.dmiss}</b>Total</span></div></div>
+    <div class="tile D"><div class="l">Their rebounds</div><div class="v3"><span><b>${D.orb}</b>Off</span><span><b>${O.dmiss}</b>Def</span><span><b>${D.orb+O.dmiss}</b>Total</span></div></div>
+    <div class="tile O"><div class="l">Our free throws</div><div class="v">${O.ftm}/${O.fta}</div><div class="s">${pct(O.ftm,O.fta)} made</div></div>
+    <div class="tile D"><div class="l">Their free throws</div><div class="v">${D.ftm}/${D.fta}</div><div class="s">${pct(D.ftm,D.fta)} made</div></div>`;
   const row=(l,a,b)=>`<tr><td>${l}</td><td>${a}</td><td>${b}</td></tr>`;
   { const L=flowLines();
     $('flowStrip').innerHTML=`<div><span>Current run</span><b>${esc(L.run)}</b></div><div><span>Longest run</span><b>${esc(L.longest)}</b></div><div><span>Largest lead</span><b>${esc(L.lead)}</b></div><div><span>Lead changes</span><b>${esc(L.changes)}</b></div><div><span>Drought (empty poss.)</span><b>${esc(L.dry)}</b></div>`;
@@ -1793,6 +1862,10 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 /* Wiring */
 document.querySelectorAll('.k').forEach(b=>b.onclick=()=>act(b.dataset.a));
 $('and1Btn').onclick=and1FT;
+$('sfBtn').onclick=()=>{ if(!S.awaitReb||S.ft)return;
+  if(S.cur.side==='O'&&!oppOn()){ oppFoul(null); return; }   // they fouled our shooter: one tap
+  openFoul(); toast(S.cur.side==='O'?'Tap who fouled, or the team foul button':'Tap our player who fouled'); };
+$('obKeep').onclick=obKeep; $('obLose').onclick=obLose; $('obCancel').onclick=()=>{obOpen=false;render();};
 $('fbBtn').onclick=()=>{const last=S.poss[S.poss.length-1]; if(!last||!last.pts)return; snap(); if(last.fb)delete last.fb; else last.fb=true; commit(); toast(last.fb?'Marked as a fast break':'Fast break removed');};
 document.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>foulType(b.dataset.ff));
 $('ftTech').onclick=()=>{ if(!S.ft)return; snap(); S.ft.tech=!S.ft.tech; if(S.ft.fpi!=null)markTech(S.ft.fpi,S.ft.tech?undefined:false); commit(); };
@@ -1815,7 +1888,7 @@ $('oppName').oninput=e=>{S.opp=e.target.value||'Opponent';save();render();};
 $('notes').oninput=e=>{S.notes=e.target.value;save();};
 $('saveRoster').onclick=()=>{
   const old={};S.roster.forEach(p=>old[p.n]=p.f);
-  const list=$('rosterTxt').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\d+)\s+(.+)$/);return m?{n:+m[1],name:m[2],f:old[+m[1]]||0}:null}).filter(Boolean);
+  const list=$('rosterTxt').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\d+)(?:\s+(.*))?$/);return m?{n:+m[1],name:(m[2]||'').trim(),f:old[+m[1]]||0}:null}).filter(Boolean);
   if(!list.length){toast('Use: number name');return;} snap(); S.roster=list; commit(); toast('Roster saved');
 };
 $('newGame').onclick=()=>{ $('newWarn').hidden=!(S.poss.length&&!S.final&&!S.sample); $('confirmBox').hidden=false; };
