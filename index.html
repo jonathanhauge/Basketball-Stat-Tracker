@@ -111,6 +111,24 @@ input[type=date],select{width:100%;border:1px solid var(--line);background:var(-
 .tcflow div{background:rgba(255,255,255,.08);border-radius:6px;padding:10px 12px}
 .tcflow span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
 .tcflow b{display:block;font-size:19px;margin-top:4px}
+.hurow{display:flex;gap:8px;margin-top:8px}
+.hurow .btn{flex:1;font-weight:700;border-color:var(--off);color:var(--off);min-height:44px}
+#huChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#huChips .btn{font-weight:700}
+.hubox .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.hubox{margin-top:8px;border:2px solid var(--off);border-radius:4px;padding:10px;background:var(--panel)}
+.tcrecap{display:flex;flex-wrap:wrap;gap:8px 24px;margin:4px 0 8px;color:#fff}
+.tcrecap span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
+.tcrecap b{font-size:20px}
+.tct td small{font-size:11px;color:var(--muted)}
+.ctrow .btn{font-size:13px;border-color:var(--warn);color:var(--warn);font-weight:700}
+.ftstrip{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:6px 0 0;padding:6px 10px;border-radius:4px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.ftstrip .fk{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ftstrip span{white-space:nowrap}
+.ftstrip .w{color:var(--warn)} .ftstrip .x{color:var(--def)}
+.board>.ftstrip{grid-column:1 / -1;grid-row:auto;margin:0;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.board>.ftstrip .fk{color:var(--on-navy-muted)} .board>.ftstrip .w{color:#ffb347} .board>.ftstrip .x{color:#ff8a84}
+.ftstrip .fk.them{border-left:1px solid var(--line);padding-left:10px}
 .tcbox{background:#fff;color:var(--ink);border-radius:8px;padding:12px;margin-top:12px;min-width:0}
 .tcbt{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .tcbt small{font-size:11px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted)}
@@ -176,7 +194,7 @@ body.bench::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area
 .bench .pchip b{font-size:42px}
 .bench .pchip small{font-size:13px;font-weight:700;color:var(--text)}
 .bench .pchip.on small{color:var(--on-navy-muted)}
-.bench #foulRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bench #foulRow,.bench #huChips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .bench .fchip{min-height:84px;min-width:0;border-width:2px}
 .bench .fchip b{font-size:42px}
 .bench .fchip small{font-size:13px;font-weight:700;color:var(--text);max-width:100%}
@@ -453,6 +471,7 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
 
 
 <div class="board" id="board"></div>
+<div class="ftstrip" id="ftStrip" hidden></div>
 <button class="tcbtn" id="tcBtn">Timeout card</button>
 <p class="sample" id="sampleNote" hidden>Sample game loaded so you can see it work. Open Game setup below and tap Start new game when you are ready.</p>
 
@@ -497,6 +516,8 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
       </div>
       <div class="ffhint" id="ffHint"></div>
     </div>
+    <div class="hurow" id="huRow" hidden><button class="btn" id="huChg">Charge taken</button><button class="btn" id="huDefl">Deflection</button></div>
+    <div class="hubox" id="huBox" hidden><div class="fftitle" id="huTitle"></div><div class="row" id="huChips"></div><div class="row"><button class="btn grow" id="huTeam">Not sure who</button><button class="btn grow" id="huCancel">Cancel</button></div></div>
     <div class="sfbar" id="sfBar" hidden><span id="sfTxt"></span><button class="btn sfbtn" id="sfBtn"></button></div>
     <div class="obbox" id="obBox" hidden>
       <div class="fftitle" id="obTxt">Out of bounds. Whose ball?</div>
@@ -520,12 +541,14 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
       <div class="ftshoot" id="ftShoot" hidden><div class="slab">Shooter</div><div class="pchips" id="ftShootChips"></div></div>
     </div>
     <div class="sheet" id="foulSheet" hidden>
-      <div class="h" style="margin:0">Foul on <button class="btn" id="foulCancel">Cancel</button></div>
+      <div class="h" style="margin:0"><span id="foulTitle">Foul on</span> <button class="btn" id="foulCancel">Cancel</button></div>
       <div class="slab" id="foulUsLab">Our team: tap the player</div>
       <div class="row" id="foulRow"></div>
       <div class="slab" id="foulOppLab">Opponent</div>
       <div class="pchips" id="foulOppRow" hidden></div>
       <div class="row"><button class="btn grow" id="foulOpp" style="font-family:var(--display);font-size:18px;font-weight:800">Opponent team foul</button></div>
+      <div id="ctWrap"><div class="slab">Coach or bench technical · 2 free throws and the ball</div>
+      <div class="row ctrow"><button class="btn grow" data-ct="us|coach" id="ctUsC">Our head coach</button><button class="btn grow" data-ct="us|bench" id="ctUsB">Our bench</button><button class="btn grow" data-ct="them|coach" id="ctThC">Their coach</button><button class="btn grow" data-ct="them|bench" id="ctThB">Their bench</button></div></div>
     </div>
     <div class="sheet" id="tipSheet" hidden>
       <div class="h" style="margin:0"><span id="tipTitle">Who won the tip?</span> <button class="btn" id="tipCancel">Cancel</button></div>
@@ -606,6 +629,8 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
         <label class="tgl"><input type="checkbox" id="trk-ast" data-trk="ast"><span><b>Assists</b><small>Who passed on a made basket</small></span></label>
         <label class="tgl"><input type="checkbox" id="trk-stl" data-trk="stl"><span><b>Steals</b><small>Who took it on their turnover</small></span></label>
         <label class="tgl"><input type="checkbox" id="trk-to" data-trk="to"><span><b>Turnovers</b><small>Who turned it over</small></span></label>
+        <label class="tgl"><input type="checkbox" id="trk-chg" data-trk="chg"><span><b>Charges taken</b><small>One tap: logs their offensive foul and turnover, then who took it</small></span></label>
+        <label class="tgl"><input type="checkbox" id="trk-defl" data-trk="defl"><span><b>Deflections</b><small>One tap, then who got the deflection</small></span></label>
         <label class="tgl"><input type="checkbox" id="trk-blk" data-trk="blk"><span><b>Blocks</b><small>Who blocked the shot</small></span></label>
         <label class="tgl"><input type="checkbox" id="trk-chart" data-trk="chart"><span><b>Shot chart</b><small>Tap where each shot came from, after the make or miss</small></span></label>
         <label class="tgl"><input type="checkbox" id="trk-chartOpp" data-trk="chartOpp"><span><b>Opponent shot chart</b><small>Also chart their shots (needs Shot chart on)</small></span></label>
@@ -681,7 +706,7 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
   </div>
 </details>
 <div class="tocard" id="tocard" hidden role="dialog" aria-modal="true" aria-label="Timeout card"><div class="tcinner">
-  <div class="tctop"><div class="tclabel">Timeout card</div><button class="tcdone" id="tcDone">Done</button></div>
+  <div class="tctop"><div class="tclabel" id="tcLabel">Timeout card</div><button class="tcdone" id="tcDone">Done</button></div>
   <div id="tcBody"></div>
 </div></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="dlgcard">
@@ -750,6 +775,7 @@ function closeInto(s,cur,end){
   if(cur.and1)p.and1=true;
   if(cur.tg)p.tg=cur.tg;
   if(cur.after2)p.after2=true;
+  if(cur.hu)p.hu=cur.hu;
   s.poss.push(p);
   if(s.tag&&s.tag.p==='cur')s.tag.p=s.poss.length-1;
   const [u,t]=score({poss:s.poss,cur:{side:'O',ev:[]}});
@@ -762,7 +788,8 @@ function labelParts(p){
   if(p.after2)parts.unshift('kept after miss');
   if(p.end==='miss')parts.push(p.ob?'out of bounds, lost it (team def reb)':'def reb'+tagTxt(p,'end','end')); if(p.end==='other')parts.push('ended');
   if(p.end==='ob')parts.push(p.obReb?'out of bounds, kept it (team off reb)':'out of bounds, kept it');
-  if(p.ob&&p.end==='to')parts.push('out of bounds'); if(p.end==='jump')parts.push('jump ball, lost on arrow'); if(p.fb)parts.push('fast break');
+  if(p.ob&&p.end==='to')parts.push('out of bounds');
+  (p.hu||[]).forEach(h=>parts.push((h.k==='chg'?'offensive foul, charge taken':'deflection')+(validN(h.by)?' by #'+h.by:''))); if(p.end==='jump')parts.push('jump ball, lost on arrow'); if(p.fb)parts.push('fast break');
   return parts;
 }
 function label(p){ return labelParts(p).join(', ')+(p.pts?'  (+'+p.pts+')':''); }
@@ -780,7 +807,7 @@ function commit(){save();render();}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),1400);}
 
 /* Actions */
-function closeSheets(){['foulSheet','tipSheet'].forEach(id=>$(id).hidden=true); obOpen=false;}
+function closeSheets(){['foulSheet','tipSheet','huBox'].forEach(id=>$(id).hidden=true); obOpen=false; and1Mode=false; huMode=null;}
 let obOpen=false;
 function obKeep(){
   snap(); obOpen=false; const c=S.cur, side=c.side, wasReb=!!S.awaitReb; S.tag=null; S.foulFT=false;
@@ -796,7 +823,7 @@ function obLose(){
   S.feed[0].txt=(p.side==='O'?usName():S.opp)+': '+label(p); queueTag(S.poss.length-1,i); commit(); toast('Out of bounds turnover');
 }
 function openFoul(){
-  closeSheets();
+  closeSheets(); $('ctWrap').hidden=false; $('ctUsC').textContent=usName()+' head coach'; $('ctUsB').textContent=usName()+' bench'; $('ctThC').textContent=S.opp+' coach'; $('ctThB').textContent=S.opp+' bench'; $('foulTitle').textContent='Foul on'; $('foulUsLab').hidden=false; $('foulRow').hidden=false; $('foulOppLab').hidden=false; $('foulOpp').parentElement.hidden=false;
   $('foulRow').innerHTML=S.roster.map((p,i)=>`<button class="btn fchip ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-fi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f}${techs(p)?' ('+techs(p)+'T)':''}</small></button>`).join('');
   $('foulRow').querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{$('foulSheet').hidden=true;foul(+b.dataset.fi,true);});
   const oon=oppOn(); $('foulOppRow').hidden=!oon;
@@ -939,7 +966,7 @@ function renderTag(){
   $('tagChips').querySelectorAll('[data-tagn]').forEach(b=>b.onclick=()=>answerTag(+b.dataset.tagn));
   const nl=NONELAB[sl.kind]; $('tagNone').hidden=!nl; if(nl)$('tagNone').textContent=nl;
 }
-const PZ=()=>({pts:0,fgm:0,fga:0,t3m:0,t3a:0,ftm:0,fta:0,oreb:0,dreb:0,ast:0,stl:0,tov:0,blk:0});
+const PZ=()=>({pts:0,fgm:0,fga:0,t3m:0,t3a:0,ftm:0,fta:0,oreb:0,dreb:0,ast:0,stl:0,tov:0,blk:0,chg:0,defl:0});
 function pstats(list,team){
   team=team||'us'; const off=team==='us'?'O':'D';
   const m={}, T=PZ(), g=n=>m[n]||(m[n]=PZ());
@@ -959,6 +986,7 @@ function pstats(list,team){
       }
     });
     if(!mine&&p.end==='miss'){T.dreb++; const b=getTag(p,'end','by'); if(validN(b))g(b).dreb++;}
+    if(team==='us'&&p.hu)p.hu.forEach(h=>{ if(h.k!=='chg'&&h.k!=='defl')return; T[h.k]++; if(validN(h.by))g(h.by)[h.k]++; });
   });
   return {m,T};
 }
@@ -973,6 +1001,8 @@ function pcols(){
   if(t.stl)c.push(['STL',r=>r.stl]);
   if(t.to)c.push(['TO',r=>r.tov]);
   if(t.blk)c.push(['BLK',r=>r.blk]);
+  if(t.chg)c.push(['CHG',r=>r.chg]);
+  if(t.defl)c.push(['DEFL',r=>r.defl]);
   return c;
 }
 function ptable(list,team){
@@ -1053,11 +1083,11 @@ function ftCancel(){
   else if(f.k>0){ const last=f.res[f.res.length-1]; if(last){closeInto(S,S.cur,'score');} else {S.awaitReb=true;} }
   commit();
 }
-function and1FT(){
-  const last=S.poss[S.poss.length-1]; if(!last)return; snap();
+function and1FT(noSnap){
+  const last=S.poss[S.poss.length-1]; if(!last)return; if(!noSnap)snap();
   const pid=S.poss.length; S.poss.pop(); S.feed=S.feed.filter(f=>f.pid!==pid);
   if(S.tag&&S.tag.p===pid-1)S.tag.p='cur';
-  S.cur={side:last.side,ev:last.ev.slice(),and1:true,q:last.q}; if(last.tg)S.cur.tg=last.tg; S.awaitReb=false;
+  S.cur={side:last.side,ev:last.ev.slice(),and1:true,q:last.q}; if(last.tg)S.cur.tg=last.tg; if(last.hu)S.cur.hu=last.hu; S.awaitReb=false;
   let mi=-1; last.ev.forEach((e,i)=>{if(e==='m2'||e==='m3')mi=i;});
   const sc=mi>=0?getTag(last,mi,'by'):undefined;
   S.ft={n:1,k:0,res:[],and1:true,start:S.cur.ev.length}; if(validN(sc))S.ft.by=sc; commit();
@@ -1096,6 +1126,63 @@ function addAnd1(m){
   p.ev.push('ft:'+m+'/1'); p.pts=ptsOf(p.ev); p.and1=true;
   const [u,t]=score(S); S.feed[0].txt=(p.side==='O'?usName()+': ':S.opp+': ')+label(p); S.feed[0].sc=u+'-'+t;
   commit(); toast(m?'And-1 added':'And-1 miss logged');
+}
+/* And-1: log who fouled the shooter first, then the free throw */
+let and1Mode=false;
+function recUsFoul(i){ const p=S.roster[i], q=Math.min(S.period,3); S.lastFoulPi=i; p.f++; S.tf.us[q]++; pfAdd('us',1);
+  const [u,t]=score(S); S.feed.unshift({q:S.period,txt:'Foul #'+p.n+' '+p.name.split(' ').pop()+' ('+p.f+') on the and-1',sc:u+'-'+t});
+  toast('Foul #'+p.n+' ('+p.f+'), team '+S.tf.us[q]); if(p.f===4)toast('#'+p.n+' has 4 fouls'); if(p.f>=5)toast('#'+p.n+' fouled out');
+  if(S.tf.us[q]===5)setTimeout(()=>toast('5th team foul. '+S.opp+' in the bonus'),1200); }
+function recThemFoul(pi){ const q=Math.min(S.period,3); S.tf.them[q]++; pfAdd('them',1); const op=pi!=null?oppR()[pi]:null; if(op)op.f=(op.f||0)+1;
+  const [u,t]=score(S); S.feed.unshift({q:S.period,txt:'Foul on '+S.opp+(op?' #'+op.n+' '+op.name.split(' ').pop()+' ('+op.f+')':'')+' on the and-1 ('+S.tf.them[q]+' this qtr)',sc:u+'-'+t});
+  if(S.tf.them[q]===5)setTimeout(()=>toast('5th team foul. '+usName()+' in the bonus'),1200); }
+let huMode=null;
+function huOpen(k){ if(k==='chg'&&(S.cur.side!=='D'||S.ft)){toast('Charges happen when '+S.opp+' has the ball');return;}
+  closeSheets(); huMode=k; $('huTitle').textContent=k==='chg'?'Charge taken. Who took it?':'Deflection. Who got it?';
+  $('huChips').innerHTML=S.roster.filter(p=>!isOut(p)).map(p=>`<button class="btn fchip" data-hu="${p.n}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())}</small></button>`).join('');
+  $('huChips').querySelectorAll('[data-hu]').forEach(b=>b.onclick=()=>huDo(+b.dataset.hu));
+  $('huBox').hidden=false; $('tagStrip').hidden=true; try{$('huBox').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){} }
+function huDo(by){
+  const k=huMode; huMode=null; $('huBox').hidden=true; if(!k)return; snap();
+  const c=S.cur; (c.hu||(c.hu=[])).push(by!=null?{k,by}:{k});
+  if(k==='chg'){
+    S.tag=null; S.foulFT=false; const q=Math.min(S.period,3); S.tf.them[q]++; pfAdd('them',1);
+    { const [u,t]=score(S); S.feed.unshift({q:S.period,txt:'Offensive foul on '+S.opp+' (charge'+(by!=null?' taken by #'+by:'')+'). Turnover, our ball ('+S.tf.them[q]+' this qtr)',sc:u+'-'+t}); }
+    c.ev.push('to'); closeInto(S,c,'to'); const p=S.poss[S.poss.length-1]; p.chg=true;
+    toast('Charge'+(by!=null?' taken by #'+by:'')+'. Offensive foul and turnover on '+S.opp+', our ball');
+    if(S.tf.them[q]===5)setTimeout(()=>toast('5th team foul. '+usName()+' in the bonus'),1500);
+  } else toast('Deflection'+(by!=null?' #'+by:''));
+  commit();
+}
+function coachTech(team,kind){
+  if(S.ft){ toast('Finish the free throws first'); return; }
+  snap(); $('foulSheet').hidden=true; S.tag=null; S.foulFT=false;
+  if(!S.coach)S.coach={us:{d:0,i:0},them:{d:0,i:0}};
+  const c=S.coach[team]; if(kind==='coach')c.d++; else c.i++;
+  const q=Math.min(S.period,3); S.tf[team][q]++; pfAdd(team,1);
+  const out=c.d>=2||c.d+c.i>=3, [u,t]=score(S);
+  S.feed.unshift({q:S.period,txt:'Technical on '+tName(team)+' '+(kind==='coach'?'head coach':'bench')+' (coach: '+c.d+' direct, '+c.i+' bench)'+(out?'. Head coach ejected':''),sc:u+'-'+t});
+  const shooter=team==='us'?'D':'O';
+  if(S.cur.side!==shooter){ if(S.cur.ev.length)closeInto(S,S.cur,'other'); S.cur.side=shooter; S.awaitReb=false; }
+  S.ft={n:2,k:0,res:[],start:S.cur.ev.length,tech:true}; commit();
+  toast(out?tName(team)+' head coach ejected':'Technical: 2 free throws for '+(shooter==='O'?usName():S.opp)+', then their ball');
+  if(!out)setTimeout(()=>toast(tName(team)+' head coach must stay seated'),1800);
+  if(S.tf[team][q]===5)setTimeout(()=>toast('5th team foul. '+(team==='us'?S.opp:usName())+' in the bonus'),3000);
+}
+function and1Start(){
+  const last=S.poss[S.poss.length-1]; if(!last)return;
+  if(last.side==='O'&&!oppOn()){ snap(); recThemFoul(null); and1FT(true); toast('Foul on '+S.opp+'. And-1 free throw'); return; }
+  closeSheets(); and1Mode=true; const weScored=last.side==='O';
+  $('foulTitle').textContent='And-1: who fouled?';
+  $('ctWrap').hidden=true; $('foulUsLab').hidden=weScored; $('foulRow').hidden=weScored; $('foulOppLab').hidden=!weScored; $('foulOppRow').hidden=!(weScored&&oppOn()); $('foulOpp').parentElement.hidden=!weScored;
+  if(!weScored){ $('foulUsLab').textContent=usName()+': tap the player who fouled';
+    $('foulRow').innerHTML=S.roster.map((p,i)=>`<button class="btn fchip ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-fi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f}</small></button>`).join('');
+    $('foulRow').querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{ $('foulSheet').hidden=true; and1Mode=false; snap(); recUsFoul(+b.dataset.fi); and1FT(true); }); }
+  else { $('foulOpp').textContent=S.opp+' team foul';
+    $('foulOppRow').innerHTML=oppR().map((p,i)=>`<button class="pchip" data-ofi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f||0}</small></button>`).join('');
+    $('foulOppRow').querySelectorAll('[data-ofi]').forEach(b=>b.onclick=()=>{ $('foulSheet').hidden=true; and1Mode=false; snap(); recThemFoul(+b.dataset.ofi); and1FT(true); }); }
+  $('foulSheet').hidden=false; $('tagStrip').hidden=true;
+  try{$('foulSheet').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}
 }
 function foul(i,fromPad){
   snap(); const p=S.roster[i]; const q=Math.min(S.period,3);
@@ -1145,9 +1232,10 @@ function setPeriod(np){
     const team=S.arrow; S.cur.side=team==='us'?'O':'D'; flipArrow();
     S.feed.unshift({q:np,txt:'Start '+PER[np]+': '+tName(team)+' ball on the arrow. Arrow now to '+tName(S.arrow),sc:a+'-'+c});
     commit(); toast(PER[np]+': '+tName(team)+' ball. Arrow now to '+tName(S.arrow));
+    openRecap(np-1);
   } else {
     S.feed.unshift({q:np,txt:'Start '+PER[np],sc:a+'-'+c});
-    commit(); if(next&&np===4)openTip(true);
+    commit(); if(next&&np===4){ openRecap(3); openTip(true); }
   }
 }
 function timeout(team,kind){
@@ -1195,6 +1283,9 @@ function stats(pred){
 const pct=(m,a)=>a?Math.round(100*m/a)+'%':'-';
 const ppp=x=>x.poss?(x.pts/x.poss).toFixed(2):'-';
 // quick stats: '–' when the data needed is not being tracked
+function hustleRows(){ const t=TRK(); if(!t.chg&&!t.defl)return ''; const n={chg:0,defl:0};
+  S.poss.concat([S.cur]).forEach(p=>{ if(p.hu&&(p===S.cur?inFilt(S.period):inFilt(p.q)))p.hu.forEach(h=>{if(n[h.k]!=null)n[h.k]++;}); });
+  return (t.chg?`<tr><td>Charges taken</td><td>${n.chg}</td><td>–</td></tr>`:'')+(t.defl?`<tr><td>Deflections</td><td>${n.defl}</td><td>–</td></tr>`:''); }
 function qk(x,k,side){ const t=TRK(), mine=side==='O';
   if(k==='paint')return (t.chart&&(mine||t.chartOpp))?x.paint:'–';
   if(k==='fb')return t.fb?x.fb:'–';
@@ -1250,8 +1341,41 @@ function markTech(i,on){
 }
 
 /* Timeout card */
+let FTS=null;
+function renderStrip(){
+  if(!FTS)FTS=$('ftStrip'); if(FTS&&FTS.parentElement!==$('board'))$('board').appendChild(FTS);
+  const nm=p=>'#'+p.n+(p.name?' '+esc(p.name.split(' ').pop()):'');
+  const us=S.roster.filter(p=>p.f>0&&(isOut(p)||foulTrouble(p)||techs(p))).sort((a,b)=>b.f-a.f||a.n-b.n)
+    .map(p=>`<span class="${isOut(p)?'x':p.f>=4||techs(p)?'w':''}">${nm(p)} ${isOut(p)?(techs(p)>=2?'EJECTED':'OUT'):p.f+(techs(p)?' ('+techs(p)+'T)':'')}</span>`);
+  const C=S.coach||{}, cs=k=>{const c=C[k]; if(!c||!(c.d+c.i))return ''; const out=c.d>=2||c.d+c.i>=3; return `<span class="${out?'x':'w'}">Coach ${out?'EJECTED':'T'+(c.d+c.i)}</span>`;};
+  if(cs('us'))us.push(cs('us'));
+  const th=oppOn()?oppR().filter(p=>(p.f||0)>=3).sort((a,b)=>b.f-a.f).map(p=>`<span class="${p.f>=5?'x':p.f>=4?'w':''}">${nm(p)} ${p.f>=5?'OUT':p.f}</span>`):[];
+  if(cs('them'))th.push(cs('them'));
+  const el=FTS; el.hidden=!us.length&&!th.length;
+  el.innerHTML=(us.length?`<span class="fk">Foul trouble</span>${us.join('')}`:'')+(th.length?`<span class="fk ${us.length?'them':''}">${esc(S.opp).slice(0,12)}</span>${th.join('')}`:'');
+}
 function foulTrouble(p){ const q=S.period; return p.f>=4||(q<=1&&p.f>=2)||(q===2&&p.f>=3); }
-function openCard(){ renderCard(); $('tocard').hidden=false; $('tcDone').focus(); }
+function openCard(){ renderCard(); $('tcLabel').textContent='Timeout card'; $('tocard').hidden=false; $('tcDone').focus(); }
+/* Quarter recap: opens when you move to the next quarter */
+function recapTable(title,pred,qs){
+  const r=stats(pred), O=r.O, D=r.D, f=k=>{const a=(S.pf&&S.pf[k])||S.tf[k]; return qs.reduce((x,i)=>x+(a[i]||0),0);};
+  const sl=(m,a)=>`${m}/${a}${a?' <small>'+pct(m,a)+'</small>':''}`;
+  const rows=[['Points',O.pts,D.pts,1],['Points per poss',ppp(O),ppp(D),1],['2s',sl(O.t2m,O.t2a),sl(D.t2m,D.t2a)],['3s',sl(O.t3m,O.t3a),sl(D.t3m,D.t3a)],['Free throws',sl(O.ftm,O.fta),sl(D.ftm,D.fta)],
+    ['Turnovers',O.to,D.to,-1],['Off rebounds',O.orb,D.orb,1],['Def rebounds',D.dmiss,O.dmiss,1],['Total rebounds',O.orb+D.dmiss,D.orb+O.dmiss,1],
+    ['Pts off TOs',O.pot,D.pot,1],['2nd chance pts',O.scp,D.scp,1],['Team fouls',f('us'),f('them'),-1]];
+  return `<div class="tcbox"><div class="tcbt">${title}</div><table class="tct"><tr><th></th><th>${esc(usName()).slice(0,10)}</th><th>${esc(S.opp).slice(0,10)}</th></tr>`+
+    rows.map(([l,a,b,hi])=>{const na=parseFloat(a),nb=parseFloat(b); const w=hi&&!isNaN(na)&&!isNaN(nb)&&na!==nb?((na>nb)===(hi>0)?1:-1):0;
+      return `<tr><td>${l}</td><td class="${w>0?'win':''}">${a}</td><td class="${w<0?'win':''}">${b}</td></tr>`;}).join('')+`</table></div>`;
+}
+function openRecap(qi){
+  renderCard(); const [u,t]=score(S), L=PER[qi];
+  const qp=(side)=>S.poss.filter(p=>p.side===side&&p.q===qi).reduce((a,p)=>a+p.pts,0);
+  const second=qi===1?recapTable('1st half',p=>p.q<=1,[0,1]):recapTable('Game so far',()=>true,[0,1,2,3,4,5,6,7]);
+  const body=$('tcBody'), head=body.querySelector('.tchead'), pf=body.querySelectorAll('.tcbox')[0];
+  body.innerHTML=`<div class="tcrecap"><div><span>${L} score</span><b>${esc(usName())} ${qp('O')} · ${esc(S.opp)} ${qp('D')}</b></div><div><span>Game</span><b>${u}-${t}</b></div></div>`+
+    (head?head.outerHTML:'')+(pf?pf.outerHTML:'')+`<div class="tcgrid">${recapTable(L+' only',p=>p.q===qi,[qi])}${second}</div>`;
+  $('tcLabel').textContent=(qi===1?'Halftime · ':'')+L+' recap'; $('tocard').hidden=false; $('tcDone').focus();
+}
 function closeCard(){ $('tocard').hidden=true; }
 function renderCard(){
   const [u,t]=score(S), q=Math.min(S.period,3), L=flowLines();
@@ -1751,6 +1875,7 @@ function render(){
   document.querySelectorAll('.k.obk').forEach(b=>b.disabled=!!S.ft);
   if(obOpen&&S.ft)obOpen=false;
   $('obBox').hidden=!obOpen;
+  { const t=TRK(); $('huRow').hidden=!(t.chg||t.defl); $('huChg').hidden=!t.chg; $('huDefl').hidden=!t.defl; $('huChg').disabled=S.cur.side!=='D'||!!S.ft||!!S.awaitReb; }
   { const le=S.cur.ev[S.cur.ev.length-1], showSF=!!S.awaitReb&&!S.ft&&!obOpen&&(le==='x2'||le==='x3');
     $('sfBar').hidden=!showSF;
     if(showSF){ const n=le==='x3'?3:2, weShot=S.cur.side==='O';
@@ -1832,7 +1957,7 @@ function render(){
     row('2PT',`${O.t2m}/${O.t2a}`,`${D.t2m}/${D.t2a}`)+
     row('3PT',`${O.t3m}/${O.t3a} · ${pct(O.t3m,O.t3a)}`,`${D.t3m}/${D.t3a} · ${pct(D.t3m,D.t3a)}`)+
     row('FT',`${O.ftm}/${O.fta} · ${pct(O.ftm,O.fta)}`,`${D.ftm}/${D.fta} · ${pct(D.ftm,D.fta)}`)+
-    row('Turnovers',O.to,D.to)+row('Off rebounds',O.orb,D.orb)+row('2nd chance pts',O.scp,D.scp)+QROWS.map(([l,k])=>row(l,qk(O,k,'O'),qk(D,k,'D'))).join('')+row('Possessions',O.poss,D.poss)+(TRK().ast?row('Assists',PS.T.ast,'–'):'');
+    row('Turnovers',O.to,D.to)+row('Off rebounds',O.orb,D.orb)+row('2nd chance pts',O.scp,D.scp)+hustleRows()+QROWS.map(([l,k])=>row(l,qk(O,k,'O'),qk(D,k,'D'))).join('')+row('Possessions',O.poss,D.poss)+(TRK().ast?row('Assists',PS.T.ast,'–'):'');
   const PT=anyTrk()?ptable(PLIST):null; $('pWrap').hidden=!PT;
   if(PT){ $('pNote').textContent=PT.un?'Unassigned row: plays not tagged yet':'';
     $('ptbl').innerHTML=`<tr>${PT.head.map((h,i)=>`<th style="${i<2?'text-align:left':''}">${h}</th>`).join('')}</tr>`+
@@ -1854,6 +1979,7 @@ function render(){
   $('feed').querySelectorAll('[data-pid]').forEach(d=>{d.onclick=()=>openPlay(+d.dataset.pid-1);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPlay(+d.dataset.pid-1);}};});
   document.querySelectorAll('[data-trk]').forEach(cb=>{cb.checked=!!TRK()[cb.dataset.trk];});
   renderSetup();
+  try{renderStrip();}catch(e){}
   if($('finalBtn'))$('finalBtn').textContent=S.final?'Final ✓ saved to season':'Final: save to season';
 
   if(document.activeElement!==$('oppName'))$('oppName').value=S.opp;
@@ -1865,7 +1991,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 
 /* Wiring */
 document.querySelectorAll('.k').forEach(b=>b.onclick=()=>act(b.dataset.a));
-$('and1Btn').onclick=and1FT;
+$('and1Btn').onclick=and1Start;
 $('sfBtn').onclick=()=>{ if(!S.awaitReb||S.ft)return;
   if(S.cur.side==='O'&&!oppOn()){ oppFoul(null); return; }   // they fouled our shooter: one tap
   openFoul(); toast(S.cur.side==='O'?'Tap who fouled, or the team foul button':'Tap our player who fouled'); };
@@ -1884,8 +2010,11 @@ $('endPoss').onclick=()=>{snap();closeInto(S,S.cur,'other');commit();};
 $('flip').onclick=()=>{snap();S.cur.side=S.cur.side==='O'?'D':'O';commit();};
 $('fixBtn').onclick=()=>{fixMode=!fixMode;render();};
 $('oppFoul').onclick=oppFoul;
-$('foulOpp').onclick=()=>{$('foulSheet').hidden=true;oppFoul();};
-$('foulCancel').onclick=()=>{$('foulSheet').hidden=true;render();};
+$('foulOpp').onclick=()=>{$('foulSheet').hidden=true; if(and1Mode){ and1Mode=false; snap(); recThemFoul(null); and1FT(true); return; } oppFoul();};
+document.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.ct.split('|'); coachTech(t,k);});
+$('huChg').onclick=()=>huOpen('chg'); $('huDefl').onclick=()=>huOpen('defl');
+$('huTeam').onclick=()=>huDo(null); $('huCancel').onclick=()=>{huMode=null;$('huBox').hidden=true;render();};
+$('foulCancel').onclick=()=>{$('foulSheet').hidden=true;and1Mode=false;render();};
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));render();});
 $('usName').oninput=e=>{S.us=e.target.value.trim()||'FAIRMONT';save();render();};
 $('oppName').oninput=e=>{S.opp=e.target.value||'Opponent';save();render();};
@@ -2008,6 +2137,7 @@ function seasonPlayerCols(list){
   if(any('pts'))c.push(['FT',r=>r.ftm+'-'+r.fta],['FT%',r=>pct(r.ftm,r.fta)]);
   if(any('reb'))c.push(['REB',r=>r.oreb+r.dreb],['RPG',r=>avg(r.oreb+r.dreb,r.gp)]);
   if(any('ast'))c.push(['AST',r=>r.ast]); if(any('stl'))c.push(['STL',r=>r.stl]); if(any('blk'))c.push(['BLK',r=>r.blk]); if(any('to'))c.push(['TO',r=>r.tov]);
+  if(any('chg'))c.push(['CHG',r=>r.chg||0]); if(any('defl'))c.push(['DEFL',r=>r.defl||0]);
   c.push(['PF',r=>r.pf]); return c;
 }
 function seasonTeamRows(A,n){
