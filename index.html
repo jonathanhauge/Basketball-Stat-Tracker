@@ -129,6 +129,20 @@ input[type=date],select{width:100%;border:1px solid var(--line);background:var(-
 .board>.ftstrip{grid-column:1 / -1;grid-row:auto;margin:0;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
 .board>.ftstrip .fk{color:var(--on-navy-muted)} .board>.ftstrip .w{color:#ffb347} .board>.ftstrip .x{color:#ff8a84}
 .ftstrip .fk.them{border-left:1px solid var(--line);padding-left:10px}
+.lastplay{display:flex;width:100%;gap:10px;align-items:center;justify-content:space-between;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--off);border-radius:4px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;text-align:left;min-height:48px}
+.lastplay.D{border-left-color:var(--def)} .lastplay.N{border-left-color:var(--gray)}
+.lastplay .lt{min-width:0}.lastplay .lt small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lastplay b{white-space:nowrap;font-size:16px}
+.tobar{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tobar button{min-height:44px;border-radius:6px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:13px;font-weight:700;line-height:1.15;padding:4px 6px}
+.tobar button small{display:block;font-size:11px;font-weight:600;color:var(--on-navy-muted)}
+.tobar button.us{border-left:5px solid var(--off)} .tobar button.th{border-left:5px solid var(--def)}
+.tobar button[disabled]{opacity:.4}
+.fixbox{border:2px solid var(--ink);border-radius:6px;padding:10px;margin-top:10px}
+.fixbox .fxrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.fixbox .fxrow>span{font-size:13px;font-weight:700;color:var(--ink);min-width:72px}
+.fixbox .btn.sel{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.fixbox .del{border-color:var(--def);color:var(--def)}
 .tcbox{background:#fff;color:var(--ink);border-radius:8px;padding:12px;margin-top:12px;min-width:0}
 .tcbt{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .tcbt small{font-size:11px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted)}
@@ -334,7 +348,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .k.make span{color:var(--on-navy-muted)}
 .k.miss{border-style:dashed;border-color:var(--gray)}
 .k.to{border-color:var(--def);color:var(--def)}
-.k.reb.hot{background:var(--warn);border-color:var(--warn);color:#fff}
+.grid .k.make{background:var(--off);border-color:var(--off)}
+.grid.def .k.make{background:var(--def);border-color:var(--def)}
+.grid .k.make span{color:rgba(255,255,255,.85)}
+.grid .k.miss{border-color:var(--off);color:var(--off)}
+.grid.def .k.miss{border-color:var(--def);color:var(--def)}
+.grid .k[data-a=ft]{border-color:var(--off)} .grid.def .k[data-a=ft]{border-color:var(--def)}
+.k.reb.hot{background:var(--warn);border-color:var(--warn);color:#fff;animation:rebPulse 1.1s ease-in-out infinite}
+@keyframes rebPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,123,0,.7)}50%{box-shadow:0 0 0 8px rgba(224,123,0,0)}}
+.grid.waitreb .k:not(.reb):not(.foulk):not(.obk){opacity:.25}
+@media (prefers-reduced-motion:reduce){.k.reb.hot{animation:none;outline:4px solid var(--warn);outline-offset:2px}}
 .k.reb.hot span{color:#fff}
 .k[disabled]{opacity:.35;cursor:not-allowed}
 .k.foulk{grid-column:5;grid-row:1;border-color:var(--warn);color:var(--warn)}
@@ -418,6 +441,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .tile.O{border-top-color:var(--off)} .tile.D{border-top-color:var(--def)}
 .tile .v3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:2px}
 .tile .v3 span{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.tile .v3.v2{grid-template-columns:repeat(2,1fr)}
 .tile .v3 b{display:block;font-size:24px;line-height:1.1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
 th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--hair);font-size:13px;color:var(--text)}
@@ -490,7 +514,7 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
       <div><div class="lab" id="sideLab">Offense</div><div class="trail" id="trail"></div></div>
       <div style="display:flex;gap:6px;align-items:center"><button class="btn" id="flip">Switch side</button><button class="undo" id="undo" aria-label="Undo last play" title="Undo last play"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button></div>
     </div>
-    <div class="grid">
+    <div class="grid" id="keys">
       <button class="k make" data-a="m2">2<span>Make</span></button>
       <button class="k make" data-a="m3">3<span>Make</span></button>
       <button class="k miss" data-a="x2">X2<span>Miss</span></button>
@@ -502,6 +526,7 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
       <button class="k obk" data-a="ob">OB<span>Out of bounds</span></button>
       <button class="k foulk" data-a="foul">FOUL<span>Either team</span></button>
     </div>
+    <button class="lastplay" id="lastPlay" hidden></button>
     <div class="tagstrip" id="tagStrip" hidden>
       <div class="taghead"><div class="tagq" id="tagQ"></div><div class="tagbtns"><button class="btn" id="tagNone" hidden>No assist</button><button class="btn" id="tagSkip">Skip</button></div></div>
       <div class="pchips" id="tagChips"></div>
@@ -807,6 +832,14 @@ function commit(){save();render();}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),1400);}
 
 /* Actions */
+function renderLast(){
+  const el=$('lastPlay'); if(!el)return; const f=S.feed[0];
+  if(!f){el.hidden=true;return;}
+  const P=f.pid?S.poss[f.pid-1]:null, txt=P?(P.side==='O'?usName():S.opp)+': '+label(P):f.txt;
+  el.hidden=false; el.className='lastplay '+(P?P.side:'N');
+  el.innerHTML=`<span class="lt"><small>Last play${P?' · tap to fix':''}</small>${esc(txt)}</span><b>${esc(f.sc||'')}</b>`;
+  el.onclick=()=>{ if(P)openPlay(f.pid-1); };
+}
 function closeSheets(){['foulSheet','tipSheet','huBox'].forEach(id=>$(id).hidden=true); obOpen=false; and1Mode=false; huMode=null;}
 let obOpen=false;
 function obKeep(){
@@ -1016,10 +1049,51 @@ function ptable(list,team){
   const anyUn=['pts','fga','fta','oreb','dreb','tov'].some(k=>un[k]>0);
   return {head:['#','Player',...cols.map(c=>c[0])],rows,un:anyUn?unCells:null,tot:cols.map(([h,f])=>(h==='STL')?T.stl:(h==='BLK')?T.blk:f(T))};
 }
-function openPlay(pi){
+function openPlay(pi){ fixDel=false;
   const P=S.poss[pi]; if(!P)return; dlgPid=pi; dlgShot=0; if(locAsk&&locAsk.where==='dlg')locAsk=null; renderDlg(); $('dlg').hidden=false; $('dlgDone').focus();
 }
 let dlgPid=null, untagOnly=false, dlgShot=0;
+/* Fix a logged play: change team, change or remove a step, add a step, or delete the play */
+let fixDel=false;
+const FXOPT=[['m2','Made 2'],['m3','Made 3'],['x2','Missed 2'],['x3','Missed 3'],['to','Turnover']];
+const FXNAME={m2:'Made 2',m3:'Made 3',x2:'Missed 2',x3:'Missed 3',to:'Turnover',orb:'Off reb',jb:'Jump ball'};
+function fixHTML(P){
+  const evName=e=>e.startsWith('ft:')?(e==='ft:1/1'?'FT make':e==='ft:0/1'?'FT miss':'FT '+e.slice(3)):(FXNAME[e]||e);
+  let h=`<div class="fixbox"><div class="slotlab"><span>Fix this play</span><span style="font-weight:500;color:var(--muted);font-size:12px">Undo also works</span></div>`;
+  h+=`<div class="fxrow"><span>Team</span>${[['O',usName()],['D',S.opp]].map(([k,l])=>`<button class="btn ${P.side===k?'sel':''}" data-fxside="${k}">${esc(l)}</button>`).join('')}</div>`;
+  P.ev.forEach((e,i)=>{
+    const opts=/^[mx][23]$|^to$/.test(e)?FXOPT:e.startsWith('ft:')&&/\/1$/.test(e)?[['ft:1/1','FT make'],['ft:0/1','FT miss']]:null;
+    h+=`<div class="fxrow"><span>Step ${i+1}</span>${opts?opts.map(([k,l])=>`<button class="btn ${e===k?'sel':''}" data-fxset="${i}|${k}">${l}</button>`).join(''):`<b style="font-size:14px">${esc(evName(e))}</b>`}${P.ev.length>1?`<button class="btn del" data-fxrm="${i}" aria-label="Remove step ${i+1}">Remove</button>`:''}</div>`;
+  });
+  h+=`<div class="fxrow"><span>Add</span>${[['m2','Made 2'],['m3','Made 3'],['ft:1/1','FT make'],['ft:0/1','FT miss'],['orb','Off reb']].map(([k,l])=>`<button class="btn" data-fxadd="${k}">+ ${l}</button>`).join('')}</div>`;
+  h+=`<div class="fxrow"><span>Ended</span>${[['score','Scored'],['miss','Def reb'],['to','Turnover'],['other','Other']].map(([k,l])=>`<button class="btn ${P.end===k?'sel':''}" data-fxend="${k}">${l}</button>`).join('')}</div>`;
+  h+=fixDel?`<div class="confirm" style="margin-top:10px"><div style="font-weight:600;margin-bottom:8px">Delete this whole play? The score and stats update.</div><div class="fixrow"><button class="btn grow del" id="fxDelYes">Yes, delete it</button><button class="btn grow" id="fxDelNo">Keep it</button></div></div>`
+    :`<div class="fxrow"><button class="btn del" id="fxDel">Delete this play</button></div>`;
+  return h+`</div>`;
+}
+function shiftTags(P,i,dir){ if(!P.tg)return; const n={}; Object.keys(P.tg).forEach(k=>{ if(k==='end'||isNaN(+k)){n[k]=P.tg[k];return;} const j=+k; if(dir<0){ if(j===i)return; n[j>i?j-1:j]=P.tg[k]; } else n[j]=P.tg[k]; }); P.tg=n; }
+function autoEnd(P){ if(!['score','miss','to'].includes(P.end))return; const e=P.ev[P.ev.length-1]||'';
+  if(e==='to')P.end='to'; else if(/^m[23]$/.test(e)||(e.startsWith('ft:')&&!ftMiss(e)))P.end='score'; else if(/^x[23]$/.test(e)||(e.startsWith('ft:')&&ftMiss(e)))P.end='miss'; }
+function refreshFeed(){
+  const cu=[];let u=0,t=0; S.poss.forEach(p=>{ if(p.side==='O')u+=p.pts; else t+=p.pts; cu.push(u+'-'+t); });
+  let lastSc='0-0'; for(let i=S.feed.length-1;i>=0;i--){ const f=S.feed[i]; if(f.pid&&S.poss[f.pid-1]){ const P=S.poss[f.pid-1]; f.sc=cu[f.pid-1]; f.o=P.side; f.q=P.q; f.txt=(P.side==='O'?usName():S.opp)+': '+label(P); lastSc=f.sc; } else if(f.pid){ /* removed */ } else f.sc=lastSc; }
+}
+function afterFix(P){ P.pts=ptsOf(P.ev); refreshFeed(); commit(); renderDlg(); toast('Play updated'); }
+function bindFix(P){
+  const B=$('dlgBody');
+  B.querySelectorAll('[data-fxside]').forEach(b=>b.onclick=()=>{ if(P.side===b.dataset.fxside)return; snap(); P.side=b.dataset.fxside; afterFix(P); });
+  B.querySelectorAll('[data-fxset]').forEach(b=>b.onclick=()=>{ const [i,k]=b.dataset.fxset.split('|'); if(P.ev[+i]===k)return; snap(); const was=P.ev[+i]; P.ev[+i]=k;
+    if(P.tg&&P.tg[i]){ if(k[0]!=='m')delete P.tg[i].ast; if(k==='to'||was==='to'){ delete P.tg[i].xy; delete P.tg[i].ast; delete P.tg[i].blk; } }
+    autoEnd(P); afterFix(P); });
+  B.querySelectorAll('[data-fxrm]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.fxrm; snap(); P.ev.splice(i,1); shiftTags(P,i,-1); autoEnd(P); afterFix(P); });
+  B.querySelectorAll('[data-fxadd]').forEach(b=>b.onclick=()=>{ snap(); P.ev.push(b.dataset.fxadd); autoEnd(P); afterFix(P); });
+  B.querySelectorAll('[data-fxend]').forEach(b=>b.onclick=()=>{ if(P.end===b.dataset.fxend)return; snap(); P.end=b.dataset.fxend; afterFix(P); });
+  if($('fxDel'))$('fxDel').onclick=()=>{fixDel=true;renderDlg();};
+  if($('fxDelNo'))$('fxDelNo').onclick=()=>{fixDel=false;renderDlg();};
+  if($('fxDelYes'))$('fxDelYes').onclick=()=>{ snap(); const i=dlgPid; S.poss.splice(i,1); S.tag=null;
+    S.feed=S.feed.filter(f=>f.pid!==i+1).map(f=>f.pid>i+1?Object.assign({},f,{pid:f.pid-1}):f);
+    fixDel=false; refreshFeed(); $('dlg').hidden=true; commit(); toast('Play deleted'); };
+}
 function renderDlg(){
   const P=S.poss[dlgPid]; if(!P){$('dlg').hidden=true;return;}
   const team=P.side==='O'?'us':'them';
@@ -1029,6 +1103,7 @@ function renderDlg(){
   $('dlgSub').innerHTML=`<div class="pdscore"><span>Before <b>${u}-${t}</b></span><span>After <b>${u2}-${t2}</b></span><span>Points <b>${P.pts}</b></span></div>`;
   const steps=labelParts(P);
   let h=`<ol class="steps">${steps.map(x=>`<li>${esc(x.charAt(0).toUpperCase()+x.slice(1))}</li>`).join('')}</ol>`;
+  h+=fixHTML(P);
   // shots in this possession
   const shotIdx=P.ev.map((e,i)=>/^[mx][23]$/.test(e)?i:-1).filter(i=>i>=0);
   if(shotIdx.length){
@@ -1051,6 +1126,7 @@ function renderDlg(){
       <div class="pchips">${chipsHTML(v,x.field==='ast'?getTag(P,x.key,'by'):undefined,'data-s'+j,x.team)}</div>
       ${nl?`<div class="fixrow"><button class="btn ${v===-1?'sel':''}" data-none="${j}">${nl}</button></div>`:''}</div>`;});
   $('dlgBody').innerHTML=h;
+  bindFix(P);
   if($('dlgFb'))$('dlgFb').onclick=()=>{snap(); if(P.fb)delete P.fb; else P.fb=true; commit(); renderDlg();};
   $('dlgBody').querySelectorAll('[data-pds]').forEach(b=>b.onclick=()=>{dlgShot=+b.dataset.pds; if(locAsk&&locAsk.where==='dlg')locAsk=null; renderDlg();});
   $('dlgBody').querySelectorAll('[data-loca]').forEach(b=>b.onclick=()=>locAnswer(b.dataset.loca==='1'));
@@ -1850,8 +1926,11 @@ function render(){
     <div class="team"><div class="score">${u}</div><div style="min-width:0"><div class="tname">${esc(usName())}</div><div class="tsub">Fouls ${S.tf.us[q]}${S.tf.them[q]>=5?' · we shoot bonus':''}</div>${btos('us')}</div></div>
     <div class="mid"><div class="periods">${PER.map((p,i)=>`<button data-p="${i}" class="${i===S.period?'on':''}">${p}</button>`).join('')}</div>
       <button class="arrow" id="arrow" aria-label="Possession arrow, tap to flip">${S.arrow==='us'?'◀ ARROW':'ARROW ▶'}</button>${S.final?'<div class="finaltag">FINAL</div>':''}</div>
-    <div class="team r"><div style="min-width:0"><div class="tname">${esc(S.opp)}</div><div class="tsub">Fouls ${S.tf.them[q]}${S.tf.us[q]>=5?' · they shoot bonus':''}</div>${btos('them')}</div><div class="score">${t}</div></div>`;
+    <div class="team r"><div style="min-width:0"><div class="tname">${esc(S.opp)}</div><div class="tsub">Fouls ${S.tf.them[q]}${S.tf.us[q]>=5?' · they shoot bonus':''}</div>${btos('them')}</div><div class="score">${t}</div></div>
+    <div class="tobar">${[['us','full'],['us','s30'],['them','full'],['them','s30']].map(([k,kind])=>{const left=(kind==='full'?3:2)-S.to[k][kind];
+      return `<button class="${k==='us'?'us':'th'}" data-tb="${k}|${kind}" ${left?'':'disabled'}>${esc((k==='us'?usName():S.opp).slice(0,12))} ${kind==='full'?'full TO':'30 TO'}<small>${left} left</small></button>`;}).join('')}</div>`;
   $('board').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPeriod(+b.dataset.p));
+  $('board').querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{const [k,kind]=b.dataset.tb.split('|'); if((kind==='full'?3:2)-S.to[k][kind]>0)timeout(k,kind);});
   $('arrow').onclick=()=>{snap();flipArrow();commit();toast('Arrow now to '+tName(S.arrow));};
   $('sampleNote').hidden=!S.sample;
 
@@ -1870,7 +1949,9 @@ function render(){
   const side=S.cur.side; const sEl=$('side'); sEl.className='side '+side;
   $('sideLab').textContent=side==='O'?'Offense · our ball':'Defense · '+S.opp;
   $('trail').textContent=S.cur.ev.length?label({ev:S.cur.ev,pts:ptsOf(S.cur.ev)})+(S.awaitReb?' … who got the rebound?':''):'New possession';
-  document.querySelectorAll('.k.reb').forEach(b=>{b.classList.toggle('hot',S.awaitReb);b.disabled=!S.awaitReb||!!S.ft;});
+  document.querySelectorAll('.k.reb').forEach(b=>{b.classList.toggle('hot',!!S.awaitReb&&!S.ft);b.disabled=!S.awaitReb||!!S.ft;});
+  $('keys').classList.toggle('def',S.cur.side==='D'); $('keys').classList.toggle('waitreb',!!S.awaitReb&&!S.ft);
+  renderLast();
   document.querySelectorAll('.k:not(.reb):not(.foulk):not(.obk)').forEach(b=>b.disabled=S.awaitReb||!!S.ft);
   document.querySelectorAll('.k.obk').forEach(b=>b.disabled=!!S.ft);
   if(obOpen&&S.ft)obOpen=false;
@@ -1925,21 +2006,21 @@ function render(){
   const r=stats(), O=r.O, D=r.D;
   $('tiles').innerHTML=`
     <div class="tile O"><div class="l">Off pts / poss</div><div class="v">${ppp(O)}</div><div class="s">${O.pts} pts on ${O.poss} poss</div></div>
-    <div class="tile D"><div class="l">Def pts / poss</div><div class="v">${ppp(D)}</div><div class="s">${D.stops} stops of ${D.poss} (${pct(D.stops,D.poss)})</div></div>
+    <div class="tile O"><div class="l">Our turnovers</div><div class="v">${O.to}</div><div class="s">${pct(O.to,O.poss)} of our trips</div></div>
     <div class="tile O"><div class="l">Pts off their TOs</div><div class="v">${O.pot}</div><div class="s">off ${O.tof} forced TOs</div></div>
-    <div class="tile D"><div class="l">Pts off our TOs</div><div class="v">${D.pot}</div><div class="s">off ${D.tof} of our TOs</div></div>
     <div class="tile O"><div class="l">Our 2nd chance pts</div><div class="v">${O.scp}</div><div class="s">off ${O.orb} off rebounds</div></div>
-    <div class="tile D"><div class="l">Their 2nd chance pts</div><div class="v">${D.scp}</div><div class="s">off ${D.orb} of their off rebounds</div></div>
     <div class="tile O"><div class="l">Our team fouls</div><div class="v">${foulsIn('us')}</div><div class="s">${filt==='game'?'all game':'in '+FLAB[filt]}</div></div>
-    <div class="tile D"><div class="l">Their team fouls</div><div class="v">${foulsIn('them')}</div><div class="s">${filt==='game'?'all game':'in '+FLAB[filt]}</div></div>
     <div class="tile O"><div class="l">Our rebounds</div><div class="v3"><span><b>${O.orb}</b>Off</span><span><b>${D.dmiss}</b>Def</span><span><b>${O.orb+D.dmiss}</b>Total</span></div></div>
-    <div class="tile D"><div class="l">Their rebounds</div><div class="v3"><span><b>${D.orb}</b>Off</span><span><b>${O.dmiss}</b>Def</span><span><b>${D.orb+O.dmiss}</b>Total</span></div></div>
     <div class="tile O"><div class="l">Our free throws</div><div class="v">${O.ftm}/${O.fta}</div><div class="s">${pct(O.ftm,O.fta)} made</div></div>
+    <div class="tile O"><div class="l">Our shooting</div><div class="v3 v2"><span><b>${O.t2m}/${O.t2a}</b>2s · ${pct(O.t2m,O.t2a)}</span><span><b>${O.t3m}/${O.t3a}</b>3s · ${pct(O.t3m,O.t3a)}</span></div></div>
+    <div class="tile D"><div class="l">Def pts / poss</div><div class="v">${ppp(D)}</div><div class="s">${D.stops} stops of ${D.poss} (${pct(D.stops,D.poss)})</div></div>
+    <div class="tile D"><div class="l">Their turnovers</div><div class="v">${D.to}</div><div class="s">${pct(D.to,D.poss)} of their trips</div></div>
+    <div class="tile D"><div class="l">Pts off our TOs</div><div class="v">${D.pot}</div><div class="s">off ${D.tof} of our TOs</div></div>
+    <div class="tile D"><div class="l">Their 2nd chance pts</div><div class="v">${D.scp}</div><div class="s">off ${D.orb} of their off rebounds</div></div>
+    <div class="tile D"><div class="l">Their team fouls</div><div class="v">${foulsIn('them')}</div><div class="s">${filt==='game'?'all game':'in '+FLAB[filt]}</div></div>
+    <div class="tile D"><div class="l">Their rebounds</div><div class="v3"><span><b>${D.orb}</b>Off</span><span><b>${O.dmiss}</b>Def</span><span><b>${D.orb+O.dmiss}</b>Total</span></div></div>
     <div class="tile D"><div class="l">Their free throws</div><div class="v">${D.ftm}/${D.fta}</div><div class="s">${pct(D.ftm,D.fta)} made</div></div>
-    <div class="tile O"><div class="l">Our 2s</div><div class="v">${O.t2m}/${O.t2a}</div><div class="s">${pct(O.t2m,O.t2a)} made</div></div>
-    <div class="tile D"><div class="l">Their 2s</div><div class="v">${D.t2m}/${D.t2a}</div><div class="s">${pct(D.t2m,D.t2a)} made</div></div>
-    <div class="tile O"><div class="l">Our 3s</div><div class="v">${O.t3m}/${O.t3a}</div><div class="s">${pct(O.t3m,O.t3a)} made</div></div>
-    <div class="tile D"><div class="l">Their 3s</div><div class="v">${D.t3m}/${D.t3a}</div><div class="s">${pct(D.t3m,D.t3a)} made</div></div>`;
+    <div class="tile D"><div class="l">Their shooting</div><div class="v3 v2"><span><b>${D.t2m}/${D.t2a}</b>2s · ${pct(D.t2m,D.t2a)}</span><span><b>${D.t3m}/${D.t3a}</b>3s · ${pct(D.t3m,D.t3a)}</span></div></div>`;
   const row=(l,a,b)=>`<tr><td>${l}</td><td>${a}</td><td>${b}</td></tr>`;
   { const L=flowLines();
     $('flowStrip').innerHTML=`<div><span>Current run</span><b>${esc(L.run)}</b></div><div><span>Longest run</span><b>${esc(L.longest)}</b></div><div><span>Largest lead</span><b>${esc(L.lead)}</b></div><div><span>Lead changes</span><b>${esc(L.changes)}</b></div><div><span>Drought (empty poss.)</span><b>${esc(L.dry)}</b></div>`;
@@ -2314,18 +2395,29 @@ function queueFinal(){
 function liveModel(){
   const [u,t]=score(S), q=Math.min(S.period,3), r=stats(()=>true), L=flowLines(), tk=TRK();
   const bu=box('us'), bt=box('them');
-  const pl=b=>b.players.map(p=>({n:p.n,name:p.name,gs:p.gs?1:0,pts:p.pts,fgm:p.fgm,fga:p.fga,t3m:p.t3m,t3a:p.t3a,ftm:p.ftm,fta:p.fta,reb:p.oreb+p.dreb,ast:p.ast,stl:p.stl,blk:p.blk,to:p.tov,pf:p.pf}));
+  const pl=(b,team)=>b.players.map(p=>{ const ro=team==='us'?S.roster.find(x=>x.n===p.n):null;
+    return {n:p.n,name:p.name,gs:p.gs?1:0,pts:p.pts,fgm:p.fgm,fga:p.fga,t3m:p.t3m,t3a:p.t3a,ftm:p.ftm,fta:p.fta,oreb:p.oreb,dreb:p.dreb,reb:p.oreb+p.dreb,ast:p.ast,stl:p.stl,blk:p.blk,to:p.tov,pf:p.pf,chg:p.chg||0,defl:p.defl||0,
+      tech:ro?techs(ro):0,trouble:ro?(isOut(ro)?2:(foulTrouble(ro)||techs(ro))?1:0):((p.pf||0)>=5?2:(p.pf||0)>=3?1:0)}; });
   const team=sd=>{const x=r[sd],F=ff(x);return {pts:x.pts,poss:x.poss,fgm:x.fgm,fga:x.fga,t3m:x.t3m,t3a:x.t3a,ftm:x.ftm,fta:x.fta,to:x.to,orb:x.orb,scp:x.scp,pot:x.pot,
     paint:qk(x,'paint',sd),fb:qk(x,'fb',sd),bench:qk(x,'bench',sd),efg:F.efg,tov:F.tov,orbp:F.orb,ftr:F.ftr};};
-  const shots=k=>shotsIn(allPoss(),k,null).filter(x=>x.xy).map(x=>[x.xy[0],x.xy[1],x.made?1:0,validN(x.by)?x.by:null]);
-  const plays=S.feed.slice(0,12).map(f=>{const P=f.pid?S.poss[f.pid-1]:null; return {q:PER[f.q]||'',txt:P?(P.side==='O'?usName():S.opp)+': '+label(P):f.txt,sc:f.sc||'',o:P?P.side:''};});
-  return {v:1,gid:S.gid,updated:new Date().toISOString(),final:!!S.final,us:usName(),opp:S.opp,period:PER[S.period],score:[u,t],
+  const tm=x=>({pts:x.pts,poss:x.poss,stops:x.stops,fgm:x.fgm,fga:x.fga,t2m:x.t2m,t2a:x.t2a,t3m:x.t3m,t3a:x.t3a,ftm:x.ftm,fta:x.fta,to:x.to,orb:x.orb,dmiss:x.dmiss,scp:x.scp,pot:x.pot,paint:x.paint,fb:x.fb,bench:x.bench});
+  const per=[];
+  for(let i=0;i<=S.period;i++){ const s=stats(p=>p.q===i), hu={chg:0,defl:0};
+    S.poss.concat([S.cur]).forEach(p=>{ const pq=p===S.cur?S.period:p.q; if(p.hu&&pq===i)p.hu.forEach(h=>{ if(hu[h.k]!=null)hu[h.k]++; }); });
+    per.push({O:tm(s.O),D:tm(s.D),fu:(S.pf&&S.pf.us[i])||0,ft:(S.pf&&S.pf.them[i])||0,hu}); }
+  const avail={paintO:qk(r.O,'paint','O')!=='–',paintD:qk(r.D,'paint','D')!=='–',fb:!!tk.fb,benchO:qk(r.O,'bench','O')!=='–',benchD:qk(r.D,'bench','D')!=='–',chg:!!tk.chg,defl:!!tk.defl};
+  let a=0,b=0; const margin=[[0,0]]; S.poss.forEach(p=>{ if(p.side==='O')a+=p.pts; else b+=p.pts; margin.push([p.q,a-b]); });
+  const shots=k=>shotsIn(allPoss(),k,null).filter(x=>x.xy).map(x=>[x.xy[0],x.xy[1],x.made?1:0,validN(x.by)?x.by:null,x.q==null?S.period:x.q]);
+  const plays=S.feed.slice(0,250).map(f=>{const P=f.pid?S.poss[f.pid-1]:null; return {q:PER[f.q]||'',qi:f.q,txt:P?(P.side==='O'?usName():S.opp)+': '+label(P):f.txt,sc:f.sc||'',o:P?P.side:'',pts:P?P.pts:0};});
+  const C=S.coach||{}, cz=k=>{const c=C[k]; return c?{d:c.d,i:c.i,out:c.d>=2||c.d+c.i>=3}:{d:0,i:0,out:false};};
+  return {v:2,gid:S.gid,updated:new Date().toISOString(),final:!!S.final,us:usName(),opp:S.opp,period:PER[S.period],pi:S.period,perLabels:PER.slice(0,S.period+1),score:[u,t],
     line:{us:bu.line,them:bt.line},fouls:{us:S.tf.us[q],them:S.tf.them[q]},
     to:{us:{full:3-S.to.us.full,s30:2-S.to.us.s30},them:{full:3-S.to.them.full,s30:2-S.to.them.s30}},arrow:S.arrow,
     info:{date:S.info.date||'',site:S.info.site||'home',loc:S.info.loc||''},
-    flow:{run:L.run,longest:L.longest,lead:L.lead,changes:L.changes,dry:L.dry},
-    team:{O:team('O'),D:team('D')},track:{pts:!!tk.pts,miss:!!tk.miss,reb:!!tk.reb,ast:!!tk.ast,stl:!!tk.stl,blk:!!tk.blk,to:!!tk.to,chart:!!tk.chart,fb:!!tk.fb,opp:oppOn()},
-    players:pl(bu),oppPlayers:oppOn()?pl(bt):[],plays,shots:{us:tk.chart?shots('us'):[],them:tk.chart&&tk.chartOpp?shots('them'):[]}};
+    flow:{run:L.run,longest:L.longest,lead:L.lead,changes:L.changes,dry:L.dry,leadU:L.f?L.f.maxU:0,leadT:L.f?L.f.maxT:0,nChanges:L.f?L.f.changes:0},
+    team:{O:team('O'),D:team('D')},per,avail,margin,coach:{us:cz('us'),them:cz('them')},
+    track:{pts:!!tk.pts,miss:!!tk.miss,reb:!!tk.reb,ast:!!tk.ast,stl:!!tk.stl,blk:!!tk.blk,to:!!tk.to,chart:!!tk.chart,fb:!!tk.fb,chg:!!tk.chg,defl:!!tk.defl,opp:oppOn()},
+    players:pl(bu,'us'),oppPlayers:oppOn()?pl(bt,'them'):[],plays,shots:{us:tk.chart?shots('us'):[],them:tk.chart&&tk.chartOpp?shots('them'):[]}};
 }
 async function syncSaveTest(){
   SY.url=$('syUrl').value.trim(); SY.key=$('syKey').value.trim(); SY.live=$('syLive').checked; saveSY();
