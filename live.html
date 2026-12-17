@@ -102,6 +102,10 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 32px}
 .cr.dim .bar i{opacity:.35}
 .ff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ffc{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.sqbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--hair);margin:6px 0 12px}.sqbar i{display:block;height:100%}
+.sqg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sqg span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}.sqg span i{width:11px;height:11px;border-radius:50%}
+.sqg b{display:block;font:700 26px/1.15 var(--body);color:var(--ink);font-variant-numeric:tabular-nums}.sqg small{font-size:12px;color:var(--muted)}
 .ffc span{font-size:13px;color:var(--muted)}.ffc div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;margin-top:4px}
 .ffc b{font-size:22px;color:var(--ink)}.ffc em{font-style:normal;font-size:13px;font-weight:700}
 .win{color:var(--us)}.lose{color:var(--them)}
@@ -115,6 +119,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 32px}
   <div><h2>Leaders</h2><div class="leaders" id="leaders"></div></div>
   <div class="two">
     <div class="card"><h2>Head to head</h2><div class="legend" id="legend"></div><div class="cmp" id="h2h"></div></div>
+    <div id="sqSum" hidden></div>
     <div class="card"><h2>Four Factors</h2><p style="margin:0 0 10px;font-size:14px">The four things that decide most games. Blue edge wins the category.</p><div class="ff" id="ff"></div></div>
   </div>
 </section>
@@ -181,8 +186,8 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px
 .zt .zb i{display:block;height:100%}
 </style>
 <section class="view" id="v-shots">
-  <div class="card"><h2>Shot chart</h2><div class="chips" id="shT"></div><select id="shP" aria-label="Player"></select>
-    <div class="shot" style="margin-top:12px"><div id="court"></div><div><table class="zt" id="zt"></table><p class="hint" style="margin-top:10px">Filled dot = make, ✕ = miss. Spots are where the bench charted each shot.</p></div></div></div>
+  <div class="card"><h2>Shot chart</h2><div class="chips" id="shT"></div><select id="shP" aria-label="Player"></select><div class="chips" id="shQ" style="margin-top:10px" hidden></div>
+    <div class="shot" style="margin-top:12px"><div id="court"></div><div><table class="zt" id="zt"></table><div id="shSq"></div><p class="hint" style="margin-top:10px">Filled dot = make, ✕ = miss. Graded shots show <b style="color:#1f8a3b">green</b>, <b style="color:#b38600">yellow</b> or <b style="color:#c62828">red</b>.</p></div></div></div>
 </section>
 </main>
 <footer>Kettering Fairmont Athletics · updates every 15 seconds</footer>
@@ -196,11 +201,14 @@ const last=s=>String(s||'').trim().split(' ').pop();
 const sid=(new URLSearchParams(location.search).get('s')||'').trim();
 const FEED=/^[\w-]{20,}$/.test(sid)?'https://script.google.com/macros/s/'+sid+'/exec?type=live':(/^https:\/\/script\.google\.com\//.test(sid)?sid+(sid.includes('?')?'&':'?')+'type=live':'');
 let M=null,fails=0,timer=null;
-const ui={tab:'summary',per:'game',bxTeam:'us',grp:'all',sk:'pts',asc:false,pq:'all',pt:'all',only:false,shT:'us',shP:'all'};
+const SQ=[['g','Green','#1f8a3b'],['y','Yellow','#e0a800'],['r','Red','#c62828']],SQC={g:'#1f8a3b',y:'#e0a800',r:'#c62828'};
+function sqCard(x,title){ const n=SQ.reduce((a,[k])=>a+(x['sq'+k+'a']||0),0); if(!n)return '';
+  return `<div class="card"><h2>${esc(title)}</h2><p class="hint">${n} graded shots · ${pct(x.sqga||0,n)} green. Green = good shot, Yellow = decent, Red = bad.</p><div class="sqbar">${SQ.map(([k])=>x['sq'+k+'a']?`<i style="width:${x['sq'+k+'a']/n*100}%;background:${SQC[k]}"></i>`:'').join('')}</div><div class="sqg">${SQ.map(([k,l])=>{const a=x['sq'+k+'a']||0,m=x['sq'+k+'m']||0,p=x['sq'+k+'p']||0;return `<div><span><i style="background:${SQC[k]}"></i>${l}</span><b>${m}/${a}</b><small>${pct(m,a)} · ${a?(p/a).toFixed(2):'–'} pts/shot</small></div>`;}).join('')}</div></div>`; }
+const ui={shQ:'all',tab:'summary',per:'game',bxTeam:'us',grp:'all',sk:'pts',asc:false,pq:'all',pt:'all',only:false,shT:'us',shP:'all'};
 try{const h=location.hash.slice(1);if(['summary','team','box','plays','shots'].includes(h))ui.tab=h;}catch(e){}
 
 // ---------- helpers on the feed ----------
-const KS=['pts','poss','stops','fgm','fga','t2m','t2a','t3m','t3a','ftm','fta','to','orb','dmiss','scp','pot','paint','fb','bench'];
+const KS=['sqga','sqgm','sqgp','sqya','sqym','sqyp','sqra','sqrm','sqrp','pts','poss','stops','fgm','fga','t2m','t2a','t3m','t3a','ftm','fta','to','orb','dmiss','scp','pot','paint','fb','bench'];
 function sumPer(idx){ const z=()=>Object.fromEntries(KS.map(k=>[k,0])); const o={O:z(),D:z(),fu:0,ft:0,chg:0,defl:0};
   idx.forEach(i=>{const p=M.per&&M.per[i]; if(!p)return; KS.forEach(k=>{o.O[k]+=+p.O[k]||0;o.D[k]+=+p.D[k]||0;}); o.fu+=p.fu||0;o.ft+=p.ft||0;o.chg+=(p.hu&&p.hu.chg)||0;o.defl+=(p.hu&&p.hu.defl)||0;});
   return o; }
@@ -278,6 +286,7 @@ function renderSummary(){
   $('h2h').innerHTML=[row('Field goal %',r(O.fgm,O.fga),r(D.fgm,D.fga),pc),row('3-point %',r(O.t3m,O.t3a),r(D.t3m,D.t3a),pc),row('Free throw %',r(O.ftm,O.fta),r(D.ftm,D.fta),pc),
     row('Rebounds',O.orb+D.dmiss,D.orb+O.dmiss),row('Turnovers',O.to,D.to,v=>v,1),row('Pts off turnovers',O.pot,D.pot),row('2nd chance pts',O.scp,D.scp),
     av.paintO||av.paintD?row('Pts in the paint',av.paintO?O.paint:0,av.paintD?D.paint:0):'',av.fb?row('Fast break pts',O.fb,D.fb):'',av.benchO||av.benchD?row('Bench pts',av.benchO?O.bench:0,av.benchD?D.bench:0):''].join('');
+  $('sqSum').innerHTML=sqCard(O,M.us+' shot quality'); $('sqSum').hidden=!$('sqSum').innerHTML;
   const a=ffOf(O,D),b=ffOf(D,O);
   $('ff').innerHTML=[['Effective FG %','efg',0],['Turnover %','tov',1],['Off rebound %','orb',0],['FT rate','ftr',0]].map(([l,k,low])=>{const x=a[k],y=b[k],w=x!=null&&y!=null&&x!==y&&(low?x<y:x>y);
     return `<div class="ffc"><span>${l}</span><div><b class="${w?'win':''}">${pc(x)}</b><em class="lose">${esc(M.opp).slice(0,10)} ${pc(y)}</em></div></div>`;}).join('');
@@ -296,6 +305,7 @@ function renderTeam(){
     ['Ball control and hustle'],['Turnovers',o.to,d.to,-1],['Pts off turnovers',o.pot,d.pot,1],['2nd chance pts',o.scp,d.scp,1],
     (av.paintO||av.paintD)&&['Pts in the paint',av.paintO?o.paint:'–',av.paintD?d.paint:'–',1],av.fb&&['Fast break pts',o.fb,d.fb,1],(av.benchO||av.benchD)&&['Bench pts',av.benchO?o.bench:'–',av.benchD?d.bench:'–',1],
     av.chg&&['Charges taken',S.chg,'–'],av.defl&&['Deflections',S.defl,'–'],
+    ...((o.sqga+o.sqya+o.sqra+d.sqga+d.sqya+d.sqra)?[['Shot quality'],...SQ.map(([k,l])=>{const f=x=>x['sq'+k+'a']?sl(x['sq'+k+'m'],x['sq'+k+'a']):'–';return [l+' shots',f(o),f(d)];})]:[]),
     ['Fouls'],['Team fouls',S.fu,S.ft,-1]].filter(Boolean);
   $('tt').innerHTML=`<tr><th>${esc(lab)}</th><th>${esc(M.us)}</th><th>${esc(M.opp)}</th></tr>`+R.map(x=>{if(x.length===1)return `<tr class="sec"><td colspan="3">${x[0]}</td></tr>`;
     const [l,a,b,hi]=x;let ca='',cb='';if(hi&&a!=='–'&&b!=='–'&&+a!==+b){const w=(+a>+b)===(hi>0);ca=w?'b':'';cb=w?'':'br';}
@@ -353,9 +363,13 @@ function renderShots(){
   const ids=[...new Set(all.map(s=>s[3]).filter(x=>x!=null))].sort((a,b)=>a-b); if(ui.shP!=='all'&&!ids.map(String).includes(ui.shP))ui.shP='all';
   $('shP').hidden=!ids.length;
   $('shP').innerHTML=`<option value="all">All players</option>`+ids.map(n=>`<option value="${n}" ${String(n)===ui.shP?'selected':''}>#${esc(n)} ${esc(names[n]||'')}</option>`).join('');
-  const S=ui.shP==='all'?all:all.filter(s=>String(s[3])===ui.shP),c=ui.shT==='us'?'#1593b3':'#d63b35',L='#9aa3b0';
+  const SP=ui.shP==='all'?all:all.filter(s=>String(s[3])===ui.shP), hasSq=all.some(s=>s[5]); if(!hasSq)ui.shQ='all';
+  $('shQ').hidden=!hasSq; $('shQ').innerHTML=[['all','All shots']].concat(SQ.map(([k,l])=>[k,l])).map(([k,l])=>`<button data-q="${k}" class="${k===ui.shQ?'on':''}">${l}</button>`).join('');
+  const T={};SQ.forEach(([k])=>{const a=SP.filter(s=>s[5]===k);T['sq'+k+'a']=a.length;T['sq'+k+'m']=a.filter(s=>s[2]).length;T['sq'+k+'p']=a.filter(s=>s[2]).reduce((x,s)=>x+(s[6]?3:2),0);});
+  $('shSq').innerHTML=hasSq?sqCard(T,(ui.shP==='all'?'':'#'+ui.shP+' ')+'Shot quality').replace('<div class="card">','<div>'):'';
+  const S=ui.shQ==='all'?SP:SP.filter(s=>s[5]===ui.shQ),c=ui.shT==='us'?'#1593b3':'#d63b35',L='#9aa3b0';
   let g=`<svg viewBox="0 0 500 340" class="court" role="img" aria-label="Shot chart"><rect x="1" y="1" width="498" height="338" fill="var(--panel)" stroke="${L}" stroke-width="3"/><rect x="190" y="1" width="120" height="189" fill="color-mix(in srgb,${c} 8%,transparent)" stroke="${L}" stroke-width="3"/><circle cx="250" cy="190" r="60" fill="none" stroke="${L}" stroke-width="3"/><line x1="220" y1="40" x2="280" y2="40" stroke="${L}" stroke-width="4"/><circle cx="250" cy="52.5" r="7.5" fill="none" stroke="${L}" stroke-width="3"/><path d="M52.5 1 L52.5 52.5 A197.5 197.5 0 0 0 447.5 52.5 L447.5 1" fill="none" stroke="${L}" stroke-width="3"/>`;
-  S.forEach(s=>{const X=s[0]*10,Y=Math.min(s[1],33.2)*10;g+=s[2]?`<circle cx="${X}" cy="${Y}" r="9" fill="${c}" stroke="#fff" stroke-width="2"/>`:`<path d="M${X-7} ${Y-7}L${X+7} ${Y+7}M${X+7} ${Y-7}L${X-7} ${Y+7}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;});
+  S.forEach(s=>{const X=s[0]*10,Y=Math.min(s[1],33.2)*10,cc=(s[5]&&SQC[s[5]])||c;g+=s[2]?`<circle cx="${X}" cy="${Y}" r="9" fill="${cc}" stroke="#fff" stroke-width="2"/>`:`<path d="M${X-7} ${Y-7}L${X+7} ${Y+7}M${X+7} ${Y-7}L${X-7} ${Y+7}" stroke="${cc}" stroke-width="4" stroke-linecap="round"/>`;});
   $('court').innerHTML=g+'</svg>';
   const Z=['At the rim','Paint','Midrange','Corner 3','Above the break 3'],mk=a=>a.filter(s=>s[2]).length;
   $('zt').innerHTML=`<tr><th>Zone</th><th>Made</th><th>%</th></tr>`+Z.map(z=>{const a=S.filter(s=>zone(s[0],s[1])===z),m=mk(a),p=a.length?m/a.length:0;
@@ -364,6 +378,7 @@ function renderShots(){
 }
 $('shT').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.shT=b.dataset.s;ui.shP='all';renderShots();};
 $('shP').onchange=e=>{ui.shP=e.target.value;renderShots();};
+$('shQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.shQ=b.dataset.q;renderShots();};
 
 // ---------- load ----------
 function render(){
