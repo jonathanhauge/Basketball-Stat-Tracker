@@ -504,6 +504,74 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
 .repbar h2{margin:0;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .repbtns{display:flex;gap:6px;flex-wrap:wrap}
 .repbody{max-width:1000px;margin:12px auto 0;display:grid;gap:12px}
+/* new game report */
+.nrtabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}
+.nrtabs .btn{min-height:40px;font-size:13px}
+.repbody>*{min-width:0}
+.nr{min-width:0;display:flex;flex-direction:column;gap:16px;--nus:#454b52;--nusSoft:#eef0f1;--nthem:#d63b35;--nnavy:#091f40;--nink:#1b2433;--nmuted:#6b6f70;--nline:#c9cccc;--nhair:#e4e6e6}
+.nrpage{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px 22px 24px;color:#3d4041;font-family:Montserrat,"Gotham","Helvetica Neue",Arial,sans-serif;scroll-margin-top:60px;min-width:0}
+.nrkick{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--nmuted);text-transform:uppercase}
+.nrhdr{min-width:0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding-bottom:12px;border-bottom:3px solid var(--nnavy)}
+.nrhdr h3{margin:0;font-size:clamp(26px,5vw,42px);line-height:1;font-weight:800;color:var(--nnavy);display:flex;align-items:center;gap:12px}
+.nrmark{width:clamp(56px,9vw,78px);aspect-ratio:82/66;border-radius:8px;background:var(--nnavy);display:grid;place-items:center;padding:5px 7px;box-sizing:border-box;flex:none}
+.nrmark img{width:100%;height:100%;object-fit:contain;display:block}
+.nrsc{text-align:right}
+.nrsc .big{font-size:clamp(28px,5vw,38px);font-weight:800;color:var(--nnavy);line-height:1;display:flex;gap:8px;justify-content:flex-end}
+.nrsc .dash{color:var(--nline);font-weight:500}.nrsc .lo{color:var(--nmuted)}
+.nrsc .tm{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--nmuted);margin-top:4px}
+.nrsc .ql{font-size:11px;color:var(--nmuted);margin-top:4px}.nrsc .ql b{color:var(--nink)}
+.nrsec{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--nnavy);display:flex;align-items:center;gap:10px;margin:18px 0 8px}
+.nrsec:after{content:"";flex:1;height:1px;background:var(--nhair)}
+.nrteam{font-size:16px;font-weight:800;color:var(--nnavy);display:flex;align-items:center;gap:8px;margin-top:16px}
+.nrteam .n{color:var(--nmuted);font-weight:600}.nrteam.sp{justify-content:space-between}.nrteam.sp>span:first-child{display:flex;align-items:center;gap:8px}.nrteam .sm{font-size:11px;color:var(--nmuted);font-weight:600}.nrteam .sm b{color:var(--nnavy)}
+.nr .dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}.nr .dot.us{background:var(--nus)}.nr .dot.them{background:var(--nthem)}.nr .dot.sm{width:8px;height:8px;margin-right:6px}
+.nrt{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums;margin-top:6px}
+.nrt th{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--nmuted);text-transform:uppercase;padding:6px;text-align:center;white-space:nowrap}
+.nrt th.grp{font-size:9px;letter-spacing:.14em;border-bottom:1px solid var(--nline);padding-bottom:4px}
+.nrt tr.head th{border-bottom:2px solid var(--nnavy)}
+.nrt td{padding:6px;text-align:center;border-bottom:1px solid var(--nhair);color:var(--nink);white-space:nowrap}
+.nrt .l{text-align:left}
+.nrt tr.tot td{font-weight:800;border-top:2px solid var(--nnavy);border-bottom:none;color:var(--nnavy)}
+.nrt tr.nrtm td{color:var(--nmuted);font-style:italic}
+.nrt .nrnum{color:var(--nmuted);font-weight:600;display:inline-block;width:24px}
+.nrt .st{font-size:9px;font-weight:800;color:var(--nmuted)}
+.nr b.pts{font-weight:800;color:var(--nnavy)}.nr b.ptst{font-weight:800;color:var(--nthem)}.nr .mu{color:var(--nmuted)}
+.nrt .g,.nr .g{color:#2e9e5b;font-weight:700}.nrt .y{color:#b88900;font-weight:700}.nrt .r{color:#d63b35;font-weight:700}
+.nrnote{font-size:10.5px;color:var(--nmuted);margin-top:6px;line-height:1.45}
+.nrreb{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px;background:var(--nusSoft);border-left:4px solid var(--nus);border-radius:0 6px 6px 0;padding:10px 18px}
+.nrreb .rl{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--nnavy);line-height:1.35;width:86px}
+.nrreb .rn{display:flex;flex-direction:column;align-items:center;min-width:62px}
+.nrreb .rn b{font-size:28px;font-weight:800;color:var(--nnavy);line-height:1}.nrreb .rn.tot b{color:var(--nus)}
+.nrreb .rn span{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nmuted);margin-top:4px}
+.nrreb .rv{margin-left:auto;font-size:11px;color:var(--nmuted);text-align:right}.nrreb .rv b{color:var(--nthem)}
+.nrto{display:flex;gap:24px;flex-wrap:wrap;font-size:11.5px;color:var(--nink);margin-top:12px;align-items:center}.nrto>b{font-size:10px;letter-spacing:.14em;color:var(--nnavy)}
+.nrflow{display:block;width:100%;height:auto;font-family:Montserrat,Arial,sans-serif}
+.nrtwo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}
+.nrstack{display:flex;flex-direction:column;gap:12px}
+.nrcmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;font-variant-numeric:tabular-nums}
+.nrcmp thead th{border-bottom:2px solid var(--nnavy);font-size:10px;color:var(--nnavy);letter-spacing:.1em;white-space:nowrap;padding:6px 2px;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.nrcmp thead th.opp{color:var(--nthem)}
+.nrcmp td{padding:5px 4px;border-bottom:1px solid var(--nhair);text-align:center;color:var(--nink)}
+.nrcmp .v{font-weight:700}.nrcmp .s{color:var(--nmuted);font-size:10px}
+.nrcmp .wu{color:var(--nus);font-weight:800}.nrcmp .wt{color:var(--nthem);font-weight:800}
+.nrshotgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;margin-top:8px;align-items:start}.nrshotgrid.one{grid-template-columns:1fr;max-width:560px}
+.nrcourt{display:block;width:100%;height:auto;border-radius:4px;font-family:Montserrat,Arial,sans-serif;margin-top:8px}
+.nrlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:10.5px;color:var(--nmuted);align-items:center;margin-top:8px}
+.nrqbars{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.nrqb{display:grid;grid-template-columns:60px 1fr 46px 60px;gap:10px;align-items:center;font-size:11px}
+.nrqb .nm{font-weight:800;letter-spacing:.08em;font-size:10.5px}
+.nrqb .bar{height:16px;background:var(--nhair);border-radius:4px;position:relative;overflow:hidden}.nrqb .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.nrqb .ma{text-align:right;font-weight:800;color:var(--nink);font-size:13px;line-height:1}.nrqb .ma small{display:block;font-size:9px;color:var(--nmuted);font-weight:700;margin-top:2px}
+.nrqb .pps{text-align:right;font-weight:800;color:var(--nnavy);font-size:15px;line-height:1}.nrqb .pps small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.1em;color:var(--nmuted);margin-top:2px}
+.nrcall{background:var(--nusSoft);border-left:3px solid var(--nus);padding:10px 12px;font-size:12px;color:var(--nink);line-height:1.45;border-radius:0 4px 4px 0;margin-top:14px}
+.nrpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px 18px;margin-top:12px}
+.nrpc .ph{font-size:12.5px;font-weight:700;color:var(--nnavy)}.nrpc .ph .nrnum{color:var(--nmuted);font-weight:600;margin-right:6px}
+.nrpc .ps{font-size:10.5px;color:var(--nmuted);margin:2px 0 0}.nrpc .ps b{color:var(--nnavy)}
+details.nrmore{background:var(--panel);border:1px solid var(--line);border-radius:8px;scroll-margin-top:60px}
+details.nrmore>summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--ink);min-height:44px;box-sizing:border-box}
+.nrmorebody{display:grid;gap:12px;padding:0 12px 12px}
+@media (max-width:640px){.nrtwo,.nrshotgrid{grid-template-columns:1fr}.nrpage{padding:16px 14px}}
+
 .rephead{background:var(--navy);color:#fff;border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .rephead .sc{font-family:var(--display);font-size:44px;line-height:.9}
 .rephead .nm{font-family:var(--label);font-size:22px;letter-spacing:.04em;text-transform:uppercase}
@@ -1728,9 +1796,436 @@ function reportData(){
   const tos={us:S.to.us,them:S.to.them};
   return {cols,rows,poss,fouls,tos};
 }
+const NR_LOGO='data:image/png;base64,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';
+/* New game report (in-screen): Box Score, Game Flow, Shot Chart, Player Shots */
+const NR_GC={g:'#2e9e5b',y:'#e0a800',r:'#d63b35'};
+function nrDate(){ const d=S.info&&S.info.date; if(!d)return ''; const [y,m,dd]=d.split('-').map(Number); const dt=new Date(y,m-1,dd);
+  return dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}).toUpperCase(); }
+const nrF=(m,a)=>a?m+'-'+a:'–';
+const nrFA=(m,a)=>m+'-'+a;
+function nrZone(xy){ const [x,y]=xy; if(Math.hypot(x-CT.bx,y-CT.by)<=4)return 'ra'; const z=zoneAt(x,y);
+  if(z==='paint')return 'paint'; if(z==='mid')return 'mid'; if(z==='c3')return x<25?'cL':'cR';
+  const a=Math.atan2(x-CT.bx,y-CT.by)*180/Math.PI; return Math.abs(a)<25?'top':(x<25?'wL':'wR'); }
+function nrShots(){ return shotsIn(allPoss(),'us',null); }
+function nrShade(z){ if(!z||!z[1])return '#eef0f0'; const p=z[0]/z[1], conf=Math.min(z[1]/6,1)*.55+.45, a=(.08+.5*Math.min(p/.6,1))*conf;
+  const mix=c=>Math.round(255+(c-255)*a); return `rgb(${mix(52)},${mix(58)},${mix(66)})`; }
+function nrMarks(list,r){ return list.filter(s=>s.xy).map(s=>{ const x=s.xy[0]*10, y=Math.min(s.xy[1],32.5)*10, c=s.sq&&NR_GC[s.sq]||'#454b52';
+  return s.made?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>`
+   :`<g stroke="${c}" stroke-width="${r*.55}" stroke-linecap="round"><line x1="${x-r*.8}" y1="${y-r*.8}" x2="${x+r*.8}" y2="${y+r*.8}"/><line x1="${x-r*.8}" y1="${y+r*.8}" x2="${x+r*.8}" y2="${y-r*.8}"/></g>`; }).join(''); }
+function nrCourtZones(Z,shots){
+  const bx=250,by=52.5,R=197.5,far=600, ang=d=>[bx+far*Math.sin(d*Math.PI/180), by+far*Math.cos(d*Math.PI/180)];
+  const sec=(a1,a2,z)=>`<polygon points="${bx},${by} ${ang(a1)} ${ang(a2)}" fill="${nrShade(Z[z])}"/>`;
+  const lab=(x,y,z,rot)=>`<text x="${x}" y="${y}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" font-size="${z==='ra'?14:17}" font-weight="800" fill="#091f40" ${rot?`transform="rotate(${rot} ${x} ${y})"`:''}>${nrF(...Z[z])}</text>`;
+  const W='#fff';
+  return `<svg viewBox="0 0 500 330" class="nrcourt" role="img" aria-label="Shot chart by zone">
+   <defs><clipPath id="nrct"><rect x="0" y="0" width="500" height="330"/></clipPath></defs>
+   <g clip-path="url(#nrct)">
+    ${sec(-25,25,'top')}${sec(25,100,'wR')}${sec(-100,-25,'wL')}
+    <rect x="0" y="0" width="52.5" height="140" fill="${nrShade(Z.cL)}"/><rect x="447.5" y="0" width="52.5" height="140" fill="${nrShade(Z.cR)}"/>
+    <line x1="52.5" y1="140" x2="0" y2="140" stroke="${W}" stroke-width="3"/><line x1="447.5" y1="140" x2="500" y2="140" stroke="${W}" stroke-width="3"/>
+    <line x1="${bx}" y1="${by}" x2="${ang(25)[0]}" y2="${ang(25)[1]}" stroke="${W}" stroke-width="3"/><line x1="${bx}" y1="${by}" x2="${ang(-25)[0]}" y2="${ang(-25)[1]}" stroke="${W}" stroke-width="3"/>
+    <path d="M52.5,0 L52.5,52.5 A${R},${R} 0 0 0 447.5,52.5 L447.5,0 Z" fill="${nrShade(Z.mid)}" stroke="${W}" stroke-width="3"/>
+    <rect x="190" y="0" width="120" height="190" fill="${nrShade(Z.paint)}" stroke="${W}" stroke-width="3"/>
+    <path d="M210,0 L210,52.5 A40,40 0 0 0 290,52.5 L290,0 Z" fill="${nrShade(Z.ra)}" stroke="${W}" stroke-width="3"/>
+    <circle cx="250" cy="52.5" r="7.5" fill="none" stroke="${W}" stroke-width="2"/><line x1="220" y1="40" x2="280" y2="40" stroke="${W}" stroke-width="3"/>
+   </g>
+   ${nrMarks(shots,6.5)}
+   ${lab(250,112,'ra')}${lab(250,160,'paint')}${lab(130,110,'mid')}
+   ${lab(28,70,'cL',-90)}${lab(472,70,'cR',90)}${lab(38,318,'wL')}${lab(462,318,'wR')}${lab(330,322,'top')}
+  </svg>`; }
+function nrCourtPlain(shots){ const L='#c9cccc',R=197.5;
+  return `<svg viewBox="0 0 500 330" class="nrcourt" role="img" aria-label="Shot chart"><rect x="0" y="0" width="500" height="330" fill="#f6f7f7"/>
+  <path d="M52.5,0 L52.5,52.5 A${R},${R} 0 0 0 447.5,52.5 L447.5,0" fill="none" stroke="${L}" stroke-width="2.5"/>
+  <rect x="190" y="0" width="120" height="190" fill="none" stroke="${L}" stroke-width="2.5"/>
+  <path d="M190,190 A60,60 0 0 0 310,190" fill="none" stroke="${L}" stroke-width="2.5"/>
+  <path d="M210,0 L210,52.5 A40,40 0 0 0 290,52.5 L290,0" fill="none" stroke="${L}" stroke-width="2"/>
+  <circle cx="250" cy="52.5" r="7.5" fill="none" stroke="${L}" stroke-width="2"/><line x1="220" y1="40" x2="280" y2="40" stroke="${L}" stroke-width="3"/>
+  ${nrMarks(shots,11)}</svg>`; }
+const NR_LEGEND=`<div class="nrlegend"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#6b6f70"/></svg> Make</span><span><svg width="12" height="12"><g stroke="#6b6f70" stroke-width="2.4" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="2" y1="10" x2="10" y2="2"/></g></svg> Miss</span><span style="color:#2e9e5b;font-weight:700">Green</span><span style="color:#b88900;font-weight:700">Yellow</span><span style="color:#d63b35;font-weight:700">Red</span><span>Gray = not graded</span></div>`;
+
+function nrShort(n,us){ const c=S.info&&(us?S.info.usCode:S.info.oppCode); if(c)return c.toUpperCase(); n=String(n||''); return n.length<=12?n:n.split(/\s+/).map(w=>w[0]).join('').toUpperCase(); }
+function nrCmp(title,rows,oppName){
+  rows=rows.filter(Boolean);
+  return `<table class="nrcmp"><colgroup><col style="width:15%"><col style="width:15%"><col><col style="width:15%"><col style="width:15%"></colgroup>
+  <thead><tr><th colspan="2" style="text-align:right">${esc(nrShort(usName(),1))}</th><th>${title}</th><th colspan="2" class="opp" style="text-align:left">${esc(nrShort(oppName))}</th></tr></thead><tbody>
+  ${rows.map(([lab,us,th,usS,thS,better])=>{ let w=null; const nu=parseFloat(us),nt=parseFloat(th);
+    if(better&&!isNaN(nu)&&!isNaN(nt)&&nu!==nt) w=(better==='hi'?nu>nt:nu<nt)?'u':'t';
+    return `<tr><td class="s" style="text-align:left">${usS||''}</td><td class="v ${w==='u'?'wu':''}">${us}</td><td class="lab">${lab}</td><td class="v ${w==='t'?'wt':''}">${th}</td><td class="s" style="text-align:right">${thS||''}</td></tr>`;}).join('')}
+  </tbody></table>`; }
+
+function nrModel(){
+  const t=TRK(), [u,th]=score(S), bu=box('us'), bt=box('them'), opp=S.opp||'Opponent';
+  const ALL=S.poss, maxQ=Math.max(3,...ALL.map(p=>p.q),S.period||0);
+  const qs=[]; for(let q=0;q<=maxQ;q++)qs.push(q);
+  const G=stats(()=>true), O=G.O, D=G.D;
+  // margin series
+  let a=0,b=0; const M=[],SC=[],QI=[];
+  ALL.forEach((p,i)=>{ if(p.side==='O')a+=p.pts; else b+=p.pts; M.push(a-b); SC.push(a+'-'+b); if(i&&p.q!==ALL[i-1].q)QI.push(i); });
+  const qOf=ALL.map(p=>p.q);
+  const fl=flow();
+  // FT trips and and-ones
+  const trips={O:0,D:0}, and1={O:0,D:0};
+  ALL.forEach(p=>{ p.ev.forEach((e,i)=>{ if(!e.startsWith('ft:'))return; trips[p.side]++; const prev=p.ev[i-1]; if(prev&&/^m[23]$/.test(prev)&&/\/1$/.test(e))and1[p.side]++; }); });
+  return {t,u,th,bu,bt,opp,qs,O,D,M,SC,QI,qOf,fl,trips,and1};
+}
+
+function nrHeader(m,title){
+  const per=m.bu.line.map((_,i)=>i<4?'Q'+(i+1):(i===4?'OT':'OT'+(i-3)));
+  const ql=per.map((p,i)=>`${p} <b>${m.bu.line[i]}-${m.bt.line[i]||0}</b>`).join(' &nbsp; ');
+  const d=nrDate(), site=S.info&&S.info.site==='away'?'AT':'VS';
+  return `<div class="nrkick">${d?d+' &nbsp;/&nbsp; ':''}${site} ${esc(m.opp).toUpperCase()}</div>
+  <div class="nrhdr"><h3><span class="nrmark"><img src="${NR_LOGO}" alt="Fairmont F"></span>${title}</h3>
+   <div class="nrsc"><div class="big"><span>${m.u}</span><span class="dash">–</span><span class="lo">${m.th}</span></div>
+   <div class="tm">${esc(usName())} · ${esc(m.opp)}${S.final?' · FINAL':''}</div><div class="ql">${ql}</div></div></div>`; }
+
+function nrBox(m){
+  const t=m.t, bu=m.bu, bt=m.bt;
+  const cols=[['FG',r=>nrFA(r.fgm,r.fga),'s'],['3PT',r=>nrFA(r.t3m,r.t3a),'s'],['FT',r=>nrFA(r.ftm,r.fta),'s']];
+  const def=[]; if(t.ast)def.push(['AST',r=>r.ast]); if(t.stl)def.push(['STL',r=>r.stl]); def.push(['TO',r=>r.tov]); if(t.blk)def.push(['BLK',r=>r.blk]); if(t.defl)def.push(['DEFL',r=>r.defl]); if(t.chg)def.push(['CHG',r=>r.chg]);
+  const all=[...cols,...def];
+  const row=(r,cls,name)=>`<tr class="${cls||''}"><td class="l">${name}</td><td><b class="pts">${r.pts}</b></td>${all.map(c=>`<td>${c[1](r)}</td>`).join('')}<td>${r.pf==null?'':r.pf}</td></tr>`;
+  let h=`<div class="nrteam"><span class="dot us"></span>${esc(usName())} <span class="n">${m.u}</span></div>
+  <div class="tw"><table class="nrt"><tr><th></th><th></th><th class="grp" colspan="3">Shooting</th><th class="grp" colspan="${def.length}">${def.length>1?'Defense & hustle':''}</th><th></th></tr>
+  <tr class="head"><th class="l">Player</th><th>PTS</th>${all.map(c=>`<th>${c[0]}</th>`).join('')}<th>PF</th></tr>
+  ${bu.players.map(p=>row(p,'',`<b class="nrnum">${esc(p.n)}</b>${esc(p.name)}${p.gs?' <small class="st">S</small>':''}`)).join('')}
+  ${bu.tm?row(Object.assign({},bu.tm,{pf:''}),'nrtm','Team (not tagged)'):''}
+  ${row(bu.tot,'tot','Totals')}</table></div>
+  <div class="nrnote">FG ${pct(bu.tot.fgm,bu.tot.fga)} · 3PT ${pct(bu.tot.t3m,bu.tot.t3a)} · FT ${pct(bu.tot.ftm,bu.tot.fta)}</div>
+  <div class="nrreb"><div class="rl">Team<br>rebounds</div>
+   <div class="rn"><b>${bu.tot.oreb}</b><span>Offensive</span></div><div class="rn"><b>${bu.tot.dreb}</b><span>Defensive</span></div><div class="rn tot"><b>${bu.tot.oreb+bu.tot.dreb}</b><span>Total</span></div>
+   <div class="rv">${esc(m.opp)}: ${bt.tot.oreb} off · ${bt.tot.dreb} def · <b>${bt.tot.oreb+bt.tot.dreb}</b> total</div></div>
+  <div class="nrteam" style="margin-top:18px"><span class="dot them"></span>${esc(m.opp)} <span class="n">${m.th}</span></div>
+  <div class="tw"><table class="nrt"><tr class="head"><th class="l">Team</th><th>PTS</th><th>FG</th><th>3PT</th><th>FT</th><th>OFF</th><th>DEF</th><th>REB</th><th>TO</th><th>PF</th></tr>
+  <tr class="tot"><td class="l">Team totals</td><td>${bt.tot.pts}</td><td>${nrFA(bt.tot.fgm,bt.tot.fga)}</td><td>${nrFA(bt.tot.t3m,bt.tot.t3a)}</td><td>${nrFA(bt.tot.ftm,bt.tot.fta)}</td><td>${bt.tot.oreb}</td><td>${bt.tot.dreb}</td><td>${bt.tot.oreb+bt.tot.dreb}</td><td>${bt.tot.tov}</td><td>${bt.tot.pf}</td></tr></table></div>
+  <div class="nrnote">FG ${pct(bt.tot.fgm,bt.tot.fga)} · 3PT ${pct(bt.tot.t3m,bt.tot.t3a)} · FT ${pct(bt.tot.ftm,bt.tot.fta)}</div>`;
+  const qd=m.qs.map(q=>stats(p=>p.q===q));
+  const per=m.qs.map(q=>PER[Math.min(q,4)]+(q>4?q-3:''));
+  const qrow=(lab,fn)=>`<tr><td class="l">${lab}</td>${qd.map(fn).join('')}</tr>`;
+  h+=`<div class="nrsec">By quarter</div><div class="tw"><table class="nrt"><tr class="head"><th class="l"></th>${per.map(p=>`<th>${p}</th>`).join('')}</tr>
+   ${qrow('<span class="dot us sm"></span>Points',r=>`<td><b class="pts">${r.O.pts}</b> <span class="mu">/ ${r.O.poss} poss</span></td>`)}
+   ${qrow('<span class="dot them sm"></span>Points',r=>`<td><b class="ptst">${r.D.pts}</b> <span class="mu">/ ${r.D.poss} poss</span></td>`)}
+   ${qrow('Our FG',r=>`<td>${r.O.fgm}/${r.O.fga}</td>`)}
+   ${qrow('Our turnovers',r=>`<td>${r.O.to}</td>`)}
+   ${qrow('Their turnovers',r=>`<td>${r.D.to}</td>`)}</table></div>
+  <div class="nrto"><b>TIMEOUTS USED</b><span><span class="dot us sm"></span>${esc(usName())}: <b>${S.to.us.full} full, ${S.to.us.s30} thirty</b></span><span><span class="dot them sm"></span>${esc(m.opp)}: <b>${S.to.them.full} full, ${S.to.them.s30} thirty</b></span></div>`;
+  return `<section class="nrpage" id="nrBox">${nrHeader(m,'BOX SCORE')}${h}</section>`;
+}
+
+function nrFlowSVG(m){
+  const M=m.M, n=M.length; if(!n)return '<div class="nrnote">No possessions logged yet.</div>';
+  const SC=m.SC, opp=(S.info.oppCode||m.opp.split(/\s+/).map(w=>w[0]).join('').slice(0,3)).toUpperCase(), us=usName().slice(0,4).toUpperCase();
+  const lim=Math.max(10,Math.ceil(Math.max(...M.map(Math.abs))/5)*5);
+  const W=720,H=262,top=52,mid=top+(H-top)/2,sc=((H-top)/2-10)/lim,dx=W/n;
+  const yOf=v=>mid-v*sc, xOf=i=>i*dx+dx/2;
+  const spread=v=>v===0?'TIED':(v>0?us+' +'+v:opp+' +'+(-v));
+  let bars=''; M.forEach((v,i)=>{const h=Math.abs(v)*sc; if(v)bars+=`<rect x="${i*dx}" y="${v>0?mid-h:mid}" width="${dx+.5}" height="${h}" fill="${v>0?'#454b52':'#d63b35'}"/>`;});
+  let grid=''; for(let v=5;v<=lim;v+=5)[1,-1].forEach(sg=>{const y=yOf(v*sg);grid+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${v%10?'#eceeee':'#d5d8d8'}" stroke-dasharray="2 4"/><text x="-8" y="${y+3}" text-anchor="end" font-size="9.5" fill="#6b6f70">${v}</text>`;});
+  const bounds=[0,...m.QI,n], ends=bounds.slice(1).map(x=>x-1);
+  let strip=''; ends.forEach((e,k)=>{ const last=k===ends.length-1, x=last?W:bounds[k+1]*dx, v=M[e], c=v>0?'#454b52':v<0?'#d63b35':'#091f40', anc=last?'end':'middle', q=m.qOf[e];
+    strip+=`<text x="${x}" y="14" text-anchor="${anc}" font-size="9" font-weight="800" letter-spacing="1.2" fill="#6b6f70">${last&&S.final?'FINAL':'END '+PER[Math.min(q,4)]}</text>
+     <text x="${x}" y="30" text-anchor="${anc}" font-size="13" font-weight="800" fill="#091f40">${SC[e]}</text>
+     <text x="${x}" y="44" text-anchor="${anc}" font-size="10" font-weight="800" fill="${c}">${spread(v)}</text>`; });
+  const pts=new Map();
+  for(let k=0;k<bounds.length-1;k++){ const a=bounds[k],b=bounds[k+1]; let lo=a,hi=a; for(let i=a;i<b;i++){ if(Math.abs(M[i])>Math.abs(M[lo]))lo=i; if(Math.abs(M[i])<Math.abs(M[hi]))hi=i; } pts.set(lo,1); pts.set(hi,1); }
+  [...pts.keys()].forEach(i=>{ if(ends.some(e=>Math.abs(e-i)<=3))pts.delete(i); });
+  let marks=''; [...pts.keys()].sort((x,y)=>x-y).forEach(i=>{ const v=M[i],x=xOf(i),y=yOf(v),c=v>0?'#454b52':v<0?'#d63b35':'#091f40';
+    const small=Math.abs(v)<=5, below=small?v>0:v<0, ty=small?(below?mid+14:mid-17):(v<0?y+13:y-6);
+    marks+=`<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="${c}" stroke-width="1.5"/><text x="${x}" y="${ty}" text-anchor="middle" font-size="10" font-weight="800" fill="${c}">${v===0?'TIE':Math.abs(v)}</text>
+     <text x="${x}" y="${below?ty+11:ty-11}" text-anchor="middle" font-size="8.5" fill="#6b6f70">${SC[i]}</text>`; });
+  ends.forEach(e=>{marks+=`<circle cx="${xOf(e)}" cy="${yOf(M[e])}" r="3.5" fill="#091f40"/>`;});
+  const qs=m.QI.map(i=>`<line x1="${i*dx}" x2="${i*dx}" y1="50" y2="${H}" stroke="#6b6f70" stroke-width="1"/>`).join('');
+  const ql=bounds.slice(0,-1).map((a,k)=>`<text x="${(a+bounds[k+1])/2*dx}" y="${H+18}" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1.5" fill="#091f40">${PER[Math.min(m.qOf[a],4)]}</text>`).join('');
+  return `<svg viewBox="-30 0 ${W+40} ${H+26}" class="nrflow">${grid}<line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#9aa0a3"/>${bars}${qs}${ql}${strip}${marks}
+   <text x="4" y="${yOf(lim)+12}" font-size="9" font-weight="700" fill="#454b52">▲ ${esc(usName()).toUpperCase()} AHEAD</text>
+   <text x="4" y="${yOf(-lim)-4}" font-size="9" font-weight="700" fill="#d63b35">▼ ${esc(m.opp).toUpperCase()} AHEAD</text></svg>`;
+}
+function nrFlow(m){
+  const {O,D,t,bu,bt,fl,M}=m, fO=ff(O), fD=ff(D), P=v=>v==null?'–':Math.round(v*100)+'%', dec=v=>v==null?'–':v.toFixed(2);
+  const ahead=M.filter(v=>v>0).length, behind=M.filter(v=>v<0).length;
+  const tf=k=>S.tf[k].reduce((a,b)=>a+b,0);
+  const qv=(x,k,side)=>{const v=qk(x,k,side);return String(v);};
+  const left=nrCmp('Shooting',[
+    ['Field goals',pct(O.fgm,O.fga),pct(D.fgm,D.fga),nrFA(O.fgm,O.fga),nrFA(D.fgm,D.fga),'hi'],
+    ['2-pointers',pct(O.t2m,O.t2a),pct(D.t2m,D.t2a),nrFA(O.t2m,O.t2a),nrFA(D.t2m,D.t2a),'hi'],
+    ['3-pointers',pct(O.t3m,O.t3a),pct(D.t3m,D.t3a),nrFA(O.t3m,O.t3a),nrFA(D.t3m,D.t3a),'hi'],
+    ['Free throws',pct(O.ftm,O.fta),pct(D.ftm,D.fta),nrFA(O.ftm,O.fta),nrFA(D.ftm,D.fta),'hi'],
+    ['Effective FG%',P(fO.efg),P(fD.efg),'','','hi'],
+    ['FT rate',dec(fO.ftr),dec(fD.ftr),'','','hi']],m.opp)
+   +nrCmp('Efficiency',[
+    ['Possessions',String(O.poss),String(D.poss),'','',null],
+    ['Points per poss',ppp(O),ppp(D),'','','hi'],
+    ['Scoring poss',pct(O.poss-O.stops,O.poss),pct(D.poss-D.stops,D.poss),String(O.poss-O.stops),String(D.poss-D.stops),'hi'],
+    ['Turnover rate',P(fO.tov),P(fD.tov),'','','lo'],
+    ['Off. reb rate',P(fO.orb),P(fD.orb),'','','hi']],m.opp)
+   +nrCmp('Lead',[
+    ['Largest lead',fl.maxU?String(fl.maxU):'–',fl.maxT?String(fl.maxT):'–','','',null],
+    ['Longest run',fl.best.us?fl.best.us+'-0':'–',fl.best.them?fl.best.them+'-0':'–','','','hi'],
+    ['Poss. ahead',String(ahead),String(behind),'','','hi'],
+    ['Ties · lead changes',fl.ties+' · '+fl.changes,fl.ties+' · '+fl.changes,'','',null]],m.opp);
+  const right=nrCmp('Box',[
+    ['Rebounds',String(bu.tot.oreb+bu.tot.dreb),String(bt.tot.oreb+bt.tot.dreb),'','','hi'],
+    ['Offensive',String(bu.tot.oreb),String(bt.tot.oreb),'','','hi'],
+    ['Defensive',String(bu.tot.dreb),String(bt.tot.dreb),'','','hi'],
+    ['Turnovers',String(O.to),String(D.to),'','','lo'],
+    t.ast?['Assists',String(bu.tot.ast),'–','','',null]:null,
+    t.stl?['Steals',String(bu.tot.stl),'–','','',null]:null,
+    t.blk?['Blocks',String(bu.tot.blk),'–','','',null]:null,
+    t.defl?['Deflections',String(bu.tot.defl),'–','','',null]:null,
+    t.chg?['Charges',String(bu.tot.chg),'–','','',null]:null],m.opp)
+   +nrCmp('Fouls',[
+    ['Fouls',String(tf('us')),String(tf('them')),'','','lo'],
+    ['FT trips',String(m.trips.O),String(m.trips.D),'','','hi'],
+    ['And-ones',String(m.and1.O),String(m.and1.D),'','','hi']],m.opp)
+   +nrCmp('Points',[
+    ['In the paint',qv(O,'paint','O'),qv(D,'paint','D'),'','','hi'],
+    ['Second chance',String(O.scp),String(D.scp),'','','hi'],
+    ['Off turnovers',String(O.pot),String(D.pot),'','','hi'],
+    t.fb?['Fast break',String(O.fb),String(D.fb),'','','hi']:null,
+    O.benchOK?['Bench',qv(O,'bench','O'),qv(D,'bench','D'),'','','hi']:null],m.opp);
+  return `<section class="nrpage" id="nrFlow">${nrHeader(m,'GAME FLOW')}
+   <div class="nrsec">Score margin by possession</div>${nrFlowSVG(m)}
+   <div class="nrtwo"><div class="nrstack">${left}</div><div class="nrstack">${right}</div></div>
+   <div class="nrnote">A dash means that stat isn't tracked for that team. Colored numbers mark the team that won the row.</div></section>`;
+}
+
+function nrShotPages(m){
+  const sh=nrShots(), spots=sh.filter(s=>s.xy); if(!spots.length)return '';
+  const Z={}; ['ra','paint','mid','cL','cR','wL','top','wR'].forEach(k=>Z[k]=[0,0]);
+  spots.forEach(s=>{const z=Z[nrZone(s.xy)]; z[1]++; if(s.made)z[0]++;});
+  const tal=sqTally(sh), graded=tal.n>0;
+  const fg=[sh.filter(s=>s.made).length,sh.length], t3=[sh.filter(s=>s.made&&s.three).length,sh.filter(s=>s.three).length];
+  let q='';
+  if(graded){
+    const bar=(k,lab)=>{const z=tal[k],w=Math.max(z.a/tal.n*100,4);return `<div class="nrqb"><div class="nm" style="color:${NR_GC[k]}">${lab}</div><div class="bar"><i style="width:${w}%;background:${NR_GC[k]}"></i></div><div class="ma">${z.m}-${z.a}<small>${pct(z.m,z.a)}</small></div><div class="pps">${z.a?(z.p/z.a).toFixed(2):'–'}<small>PTS / SHOT</small></div></div>`;};
+    let call=`<b>${tal.g.a} of ${tal.n} graded shots were Green</b>${tal.g.a?` and produced ${(tal.g.p/tal.g.a).toFixed(2)} points per shot`:''}.`;
+    if(tal.r.a)call+=` Red shots went ${tal.r.m}-${tal.r.a}.`;
+    if(tal.r.a>=2&&tal.g.a){const gain=(tal.g.p/tal.g.a-tal.r.p/tal.r.a)*tal.r.a/2; if(gain>=1)call+=` Swapping half the Reds for Greens is worth about ${Math.round(gain)} points.`;}
+    q=`<div><div class="nrteam">Shot quality</div><div class="nrqbars">${bar('g','GREEN')}${bar('y','YELLOW')}${bar('r','RED')}</div><div class="nrcall">${call}</div></div>`;
+  }
+  // per player
+  const ids=[...new Set(sh.map(s=>validN(s.by)?s.by:'T'))].sort((a,b)=>a==='T'?1:b==='T'?-1:a-b);
+  const nm=n=>{const r=S.roster.find(x=>x.n===n);return r?r.name:'#'+n;};
+  const pr=ids.map(n=>{ const l=sh.filter(s=>(validN(s.by)?s.by:'T')===n), zz=k=>{const a=l.filter(s=>s.xy&&k.includes(nrZone(s.xy)));return a.length?nrFA(a.filter(s=>s.made).length,a.length):'–';};
+    const g=k=>{const a=l.filter(s=>s.sq===k);return a.length?nrFA(a.filter(s=>s.made).length,a.length):'–';};
+    const t3l=l.filter(s=>s.three);
+    return {n,name:n==='T'?'Team (not tagged)':nm(n),list:l,ra:zz(['ra']),pa:zz(['paint']),mid:zz(['mid']),t3:t3l.length?nrFA(t3l.filter(s=>s.made).length,t3l.length):'–',fg:nrFA(l.filter(s=>s.made).length,l.length),g:g('g'),y:g('y'),r:g('r')}; });
+  pr.sort((a,b)=>a.n==='T'?1:b.n==='T'?-1:b.list.length-a.list.length);
+  const ztot=ks=>{let a=0,b=0;ks.forEach(k=>{a+=Z[k][0];b+=Z[k][1];});return [a,b];};
+  const D=m.D;
+  const page3=`<section class="nrpage" id="nrShots">${nrHeader(m,'SHOT CHART')}
+   <div class="nrshotgrid ${graded?'':'one'}"><div><div class="nrteam sp"><span><span class="dot us"></span>${esc(usName())}</span><span class="sm">FG <b>${nrFA(...fg)}</b> &nbsp; 3PT <b>${nrFA(...t3)}</b></span></div>
+     ${nrCourtZones(Z,spots)}${NR_LEGEND}<div class="nrnote">Zone shading: darker = higher FG%.${spots.length<sh.length?` ${sh.length-spots.length} shot${sh.length-spots.length>1?'s':''} without a spot not shown.`:''}</div></div>${q}</div>
+   <div class="nrsec">By player</div>
+   <div class="tw"><table class="nrt"><tr><th></th><th class="grp" colspan="5">Where</th>${graded?'<th class="grp" colspan="3">Quality</th>':''}</tr>
+   <tr class="head"><th class="l">Player</th><th>At rim</th><th>Paint</th><th>Mid</th><th>3PT</th><th>FG</th>${graded?'<th class="g">Green</th><th class="y">Yellow</th><th class="r">Red</th>':''}</tr>
+   ${pr.map(p=>`<tr class="${p.n==='T'?'nrtm':''}"><td class="l">${p.n==='T'?'':`<b class="nrnum">${esc(p.n)}</b>`}${esc(p.name)}</td><td>${p.ra}</td><td>${p.pa}</td><td>${p.mid}</td><td>${p.t3}</td><td><b class="pts">${p.fg}</b></td>${graded?`<td class="g">${p.g}</td><td class="y">${p.y}</td><td class="r">${p.r}</td>`:''}</tr>`).join('')}</table></div>
+   <div class="nrtwo">${nrCmp('2-pointers',[['At the rim',pct(...Z.ra),'–',nrFA(...Z.ra),'',null],['Paint',pct(...Z.paint),'–',nrFA(...Z.paint),'',null],['Midrange',pct(...Z.mid),'–',nrFA(...Z.mid),'',null],['All 2s',pct(m.O.t2m,m.O.t2a),pct(D.t2m,D.t2a),nrFA(m.O.t2m,m.O.t2a),nrFA(D.t2m,D.t2a),'hi']],m.opp)}
+   ${nrCmp('3-pointers',[['Corner',pct(...ztot(['cL','cR'])),'–',nrFA(...ztot(['cL','cR'])),'',null],['Above the break',pct(...ztot(['wL','top','wR'])),'–',nrFA(...ztot(['wL','top','wR'])),'',null],['All 3s',pct(m.O.t3m,m.O.t3a),pct(D.t3m,D.t3a),nrFA(m.O.t3m,m.O.t3a),nrFA(D.t3m,D.t3a),'hi']],m.opp)}</div></section>`;
+  const cards=pr.filter(p=>p.list.some(s=>s.xy)).map(p=>{ const gy=graded?' &nbsp; '+['g','y','r'].map(k=>{const l=p.list.filter(s=>s.sq===k);return `<span style="color:${NR_GC[k]};font-weight:800">${l.filter(s=>s.made).length}-${l.length}</span>`;}).join(' · '):'';
+    return `<div class="nrpc"><div class="ph">${p.n==='T'?'':`<b class="nrnum">${esc(p.n)}</b>`}${esc(p.name)}</div><div class="ps">FG <b>${p.fg}</b> &nbsp; 3PT <b>${p.t3}</b>${gy}</div>${nrCourtPlain(p.list)}</div>`; }).join('');
+  const page4=`<section class="nrpage" id="nrPlayers">${nrHeader(m,'PLAYER SHOTS')}${NR_LEGEND}<div class="nrpgrid">${cards}</div></section>`;
+  return page3+page4;
+}
+
+function nrHTML(){
+  const m=nrModel(), shots=nrShotPages(m);
+  const tabs=[['nrBox','Box score'],['nrFlow','Game flow'],...(shots?[['nrShots','Shot chart'],['nrPlayers','Player shots']]:[]),['nrMore','More detail']];
+  return `<nav class="nrtabs">${tabs.map(([id,l])=>`<button class="btn" data-nrgo="${id}">${l}</button>`).join('')}</nav>
+   <div class="nr">${nrBox(m)}${nrFlow(m)}${shots}</div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nrgo]'); if(!b)return; const el=document.getElementById(b.dataset.nrgo); if(el){ if(el.tagName==='DETAILS')el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); }});
+
+/* New 4-page PDF (matches the in-screen report) */
+function nrSvgPng(svg,w,h){ return new Promise(res=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h); try{res(c.toDataURL('image/png'));}catch(e){res(null);} }; img.onerror=()=>res(null);
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" ')); }); }
+async function nrPdfImages(){
+  const m=nrModel(), o={m};
+  if(m.M.length)o.flow=await nrSvgPng(nrFlowSVG(m),1520,576);
+  const sh=nrShots(), spots=sh.filter(s=>s.xy);
+  if(spots.length){
+    const Z={}; ['ra','paint','mid','cL','cR','wL','top','wR'].forEach(k=>Z[k]=[0,0]); spots.forEach(s=>{const z=Z[nrZone(s.xy)]; z[1]++; if(s.made)z[0]++;});
+    o.Z=Z; o.court=await nrSvgPng(nrCourtZones(Z,spots),1000,660);
+    const ids=[...new Set(sh.map(s=>validN(s.by)?s.by:'T'))];
+    o.players=[];
+    for(const n of ids){ const l=sh.filter(s=>(validN(s.by)?s.by:'T')===n); if(!l.some(s=>s.xy))continue; o.players.push({n,list:l,png:await nrSvgPng(nrCourtPlain(l),600,396)}); }
+    o.players.sort((a,b)=>a.n==='T'?1:b.n==='T'?-1:b.list.length-a.list.length);
+  }
+  return o;
+}
+function buildNrPDF(I){
+  const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:'pt',format:'letter'});
+  let fam='helvetica';
+  try{doc.addFileToVFS('GothamBook.ttf',PDF_FONTS.book);doc.addFont('GothamBook.ttf','Gotham','normal');
+      doc.addFileToVFS('GothamBold.ttf',PDF_FONTS.bold);doc.addFont('GothamBold.ttf','Gotham','bold');fam='Gotham';}catch(e){}
+  const m=I.m, t=m.t, W=612, PH=792, M=36, CW=W-2*M;
+  const K={navy:[9,31,64],ink:[27,36,51],text:[61,64,65],muted:[107,111,112],line:[201,204,204],hair:[228,230,230],us:[69,75,82],usSoft:[238,240,241],them:[214,59,53],g:[46,158,91],y:[184,137,0],yb:[224,168,0],r:[214,59,53]};
+  const F=(st,sz,col)=>{doc.setFont(fam,st);doc.setFontSize(sz);doc.setTextColor(...(col||K.ink));};
+  const sp=(txt,x,y,cs,opt)=>{doc.setCharSpace(cs);doc.text(txt,x,y,opt||{});doc.setCharSpace(0);};
+  const per=m.bu.line.map((_,i)=>i<4?'Q'+(i+1):(i===4?'OT':'OT'+(i-3)));
+  const dstr=nrDate(), site=S.info&&S.info.site==='away'?'AT':'VS';
+  let pageNo=0;
+  function header(title){
+    if(pageNo++)doc.addPage();
+    F('bold',7.5,K.muted); sp(`${dstr?dstr+'  /  ':''}${site} ${m.opp.toUpperCase()}`,M,40,1);
+    doc.setFillColor(...K.navy); doc.roundedRect(M,52,61.5,49.5,5,5,'F');
+    try{doc.addImage(NR_LOGO,'PNG',M+6,52+5,49.5,39.5);}catch(e){}
+    F('bold',33,K.navy); doc.text(title,M+72,90);
+    // score
+    F('bold',30,K.navy); const tw=doc.getTextWidth(String(m.th)); F('bold',30,K.muted); doc.text(String(m.th),W-M,78,{align:'right'});
+    F('normal',22,K.line); doc.text('–',W-M-tw-8,76,{align:'right'}); const dw=doc.getTextWidth('–');
+    F('bold',30,K.navy); doc.text(String(m.u),W-M-tw-16-dw,78,{align:'right'});
+    F('bold',7,K.muted); sp(`${usName()} · ${m.opp}${S.final?' · FINAL':''}`.toUpperCase(),W-M,91,.8,{align:'right'});
+    // quarter line, right aligned: draw pieces from right
+    let x=W-M; const parts=per.map((p,i)=>[p,`${m.bu.line[i]}-${m.bt.line[i]||0}`]).reverse();
+    parts.forEach(([p,v],k)=>{ F('bold',8.25,K.ink); doc.text(v,x,104,{align:'right'}); x-=doc.getTextWidth(v)+3; F('normal',8.25,K.muted); doc.text(p,x,104,{align:'right'}); x-=doc.getTextWidth(p)+(k<parts.length-1?9:0); });
+    doc.setDrawColor(...K.navy); doc.setLineWidth(2.25); doc.line(M,113,W-M,113);
+  }
+  function sec(label,y){ F('bold',7.5,K.navy); sp(label.toUpperCase(),M,y,1.2); const w=doc.getTextWidth(label.toUpperCase())+label.length*1.2; doc.setDrawColor(...K.hair); doc.setLineWidth(.75); doc.line(M+w+8,y-2.5,W-M,y-2.5); return y+8; }
+  function teamLabel(name,n,y,col){ doc.setFillColor(...col); doc.roundedRect(M,y-8.5,9,9,2,2,'F'); F('bold',12,K.navy); doc.text(name,M+14,y); if(n!=null){const w=doc.getTextWidth(name); F('normal',12,K.muted); doc.text(String(n),M+20+w,y);} }
+  const base={font:fam,fontSize:8.6,textColor:K.ink,cellPadding:{top:4,bottom:4,left:4,right:4},lineColor:K.hair,lineWidth:{bottom:.75},halign:'center',valign:'middle'};
+  const headS={font:fam,fontStyle:'bold',fontSize:7,textColor:K.muted,halign:'center',lineColor:K.navy,lineWidth:{bottom:1.5}};
+  const note=(txt,y)=>{F('normal',7.5,K.muted); doc.text(txt,M,y);};
+  function cmpTable(x,y,w,title,rows){
+    rows=rows.filter(Boolean);
+    const body=rows.map(([lab,us,th,usS,thS,better])=>{ let wn=null; const nu=parseFloat(us),nt=parseFloat(th); if(better&&!isNaN(nu)&&!isNaN(nt)&&nu!==nt)wn=(better==='hi'?nu>nt:nu<nt)?'u':'t';
+      return [{content:usS||'',styles:{halign:'left',textColor:K.muted,fontSize:7.5}},{content:String(us),styles:{fontStyle:'bold',textColor:wn==='u'?K.us:K.ink}},{content:lab},{content:String(th),styles:{fontStyle:'bold',textColor:wn==='t'?K.them:K.ink}},{content:thS||'',styles:{halign:'right',textColor:K.muted,fontSize:7.5}}]; });
+    doc.autoTable({startY:y,margin:{left:x},tableWidth:w,theme:'plain',styles:Object.assign({},base,{fontSize:8.25,cellPadding:{top:3.6,bottom:3.6,left:3,right:3}}),
+      head:[[{content:nrShort(usName(),1),colSpan:2,styles:{halign:'right',textColor:K.navy}},{content:title.toUpperCase(),styles:{textColor:K.navy}},{content:nrShort(m.opp),colSpan:2,styles:{halign:'left',textColor:K.them}}]],
+      headStyles:Object.assign({},headS,{fontSize:7.5}),body,columnStyles:{0:{cellWidth:w*.15},1:{cellWidth:w*.15},3:{cellWidth:w*.15},4:{cellWidth:w*.15}}});
+    return doc.lastAutoTable.finalY;
+  }
+  /* PAGE 1: BOX SCORE */
+  header('BOX SCORE');
+  const bu=m.bu, bt=m.bt;
+  let y=136; teamLabel(usName(),m.u,y,K.us); y+=8;
+  const def=[]; if(t.ast)def.push(['AST','ast']); if(t.stl)def.push(['STL','stl']); def.push(['TO','tov']); if(t.blk)def.push(['BLK','blk']); if(t.defl)def.push(['DEFL','defl']); if(t.chg)def.push(['CHG','chg']);
+  const rowOf=(r,name,num,kind)=>{ const st=kind==='tot'?{fontStyle:'bold',textColor:K.navy}:kind==='tm'?{textColor:K.muted}:{};
+    return [{content:(num!=null?num+'   ':'')+name,styles:Object.assign({halign:'left'},st)},{content:String(r.pts),styles:Object.assign({fontStyle:'bold',textColor:K.navy},st)},
+      ...[[r.fgm,r.fga],[r.t3m,r.t3a],[r.ftm,r.fta]].map(([a,b])=>({content:a+'-'+b,styles:st})),...def.map(([,k])=>({content:String(r[k]||0),styles:st})),{content:kind==='tm'?'':String(r.pf==null?'':r.pf),styles:st}]; };
+  const body=bu.players.map(p=>rowOf(p,p.name+(p.gs?' (S)':''),p.n,''));
+  if(bu.tm)body.push(rowOf(bu.tm,'Team (not tagged)',null,'tm'));
+  body.push(rowOf(bu.tot,'Totals',null,'tot'));
+  const nc=6+def.length;
+  doc.autoTable({startY:y,margin:{left:M,right:M},theme:'plain',styles:base,headStyles:headS,
+    head:[[{content:'',styles:{lineWidth:0}},{content:'',styles:{lineWidth:0}},{content:'SHOOTING',colSpan:3,styles:{lineColor:K.line,lineWidth:{bottom:.75},fontSize:6.5}},{content:def.length>1?'DEFENSE & HUSTLE':'',colSpan:def.length,styles:{lineColor:K.line,lineWidth:{bottom:def.length>1?.75:0},fontSize:6.5}},{content:'',styles:{lineWidth:0}}],
+      [{content:'PLAYER',styles:{halign:'left'}},'PTS','FG','3PT','FT',...def.map(d=>d[0]),'PF']],
+    body,columnStyles:{0:{cellWidth:150}},
+    didParseCell:h=>{ if(h.section==='body'&&h.row.index===body.length-1){h.cell.styles.lineWidth={top:1.5};h.cell.styles.lineColor=K.navy;} }});
+  y=doc.lastAutoTable.finalY+11; note(`FG ${pct(bu.tot.fgm,bu.tot.fga)} · 3PT ${pct(bu.tot.t3m,bu.tot.t3a)} · FT ${pct(bu.tot.ftm,bu.tot.fta)}`,y); y+=8;
+  // rebounds band
+  doc.setFillColor(...K.usSoft); doc.rect(M,y,CW,44,'F'); doc.setFillColor(...K.us); doc.rect(M,y,3,44,'F');
+  F('bold',7.5,K.navy); sp('TEAM',M+14,y+19,1.2); sp('REBOUNDS',M+14,y+29,1.2);
+  [[bu.tot.oreb,'OFFENSIVE'],[bu.tot.dreb,'DEFENSIVE'],[bu.tot.oreb+bu.tot.dreb,'TOTAL']].forEach(([v,l],k)=>{ const cx=M+120+k*64; F('bold',21,k===2?K.us:K.navy); doc.text(String(v),cx,y+25,{align:'center'}); F('bold',6.5,K.muted); sp(l,cx,y+36,.8,{align:'center'}); });
+  F('normal',8.25,K.muted); const rt=`${m.opp}: ${bt.tot.oreb} off · ${bt.tot.dreb} def · `, rtot=`${bt.tot.oreb+bt.tot.dreb} total`;
+  F('bold',8.25,K.them); const w2=doc.getTextWidth(String(bt.tot.oreb+bt.tot.dreb)); F('normal',8.25,K.muted); doc.text(' total',W-M-12,y+26,{align:'right'}); const w3=doc.getTextWidth(' total');
+  F('bold',8.25,K.them); doc.text(String(bt.tot.oreb+bt.tot.dreb),W-M-12-w3,y+26,{align:'right'}); F('normal',8.25,K.muted); doc.text(rt,W-M-12-w3-w2,y+26,{align:'right'});
+  y+=64; teamLabel(m.opp,m.th,y,K.them); y+=6;
+  doc.autoTable({startY:y,margin:{left:M,right:M},theme:'plain',styles:base,headStyles:headS,
+    head:[[{content:'TEAM',styles:{halign:'left'}},'PTS','FG','3PT','FT','OFF','DEF','REB','TO','PF']],
+    body:[[{content:'Team totals',styles:{halign:'left'}},bt.tot.pts,nrFA(bt.tot.fgm,bt.tot.fga),nrFA(bt.tot.t3m,bt.tot.t3a),nrFA(bt.tot.ftm,bt.tot.fta),bt.tot.oreb,bt.tot.dreb,bt.tot.oreb+bt.tot.dreb,bt.tot.tov,bt.tot.pf].map(v=>typeof v==='object'?v:String(v))],
+    bodyStyles:{fontStyle:'bold',textColor:K.navy,lineWidth:0},columnStyles:{0:{cellWidth:150}}});
+  y=doc.lastAutoTable.finalY+11; note(`FG ${pct(bt.tot.fgm,bt.tot.fga)} · 3PT ${pct(bt.tot.t3m,bt.tot.t3a)} · FT ${pct(bt.tot.ftm,bt.tot.fta)}`,y);
+  y=sec('By quarter',y+20);
+  const qd=m.qs.map(q=>stats(p=>p.q===q)), qn=m.qs.map(q=>PER[Math.min(q,4)]);
+  doc.autoTable({startY:y,margin:{left:M,right:M},theme:'plain',styles:base,headStyles:headS,head:[['',...qn]],
+    body:[['Points (us)',...qd.map(r=>`${r.O.pts} / ${r.O.poss} poss`)],['Points (them)',...qd.map(r=>`${r.D.pts} / ${r.D.poss} poss`)],['Our FG',...qd.map(r=>`${r.O.fgm}/${r.O.fga}`)],['Our turnovers',...qd.map(r=>String(r.O.to))],['Their turnovers',...qd.map(r=>String(r.D.to))]],
+    columnStyles:{0:{halign:'left',cellWidth:150}},
+    didParseCell:h=>{ if(h.section==='body'&&h.column.index>0&&h.row.index<2){h.cell.styles.textColor=h.row.index?K.them:K.navy;h.cell.styles.fontStyle='bold';}
+      if(h.section==='body'&&h.column.index===0&&h.row.index<2){h.cell.text=[h.row.index?m.opp+' points':usName()+' points'];} }});
+  y=doc.lastAutoTable.finalY+16;
+  F('bold',7.5,K.navy); sp('TIMEOUTS USED',M,y,1.2); F('normal',8.25,K.ink);
+  doc.text(`${usName()}: ${S.to.us.full} full, ${S.to.us.s30} thirty      ${m.opp}: ${S.to.them.full} full, ${S.to.them.s30} thirty`,M+90,y);
+
+  /* PAGE 2: GAME FLOW */
+  header('GAME FLOW');
+  y=sec('Score margin by possession',136);
+  if(I.flow){ const h=CW*576/1520; doc.addImage(I.flow,'PNG',M,y,CW,h); y+=h+10; } else { note('No possessions logged yet.',y+10); y+=24; }
+  const {O,D,fl,M:MM}=m, fO=ff(O), fD=ff(D), P=v=>v==null?'–':Math.round(v*100)+'%', dec=v=>v==null?'–':v.toFixed(2), tf=k=>S.tf[k].reduce((a,b)=>a+b,0), qv=(x,k,s)=>String(qk(x,k,s));
+  const half=(CW-18)/2, x2=M+half+18; let yl=y, yr=y;
+  yl=cmpTable(M,yl,half,'Shooting',[['Field goals',pct(O.fgm,O.fga),pct(D.fgm,D.fga),nrFA(O.fgm,O.fga),nrFA(D.fgm,D.fga),'hi'],['2-pointers',pct(O.t2m,O.t2a),pct(D.t2m,D.t2a),nrFA(O.t2m,O.t2a),nrFA(D.t2m,D.t2a),'hi'],['3-pointers',pct(O.t3m,O.t3a),pct(D.t3m,D.t3a),nrFA(O.t3m,O.t3a),nrFA(D.t3m,D.t3a),'hi'],['Free throws',pct(O.ftm,O.fta),pct(D.ftm,D.fta),nrFA(O.ftm,O.fta),nrFA(D.ftm,D.fta),'hi'],['Effective FG%',P(fO.efg),P(fD.efg),'','','hi'],['FT rate',dec(fO.ftr),dec(fD.ftr),'','','hi']])+8;
+  yl=cmpTable(M,yl,half,'Efficiency',[['Possessions',O.poss,D.poss,'','',null],['Points per poss',ppp(O),ppp(D),'','','hi'],['Scoring poss',pct(O.poss-O.stops,O.poss),pct(D.poss-D.stops,D.poss),String(O.poss-O.stops),String(D.poss-D.stops),'hi'],['Turnover rate',P(fO.tov),P(fD.tov),'','','lo'],['Off. reb rate',P(fO.orb),P(fD.orb),'','','hi']])+8;
+  yl=cmpTable(M,yl,half,'Lead',[['Largest lead',fl.maxU||'–',fl.maxT||'–','','',null],['Longest run',fl.best.us?fl.best.us+'-0':'–',fl.best.them?fl.best.them+'-0':'–','','','hi'],['Poss. ahead',MM.filter(v=>v>0).length,MM.filter(v=>v<0).length,'','','hi'],['Ties · lead changes',fl.ties+' · '+fl.changes,fl.ties+' · '+fl.changes,'','',null]]);
+  yr=cmpTable(x2,yr,half,'Box',[['Rebounds',bu.tot.oreb+bu.tot.dreb,bt.tot.oreb+bt.tot.dreb,'','','hi'],['Offensive',bu.tot.oreb,bt.tot.oreb,'','','hi'],['Defensive',bu.tot.dreb,bt.tot.dreb,'','','hi'],['Turnovers',O.to,D.to,'','','lo'],t.ast?['Assists',bu.tot.ast,'–','','',null]:null,t.stl?['Steals',bu.tot.stl,'–','','',null]:null,t.blk?['Blocks',bu.tot.blk,'–','','',null]:null,t.defl?['Deflections',bu.tot.defl,'–','','',null]:null,t.chg?['Charges',bu.tot.chg,'–','','',null]:null])+8;
+  yr=cmpTable(x2,yr,half,'Fouls',[['Fouls',tf('us'),tf('them'),'','','lo'],['FT trips',m.trips.O,m.trips.D,'','','hi'],['And-ones',m.and1.O,m.and1.D,'','','hi']])+8;
+  yr=cmpTable(x2,yr,half,'Points',[['In the paint',qv(O,'paint','O'),qv(D,'paint','D'),'','','hi'],['Second chance',O.scp,D.scp,'','','hi'],['Off turnovers',O.pot,D.pot,'','','hi'],t.fb?['Fast break',O.fb,D.fb,'','','hi']:null,O.benchOK?['Bench',qv(O,'bench','O'),qv(D,'bench','D'),'','','hi']:null]);
+  note("A dash means that stat isn't tracked for that team. Colored numbers mark the team that won the row.",Math.max(yl,yr)+12);
+
+  /* PAGES 3-4: SHOTS */
+  if(I.court){
+    const sh=nrShots(), tal=sqTally(sh), graded=tal.n>0, Z=I.Z;
+    header('SHOT CHART');
+    y=136; const cw=graded?CW*0.6:CW*0.7;
+    teamLabel(usName(),null,y,K.us);
+    const fg=nrFA(sh.filter(s=>s.made).length,sh.length), t3=nrFA(sh.filter(s=>s.made&&s.three).length,sh.filter(s=>s.three).length);
+    F('normal',8,K.muted); doc.text(`FG ${fg}   3PT ${t3}`,M+cw,y,{align:'right'});
+    const ch=cw*330/500; doc.addImage(I.court,'PNG',M,y+8,cw,ch);
+    let ly=y+8+ch+12; // legend
+    const lx=[[M,'Make','dot',K.muted],[M+42,'Miss','x',K.muted],[M+82,'Green','t',K.g],[M+120,'Yellow','t',K.y],[M+162,'Red','t',K.r],[M+192,'Gray = not graded','t',K.muted]];
+    lx.forEach(([x,l,k,c])=>{ if(k==='dot'){doc.setFillColor(...c);doc.circle(x+3,ly-2.5,3,'F');F('normal',7.5,K.muted);doc.text(l,x+9,ly);} else if(k==='x'){doc.setDrawColor(...c);doc.setLineWidth(1.4);doc.line(x,ly-5.5,x+6,ly+.5);doc.line(x,ly+.5,x+6,ly-5.5);F('normal',7.5,K.muted);doc.text(l,x+9,ly);} else {F(k==='t'&&c!==K.muted?'bold':'normal',7.5,c);doc.text(l,x,ly);} });
+    note('Zone shading: darker = higher FG%.',ly+11);
+    if(graded){ const qx=M+cw+18, qw=W-M-qx; F('bold',12,K.navy); doc.text('Shot quality',qx,y);
+      let qy=y+24; [['g','GREEN',K.g],['y','YELLOW',K.yb],['r','RED',K.r]].forEach(([k,l,c])=>{ const z=tal[k];
+        F('bold',7.5,c===K.yb?K.y:c); sp(l,qx,qy+3,.6); const bx=qx+44, bw=qw-44-78; doc.setFillColor(...K.hair); doc.roundedRect(bx,qy-6,bw,12,3,3,'F');
+        if(z.a){doc.setFillColor(...c); doc.roundedRect(bx,qy-6,Math.max(bw*z.a/tal.n,5),12,3,3,'F');}
+        F('bold',9.5,K.ink); doc.text(`${z.m}-${z.a}`,qx+qw-44,qy+1,{align:'right'}); F('bold',6.5,K.muted); doc.text(pct(z.m,z.a),qx+qw-44,qy+9,{align:'right'});
+        F('bold',11,K.navy); doc.text(z.a?(z.p/z.a).toFixed(2):'–',qx+qw,qy+2,{align:'right'}); F('bold',5.5,K.muted); sp('PTS / SHOT',qx+qw,qy+9,.5,{align:'right'}); qy+=30; });
+      let call=`${tal.g.a} of ${tal.n} graded shots were Green${tal.g.a?` and produced ${(tal.g.p/tal.g.a).toFixed(2)} points per shot`:''}.`;
+      if(tal.r.a)call+=` Red shots went ${tal.r.m}-${tal.r.a}.`;
+      if(tal.r.a>=2&&tal.g.a){const gain=(tal.g.p/tal.g.a-tal.r.p/tal.r.a)*tal.r.a/2; if(gain>=1)call+=` Swapping half the Reds for Greens is worth about ${Math.round(gain)} points.`;}
+      F('normal',8.5,K.ink); const lines=doc.splitTextToSize(call,qw-20); const bh=lines.length*11+16;
+      doc.setFillColor(...K.usSoft); doc.rect(qx,qy,qw,bh,'F'); doc.setFillColor(...K.us); doc.rect(qx,qy,2.5,bh,'F'); doc.text(lines,qx+11,qy+14); }
+    y=sec('By player',ly+30);
+    const ids=I.players?null:null;
+    const pl=[...new Set(sh.map(s=>validN(s.by)?s.by:'T'))].map(n=>{ const l=sh.filter(s=>(validN(s.by)?s.by:'T')===n), zz=k=>{const a=l.filter(s=>s.xy&&k.includes(nrZone(s.xy)));return a.length?nrFA(a.filter(s=>s.made).length,a.length):'–';},
+      g=k=>{const a=l.filter(s=>s.sq===k);return a.length?nrFA(a.filter(s=>s.made).length,a.length):'–';}, t3l=l.filter(s=>s.three), r=S.roster.find(x=>x.n===n);
+      return {n,len:l.length,row:[n==='T'?'Team (not tagged)':`${n}   ${r?r.name:'#'+n}`,zz(['ra']),zz(['paint']),zz(['mid']),t3l.length?nrFA(t3l.filter(s=>s.made).length,t3l.length):'–',nrFA(l.filter(s=>s.made).length,l.length),...(graded?[g('g'),g('y'),g('r')]:[])]}; })
+      .sort((a,b)=>a.n==='T'?1:b.n==='T'?-1:b.len-a.len);
+    doc.autoTable({startY:y,margin:{left:M,right:M},theme:'plain',styles:base,headStyles:headS,
+      head:[[{content:'PLAYER',styles:{halign:'left'}},'AT RIM','PAINT','MID','3PT','FG',...(graded?[{content:'GREEN',styles:{textColor:K.g}},{content:'YELLOW',styles:{textColor:K.y}},{content:'RED',styles:{textColor:K.r}}]:[])]],
+      body:pl.map(p=>p.row),columnStyles:{0:{halign:'left',cellWidth:140},5:{fontStyle:'bold',textColor:K.navy}},
+      didParseCell:h=>{ if(h.section!=='body')return; if(graded&&h.column.index>=6){h.cell.styles.fontStyle='bold';h.cell.styles.textColor=[K.g,K.y,K.r][h.column.index-6];} if(pl[h.row.index].n==='T')h.cell.styles.textColor=K.muted; }});
+    y=doc.lastAutoTable.finalY+16;
+    const zt=ks=>{let a=0,b=0;ks.forEach(k=>{a+=Z[k][0];b+=Z[k][1];});return [a,b];};
+    if(y<PH-150){
+      cmpTable(M,y,half,'2-pointers',[['At the rim',pct(...Z.ra),'–',nrFA(...Z.ra),'',null],['Paint',pct(...Z.paint),'–',nrFA(...Z.paint),'',null],['Midrange',pct(...Z.mid),'–',nrFA(...Z.mid),'',null],['All 2s',pct(O.t2m,O.t2a),pct(D.t2m,D.t2a),nrFA(O.t2m,O.t2a),nrFA(D.t2m,D.t2a),'hi']]);
+      cmpTable(x2,y,half,'3-pointers',[['Corner',pct(...zt(['cL','cR'])),'–',nrFA(...zt(['cL','cR'])),'',null],['Above the break',pct(...zt(['wL','top','wR'])),'–',nrFA(...zt(['wL','top','wR'])),'',null],['All 3s',pct(O.t3m,O.t3a),pct(D.t3m,D.t3a),nrFA(O.t3m,O.t3a),nrFA(D.t3m,D.t3a),'hi']]);
+    }
+    // page 4
+    header('PLAYER SHOTS');
+    y=134; const lx2=[[M,'Make','dot',K.muted],[M+42,'Miss','x',K.muted],[M+82,'Green','t',K.g],[M+120,'Yellow','t',K.y],[M+162,'Red','t',K.r]];
+    lx2.forEach(([x,l,k,c])=>{ if(k==='dot'){doc.setFillColor(...c);doc.circle(x+3,y-2.5,3,'F');F('normal',7.5,K.muted);doc.text(l,x+9,y);} else if(k==='x'){doc.setDrawColor(...c);doc.setLineWidth(1.4);doc.line(x,y-5.5,x+6,y+.5);doc.line(x,y+.5,x+6,y-5.5);F('normal',7.5,K.muted);doc.text(l,x+9,y);} else {F('bold',7.5,c);doc.text(l,x,y);} });
+    const cols=3, gap=13.5, w=(CW-gap*(cols-1))/cols, h=w*330/500; y+=16;
+    I.players.forEach((p,k)=>{ const col=k%cols; if(col===0&&k>0)y+=h+40; if(col===0&&y+h+34>PH-40){header('PLAYER SHOTS');y=140;}
+      const x=M+col*(w+gap), r=S.roster.find(q=>q.n===p.n), l=p.list;
+      F('bold',9,K.navy); doc.text(p.n==='T'?'Team (not tagged)':`${p.n}  ${r?r.name:'#'+p.n}`,x,y);
+      const t3l=l.filter(s=>s.three); let tx=x; F('normal',7.5,K.muted); const s1=`FG ${nrFA(l.filter(s=>s.made).length,l.length)}   3PT ${t3l.length?nrFA(t3l.filter(s=>s.made).length,t3l.length):'–'}`; doc.text(s1,tx,y+10); tx+=doc.getTextWidth(s1)+8;
+      if(graded)['g','y','r'].forEach(q=>{const a=l.filter(s=>s.sq===q),v=nrFA(a.filter(s=>s.made).length,a.length); F('bold',7.5,K[q]); doc.text(v,tx,y+10); tx+=doc.getTextWidth(v)+6;});
+      doc.addImage(p.png,'PNG',x,y+15,w,h); });
+  }
+  /* DETAIL PAGES */
+  { const d=reportData(); header('DETAIL'); y=sec('Team stats by quarter, half and game',136);
+    const body=[]; d.rows.forEach(r=>{ if(r.grp){body.push([{content:r.grp.toUpperCase(),colSpan:d.cols.length+1,styles:{fontStyle:'bold',textColor:K.navy,fillColor:[243,244,244],halign:'left'}}]);return;} body.push(r.map(String)); });
+    doc.autoTable({startY:y,margin:{left:M,right:M,top:50,bottom:44},theme:'plain',styles:Object.assign({},base,{fontSize:7.5,cellPadding:{top:2.6,bottom:2.6,left:3,right:3},halign:'right'}),headStyles:Object.assign({},headS,{halign:'right'}),
+      head:[['',...d.cols.map(c=>c.lab.toUpperCase())]],body,columnStyles:{0:{halign:'left',textColor:K.navy,cellWidth:110}}});
+    y=doc.lastAutoTable.finalY+22; if(y>PH-120){doc.addPage();y=50;}
+    y=sec(`Every possession (${d.poss.length})`,y);
+    doc.autoTable({startY:y,margin:{left:M,right:M,top:50,bottom:44},theme:'plain',styles:Object.assign({},base,{fontSize:7.5,cellPadding:{top:2.6,bottom:2.6,left:3,right:3},halign:'left'}),headStyles:Object.assign({},headS,{halign:'left'}),
+      head:[['#','QTR','TEAM','PLAY','RESULT','PTS','SCORE']],
+      body:d.poss.length?d.poss.map(p=>[p.n,p.q,p.team,p.play,p.result,p.pts||'',p.score].map(String)):[[{content:'No possessions logged yet.',colSpan:7}]],
+      columnStyles:{0:{cellWidth:22,halign:'right',textColor:K.muted},1:{cellWidth:28},2:{cellWidth:90,fontStyle:'bold'},4:{cellWidth:54},5:{cellWidth:26,halign:'right',fontStyle:'bold'},6:{cellWidth:42,halign:'right',fontStyle:'bold',textColor:K.navy}},
+      didParseCell:h=>{ if(h.section!=='body'||!d.poss.length)return; const p=d.poss[h.row.index]; if(h.column.index===2)h.cell.styles.textColor=p.side==='O'?K.us:K.them; }});
+    if(S.notes){ y=doc.lastAutoTable.finalY+20; if(y>PH-80){doc.addPage();y=50;} y=sec('Notes',y); F('normal',8.5,K.ink); doc.text(doc.splitTextToSize(S.notes,CW),M,y+6); }
+  }
+  // footer
+  const n=doc.internal.getNumberOfPages();
+  for(let i=1;i<=n;i++){ doc.setPage(i); doc.setDrawColor(...K.navy); doc.setLineWidth(1.1); doc.line(M,PH-30,W-M,PH-30);
+    F('bold',6.75,K.muted); sp('FAIRMONT FIREBIRDS BASKETBALL',M,PH-19,1.2); sp(`PAGE ${i} OF ${n}`,W-M,PH-19,1.2,{align:'right'}); }
+  return doc;
+}
+
 function openReport(){
   const d=reportData(); const [u,t]=score(S);
-  let h=`<div class="rephead"><div><div class="nm">${esc(usName())}</div><div class="meta">Our team</div></div><div class="sc">${u}</div><div class="meta">${S.final?'Final':PER[S.period]}</div><div class="sc">${t}</div><div style="text-align:right"><div class="nm">${esc(S.opp)}</div><div class="meta">Opponent</div></div></div>`;
+  let h=nrHTML()+`<details class="nrmore" id="nrMore"><summary>More detail: stats by quarter and half, full box score, every possession</summary><div class="nrmorebody">`;
   h+=`<section class="panel"><h3 class="h">Team stats <small>by quarter, half and game</small></h3><div class="tw"><table class="rt"><tr><th></th>${d.cols.map(c=>`<th class="${c.kind==='g'?'tot':c.kind==='h'?'half':''}">${c.lab}</th>`).join('')}</tr>`;
   d.rows.forEach(r=>{ if(r.grp){h+=`<tr class="grp"><td colspan="${d.cols.length+1}">${esc(r.grp)}</td></tr>`;return;}
     h+=`<tr><td>${r[0]}</td>${r.slice(1).map((v,i)=>`<td class="${d.cols[i].kind==='g'?'tot':d.cols[i].kind==='h'?'half':''}">${v}</td>`).join('')}</tr>`;});
@@ -1752,7 +2247,8 @@ function openReport(){
   d.poss.forEach(p=>{h+=`<tr><td>${p.n}</td><td>${p.q}</td><td style="text-align:left;white-space:normal"><span class="tm" style="background:var(--${p.side==='O'?'off':'def'})"></span><b style="color:var(--ink)">${esc(p.team)}</b> ${esc(p.play)}</td><td>${p.result}</td><td>${p.pts||''}</td><td><b style="color:var(--ink)">${p.score}</b></td></tr>`;});
   if(!d.poss.length)h+=`<tr><td colspan="6" style="text-align:left">No possessions logged yet.</td></tr>`;
   h+=`</table></div></section>`;
-  $('repBody').innerHTML=h; $('repOut').hidden=true; $('report').hidden=false; $('repClose').focus();
+  h+=`</div></details>`;
+  $('repBody').innerHTML=h; $('repOut').hidden=true; $('report').hidden=false; $('report').scrollTop=0; $('repClose').focus();
 }
 function reportText(){
   const d=reportData(); const [u,t]=score(S);
@@ -1918,8 +2414,10 @@ function buildPDF(charts){
 }
 async function savePDF(){
   if(!window.jspdf||!window.jspdf.jsPDF){toast('The PDF tool did not load. Check the connection and try again');return;}
-  let charts=[]; try{charts=await chartImages();}catch(e){charts=[];}
-  let blob; try{blob=buildPDF(charts).output('blob');}catch(e){toast('Could not build the PDF');return;}
+  toast('Building the PDF…');
+  let blob=null; try{const I=await nrPdfImages(); blob=buildNrPDF(I).output('blob');}catch(e){ console.error(e); blob=null; }
+  if(!blob){ let charts=[]; try{charts=await chartImages();}catch(e){charts=[];}
+    try{blob=buildPDF(charts).output('blob');}catch(e){toast('Could not build the PDF');return;} }
   const name=pdfName();
   let dl=null; try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){dl=null;}
   if(dl){ try{await dl.save({filename:name,data:blob});toast('PDF saved');}catch(e){ if(e&&e.code==='declined')return; if(e&&e.code==='rate_limited'){toast('A save is already open');return;} toast('Could not save the PDF here'); } return; }
@@ -2487,6 +2985,38 @@ function queueFinal(){
   SQ.push({type:'final',gid:S.gid,game:gameRow(),players:playerRows(),plays:playRows(),state:JSON.stringify(cleanCopy(S))}); saveSQ();
   SYN.liveDirty=true; flushSync();
 }
+
+/* Fan-friendly play-by-play for the live page */
+function fanWho(side,n){ if(!validN(n))return ''; const ros=side==='O'?S.roster:oppR(); const r=ros.find(x=>String(x.n)===String(n)); const ln=r&&r.name?r.name.trim().split(/\s+/).pop():''; return '#'+n+(ln?' '+ln:''); }
+function fanPlay(P){
+  const T=P.side==='O'?usName():S.opp, D=P.side==='O'?'D':'O', parts=[]; let who=null, shot=null;
+  const w=n=>fanWho(P.side,n), wd=n=>fanWho(D,n);
+  P.ev.forEach((e,i)=>{ const by=getTag(P,i,'by'), nm=w(by)||T, xy=getTag(P,i,'xy');
+    if(/^[mx][23]$/.test(e)&&xy&&P.side==='O'&&!shot)shot=[xy[0],xy[1],e[0]==='m'?1:0];
+    if(e==='m2'||e==='m3'){ if(validN(by))who=by; if(xy&&P.side==='O')shot=[xy[0],xy[1],1]; const a=getTag(P,i,'ast'); parts.push(nm+(e==='m3'?' hits a 3':' scores 2')+(validN(a)?' (assist '+w(a)+')':'')); }
+    else if(e==='x2'||e==='x3'){ const bl=getTag(P,i,'blk'); parts.push(nm+' misses a '+e[1]+(validN(bl)?', blocked by '+wd(bl):'')); if(who==null&&validN(by))who=by; }
+    else if(e.startsWith('ft:')){ const [m,a]=e.slice(3).split('/').map(Number); parts.push(nm+(a===1?(m?' makes a free throw':' misses a free throw'):' makes '+m+' of '+a+' free throws')); if(m&&validN(by))who=by; }
+    else if(e==='orb'){ parts.push('offensive rebound'+(validN(by)?' by '+nm:'')); }
+    else if(e==='to'){ if(P.side==='O')parts.push('turnover'+(validN(by)?' by '+nm:'')); else parts.push(T+' turnover'+(validN(by)?', steal by '+wd(by):'')); if(who==null&&P.side==='O'&&validN(by))who=by; }
+    else if(e==='jb')parts.push('jump ball, '+T+' keeps it');
+  });
+  if(P.end==='miss'){ const b=getTag(P,'end','by'); parts.push('defensive rebound'+(validN(b)?' by '+wd(b):'')); }
+  if(P.end==='ob')parts.push('out of bounds, '+T+' keeps it');
+  if(P.ob&&P.end==='to')parts.push('out of bounds');
+  if(P.end==='jump')parts.push('jump ball, lost on the arrow');
+  (P.hu||[]).forEach(h=>parts.push((h.k==='chg'?'charge taken':'deflection')+(validN(h.by)?' by '+fanWho('O',h.by):'')));
+  if(P.fb&&P.pts)parts.push('on the fast break');
+  let txt=parts.join(', '); txt=txt?txt[0].toUpperCase()+txt.slice(1):T+' possession';
+  const whoName=who!=null?fanWho(P.side,who):'';
+  return {txt,who:whoName?[String(who),whoName]:null,shot};
+}
+function pbpRows(){
+  let u=0,t=0; const run=S.poss.map(p=>{ if(p.side==='O')u+=p.pts; else t+=p.pts; return [u,t]; });
+  const n=S.feed.length;
+  return S.feed.slice(0,300).map((f,i)=>{ const id='f'+(n-i); const P=f.pid?S.poss[f.pid-1]:null;
+    if(P){ const fp=fanPlay(P), sc=run[f.pid-1]||[0,0]; return {k:'p',id,q:PER[P.q]||'',qi:P.q,o:P.side,pts:P.pts,sc:sc[0]+'-'+sc[1],lead:sc[0]-sc[1],txt:fp.txt,who:fp.who,shot:fp.shot}; }
+    return {k:'n',id,q:PER[f.q]||'',qi:f.q,txt:f.txt,sc:f.sc||''}; });
+}
 function liveModel(){
   const [u,t]=score(S), q=Math.min(S.period,3), r=stats(()=>true), L=flowLines(), tk=TRK();
   const bu=box('us'), bt=box('them');
@@ -2512,7 +3042,7 @@ function liveModel(){
     flow:{run:L.run,longest:L.longest,lead:L.lead,changes:L.changes,dry:L.dry,leadU:L.f?L.f.maxU:0,leadT:L.f?L.f.maxT:0,nChanges:L.f?L.f.changes:0},
     team:{O:team('O'),D:team('D')},per,avail,margin,coach:{us:cz('us'),them:cz('them')},
     track:{pts:!!tk.pts,miss:!!tk.miss,reb:!!tk.reb,ast:!!tk.ast,stl:!!tk.stl,blk:!!tk.blk,to:!!tk.to,chart:!!tk.chart,fb:!!tk.fb,chg:!!tk.chg,defl:!!tk.defl,opp:oppOn()},
-    players:pl(bu,'us'),oppPlayers:oppOn()?pl(bt,'them'):[],plays,shots:{us:tk.chart?shots('us'):[],them:tk.chart&&tk.chartOpp?shots('them'):[]}};
+    players:pl(bu,'us'),oppPlayers:oppOn()?pl(bt,'them'):[],plays,pbp:pbpRows(),shots:{us:tk.chart?shots('us'):[],them:tk.chart&&tk.chartOpp?shots('them'):[]}};
 }
 async function syncSaveTest(){
   SY.url=$('syUrl').value.trim(); SY.key=$('syKey').value.trim(); SY.live=$('syLive').checked; saveSY();
