@@ -86,7 +86,8 @@ button{font:inherit;cursor:pointer}
 .hero .lp{background:var(--hair);color:var(--ink)}.hero .lp .tg{color:var(--warn)}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .ban{position:relative;height:60px;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;overflow:hidden}
-.ban .tx{position:relative;font:400 clamp(26px,7vw,36px)/1 var(--disp);letter-spacing:.03em;white-space:nowrap}
+.ban .tx{position:relative;font:400 clamp(22px,6.4vw,34px)/1 var(--disp);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 70px)}
+.ban .lg{font-size:12px}
 .ban.O{background:var(--usFill)}.ban.D{background:var(--themFill);color:var(--themOn)}.ban.N{background:#4a515b}
 .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 30%,transparent 70%,rgba(0,0,0,.28));pointer-events:none}
 .ban .bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 96px/1 var(--disp);opacity:.1;white-space:nowrap}
@@ -211,7 +212,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 32px}
 </style>
 <section class="view on" id="v-live">
  <div class="stage">
-  <div class="ban N" id="ban"><span class="bg" id="banBg"></span><span class="lg" id="banLg"></span><span class="tx" id="banTx">Waiting for tip-off</span></div>
+  <div class="ban N" id="ban"><span class="bg" id="banBg"></span><span class="lg" id="banLg"></span><span class="tx" id="banTx">TIP-OFF SOON</span></div>
   <div class="crowd"></div>
   <div class="lcourt" id="lcourt"></div>
   <div class="lsub"><span id="lball"></span><span id="larw"></span></div>
@@ -557,7 +558,7 @@ function evInfo(p){ // title, team side for color, short heading
   if(/^Start/i.test(t))return {t:(p.q||'')+' STARTS',s:'N'};
   return {t:'UPDATE',s:'N'}; }
 const tcase=t=>{ const m=t.match(/^(\S+) STARTS$/); if(m)return m[1]+' starts'; return t.charAt(0)+t.slice(1).toLowerCase().replace(/(^|\s)points?/,x=>x.replace(/p/,'P')).replace(/^Tip-off$/,'Tip-off'); };
-function liveCourt(shot){ const W=940,H=500, side=M.final?'':M.ball;
+function liveCourt(shot){ const W=940,H=500, side=M.final||!(M.pbp&&M.pbp.length)?'':M.ball;
   let mark=''; if(shot){ const cx=W-6-shot[1]*10, cy=shot[0]*10; mark=shot[2]?`<circle cx="${cx}" cy="${cy}" r="22" fill="#fff" stroke="#091f40" stroke-width="12"/>`:`<path d="M${cx-20} ${cy-20} L${cx+20} ${cy+20} M${cx+20} ${cy-20} L${cx-20} ${cy+20}" stroke="#c62828" stroke-width="12" stroke-linecap="round"/>`; }
   const ball=x=>`<g transform="translate(${x},${H/2})"><circle r="26" fill="#e07b00"/><path d="M-26 0H26M0-26V26" stroke="#7a3a00" stroke-width="3"/></g>`;
   const fl=side==='O'?`${ball(W*.8)}<path d="M${W*.67} ${H/2-40} l60 40 -60 40" fill="none" stroke="rgba(9,31,64,.55)" stroke-width="22"/>`:side==='D'?`${ball(W*.2)}<path d="M${W*.33} ${H/2-40} l-60 40 60 40" fill="none" stroke="${getComputedStyle(document.documentElement).getPropertyValue('--themFill')||'#d63b35'}" stroke-opacity=".6" stroke-width="22"/>`:'';
@@ -577,13 +578,13 @@ function tlItem(p,isNew){
    <div class="s">${p.pts&&p.o==='O'?`<b>${esc(sc[0]||'')}</b>`:esc(sc[0]||'')}&nbsp; ${p.pts&&p.o==='D'?`<b>${esc(sc[1]||'')}</b>`:esc(sc[1]||'')}</div></li>`; }
 function renderLive(){
   const pb=M.pbp||[], p=pb[0], ban=$('ban');
-  if(!p){ ban.className='ban N'; $('banTx').textContent='Waiting for tip-off'; $('banBg').textContent=''; $('banLg').innerHTML='⏱'; }
+  if(!p){ ban.className='ban N'; $('banTx').textContent='TIP-OFF SOON'; $('banBg').textContent=''; $('banLg').innerHTML='⏱'; }
   else { const e=evInfo(p), sd=e.s; ban.className='ban '+sd; $('banTx').textContent=e.t; $('banBg').textContent=e.t; $('banLg').innerHTML=icon(sd);
     if(lastLive&&lastLive!==p.id){ ban.classList.remove('pop'); void ban.offsetWidth; ban.classList.add('pop'); } }
   if(M.final){ ban.className='ban N'; $('banTx').textContent='FINAL'; $('banBg').textContent='FINAL'; $('banLg').innerHTML=FIMG; }
   const lastShot=p&&p.k==='p'&&p.o==='O'&&p.shot?p.shot:null;
   $('lcourt').innerHTML=liveCourt(lastShot);
-  $('lball').innerHTML=M.final?'':'Ball: <b>'+esc(M.ball==='O'?M.us:M.opp)+'</b>';
+  $('lball').innerHTML=M.final||!pb.length?'':'Ball: <b>'+esc(M.ball==='O'?M.us:M.opp)+'</b>';
   $('larw').textContent=M.final?'':'Arrow: '+(M.arrow==='us'?M.us+' ◀':M.opp+' ▶');
   const on=$('onf2'); if(M.on&&M.on.length&&!M.final){on.hidden=false;on.innerHTML='<span>ON THE FLOOR</span>'+M.on.map(x=>`<em>#${esc(x.n)} ${esc(last(x.name)||'')}</em>`).join('');} else on.hidden=true;
   const rows=pbpChron().reverse().slice(0,14);
