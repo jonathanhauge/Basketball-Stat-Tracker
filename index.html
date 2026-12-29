@@ -504,6 +504,43 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
 .repbar h2{margin:0;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .repbtns{display:flex;gap:6px;flex-wrap:wrap}
 .repbody{max-width:1000px;margin:12px auto 0;display:grid;gap:12px}
+.gclk{border:0;background:rgba(255,255,255,.07);border-radius:8px;font:800 34px/1 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;padding:4px 14px;cursor:pointer;min-height:44px}
+.gclk.stop{color:#ffb347}.gclk.run{color:#7be495}
+.arow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}.arow .tcmini{margin-top:0}
+.cbar{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:8px}
+.cbar.stop{padding:8px;background:#fff4e5;border:2px solid var(--warn)}
+.cbar.stop .why{flex:1 1 150px;min-width:0;font-weight:700;color:#7a4300;font-size:13px;line-height:1.25}.cbar.stop .why b{font-size:17px;font-variant-numeric:tabular-nums}.cbar.stop .why span{font-weight:600}
+.cbar .n{border:1px solid #e9b26b;background:#fff;color:#7a4300;border-radius:8px;font:800 14px/1.1 inherit;min-width:46px;min-height:48px;padding:0 8px;cursor:pointer}
+.cbar .n.wide{background:#e8f6ec;border-color:#9fd3ae;color:#145c28}
+.cbar .go{flex:1 1 180px;min-height:56px;border:0;border-radius:8px;background:var(--warn);color:#fff;font:800 17px/1 inherit;letter-spacing:.06em;cursor:pointer;animation:ckp 1.4s ease-in-out infinite}
+@keyframes ckp{0%,100%{box-shadow:0 0 0 0 rgba(224,123,0,.6)}50%{box-shadow:0 0 0 8px rgba(224,123,0,0)}}
+@media (prefers-reduced-motion:reduce){.cbar .go{animation:none}}
+.cbar.run{padding:4px 6px 4px 10px;background:rgba(123,228,149,.12);color:#7be495;font-weight:700;font-size:12px}
+.cbar.run .dot{width:8px;height:8px;border-radius:50%;background:#7be495}.cbar.run .tx{flex:1;min-width:0}
+.cbar.run button{border:1px solid rgba(123,228,149,.5);background:transparent;color:#7be495;border-radius:6px;font:700 12px/1 inherit;min-height:36px;padding:0 12px;cursor:pointer}
+.cbar.run #cFix{background:#ffb347;border-color:#ffb347;color:#3a2200}
+.ckwrap{position:fixed;inset:0;z-index:40;background:rgba(9,31,64,.55);display:grid;place-items:center;padding:16px}
+.ckbox{background:var(--panel);border-radius:14px;padding:18px;width:min(340px,100%)}
+.ckbox h3{margin:0;color:var(--ink);font-size:16px}.ckbox p{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.ckdisp{font:800 48px/1 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink);margin:12px 0}.ckdisp.ph{color:var(--muted)}
+.ckpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ckpad button{min-height:56px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 22px/1 inherit;cursor:pointer}
+.ckpad .ok{background:var(--navy);color:#fff;font-size:15px}
+.ocwrap{margin:0 0 12px}.ochd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px}
+.ocnote{font-size:12px;color:var(--muted)}.ocnote.hot{color:var(--warn);font-weight:700}
+.ocfive{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.occ{border:2px solid var(--off);border-radius:8px;padding:6px 2px;text-align:center;background:var(--panel);color:var(--ink);cursor:pointer;min-height:58px;font:inherit}
+.occ b{display:block;font-size:20px;line-height:1}.occ span{display:block;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.occ small{display:block;font-size:10.5px;font-weight:800;color:var(--muted)}
+.occ.sel{border-color:var(--warn);background:#fff4e5;color:#7a4300}
+.occ .pmp,.ocbench .pmp{color:#1f8a3b}.occ .pmn{color:var(--def)}
+.ocbench{margin-top:8px}
+.plist .p.oncourt{box-shadow:inset 4px 0 0 var(--off)}
+.swrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sws{display:flex;gap:6px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.sw.on{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--ink)}
+#oppColor{width:44px;height:38px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+.clkcfg{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 6px;font-size:13px;color:var(--ink)}.clkcfg label{display:flex;align-items:center;gap:6px;font-weight:600;text-transform:none;letter-spacing:0;margin:0}
+.clkcfg input{width:64px;min-height:40px}
+
 /* new game report */
 .nrtabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}
 .nrtabs .btn{min-height:40px;font-size:13px}
@@ -533,6 +570,7 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
 .nrt .l{text-align:left}
 .nrt tr.tot td{font-weight:800;border-top:2px solid var(--nnavy);border-bottom:none;color:var(--nnavy)}
 .nrt tr.nrtm td{color:var(--nmuted);font-style:italic}
+.nrt td.pmp{color:#1f8a3b;font-weight:800}.nrt td.pmn{color:#d63b35;font-weight:800}
 .nrt .nrnum{color:var(--nmuted);font-weight:600;display:inline-block;width:24px}
 .nrt .st{font-size:9px;font-weight:800;color:var(--nmuted)}
 .nr b.pts{font-weight:800;color:var(--nnavy)}.nr b.ptst{font-weight:800;color:var(--nthem)}.nr .mu{color:var(--nmuted)}
@@ -599,6 +637,7 @@ details.nrmore>summary{cursor:pointer;padding:14px 16px;font-weight:700;color:va
 
 <div class="lanes">
   <section class="panel roster" id="tabFouls">
+    <div class="ocwrap" id="ocWrap" hidden></div>
     <h2 class="h">Player fouls <small id="fixHint">Tap a player to add a foul</small></h2>
     <div class="plist" id="plist"></div>
     <div class="fixrow">
@@ -763,6 +802,9 @@ details.nrmore>summary{cursor:pointer;padding:14px 16px;font-weight:700;color:va
         <label class="tgl"><input type="checkbox" id="trk-chartOpp" data-trk="chartOpp"><span><b>Opponent shot chart</b><small>Also chart their shots (needs Shot chart on)</small></span></label>
         <label class="tgl"><input type="checkbox" id="trk-fb" data-trk="fb"><span><b>Fast break points</b><small>After a make, tap Fast break if it came in transition</small></span></label>
         <label class="tgl"><input type="checkbox" id="trk-opp" data-trk="opp"><span><b>Opponent players</b><small>Tag their plays too, using their roster. Easiest after the game from the game log.</small></span></label>
+        <label class="tgl"><input type="checkbox" id="trk-lineup" data-trk="lineup"><span><b>Who's on the court</b><small>Track your 5 on the floor and subs, for +/- and lineup stats. Starters come from Game info</small></span></label>
+        <label class="tgl"><input type="checkbox" id="trk-clock" data-trk="clock"><span><b>Game clock</b><small>Stops on fouls, out of bounds, dead-ball turnovers, timeouts and jump balls. Tap Start clock to restart. Adds minutes played</small></span></label>
+        <div class="clkcfg"><label>Quarter length <input type="number" id="qMin" min="1" max="20" inputmode="numeric"> min</label><label>Overtime length <input type="number" id="otMin" min="1" max="10" inputmode="numeric"> min</label></div>
       </div>
     </div>
     <div>
@@ -774,6 +816,7 @@ details.nrmore>summary{cursor:pointer;padding:14px 16px;font-weight:700;color:va
         <div><label for="usCode">Our team code</label><input type="text" id="usCode" placeholder="FAIR"></div>
         <div><label for="oppCode">Opponent code</label><input type="text" id="oppCode" placeholder="BVR"></div>
         <label class="tgl wide"><input type="checkbox" id="gConf"><span><b>Conference game</b></span></label>
+        <div class="wide"><label for="oppColor">Opponent color</label><div class="swrow"><div class="sws" id="oppSw"></div><input type="color" id="oppColor" aria-label="Pick any opponent color"></div><small style="color:var(--muted);font-size:12px">Used for the opponent everywhere: this app, the live page, the report and the PDF</small></div>
       </div>
       <label style="margin-top:12px">Starters <small id="stNote" style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)"></small></label>
       <div class="slab" style="margin-top:4px" id="stUsLab">Our starters</div><div class="pchips stchips" id="stUs"></div>
@@ -874,8 +917,8 @@ const $=id=>document.getElementById(id);
 
 function newGid(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function newInfo(prev){return {date:todayISO(),site:prev&&prev.site||'home',loc:'',conf:true,usCode:prev&&prev.usCode||'',oppCode:''};}
-function ensureState(){ if(!S.info)S.info=newInfo(); if(!S.oppRoster)S.oppRoster=[]; if(!S.starters)S.starters={us:[],them:[]}; if(!S.track)S.track={}; if(!S.gid)S.gid=newGid(); if(S.track&&S.track.sq===undefined)S.track.sq=true; if(!S.pf)S.pf={us:S.tf.us.slice(),them:S.tf.them.slice()}; }
+function newInfo(prev){return {date:todayISO(),site:prev&&prev.site||'home',loc:'',conf:true,usCode:prev&&prev.usCode||'',oppCode:'',oppColor:'#d63b35'};}
+function ensureState(){ if(!S.info)S.info=newInfo(); if(!S.oppRoster)S.oppRoster=[]; if(!S.starters)S.starters={us:[],them:[]}; if(!S.track)S.track={}; if(!S.gid)S.gid=newGid(); if(S.track&&S.track.sq===undefined)S.track.sq=true; if(!S.pf)S.pf={us:S.tf.us.slice(),them:S.tf.them.slice()}; if(S.otN==null)S.otN=S.period>=4?1:0; if(!S.lu){ const st=(S.starters&&S.starters.us)||[]; S.lu={on:st.length===5?st.slice():[],q:S.period,t:null}; } if(!S.min)S.min={}; if(!S.luSec)S.luSec={}; }
 function blank(roster){
   return {us:'FAIRMONT',opp:'Opponent',notes:'',period:0,cur:{side:'O',ev:[]},awaitReb:false,poss:[],
     roster:(roster||ROSTER.map(([n,name])=>({n,name}))).map(p=>({n:p.n,name:p.name,f:0})),
@@ -903,10 +946,12 @@ function closeInto(s,cur,end){
   if(cur.tg)p.tg=cur.tg;
   if(cur.after2)p.after2=true;
   if(cur.hu)p.hu=cur.hu;
+  if(cur.on)p.on=cur.on; else if(s.track&&s.track.lineup&&s.lu&&s.lu.on&&s.lu.on.length===5)p.on=s.lu.on.slice();
+  if(s===S&&s.track&&s.track.clock&&s.clk)p.ck=Math.round(clkRem()*10)/10;
   s.poss.push(p);
   if(s.tag&&s.tag.p==='cur')s.tag.p=s.poss.length-1;
   const [u,t]=score({poss:s.poss,cur:{side:'O',ev:[]}});
-  s.feed.unshift({q:p.q,txt:(p.side==='O'?(s.us||'FAIRMONT')+': ':s.opp+': ')+label(p),sc:u+'-'+t,o:p.side,pid:s.poss.length});
+  s.feed.unshift({q:p.q,txt:(p.side==='O'?(s.us||'FAIRMONT')+': ':s.opp+': ')+label(p),sc:u+'-'+t,o:p.side,pid:s.poss.length}); if(p.ck!=null)s.feed[0].ck=p.ck;
   s.cur={side:p.side==='O'?'D':'O',ev:[]}; s.awaitReb=false; s.ft=null;
 }
 function labelParts(p){
@@ -927,7 +972,7 @@ if(!S)S=sample();
 try{ if(S&&Array.isArray(S.roster)&&S.roster.map(p=>p.n+' '+p.name).join('|')===OLD_ROSTER){ const f={}; S.roster.forEach(p=>f[p.n]=p.f||0); S.roster=ROSTER.map(([n,name])=>({n,name,f:f[n]||0})); if(S.starters)S.starters.us=(S.starters.us||[]).filter(n=>S.roster.some(p=>p.n===n)); localStorage.setItem(KEY,JSON.stringify(S)); } }catch(e){}
 if(!S.us)S.us='FAIRMONT';
 ensureState();
-function save(){ if(viewKeep)return; try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(S.final&&!S.sample)seasonUpsertSoon(); syncLiveSoon(); }
+function save(){ if(viewKeep)return; if(S.clk&&S.track&&S.track.clock){ const r=Math.round(clkRem()*10)/10; for(let i=0;i<Math.min(6,S.feed.length);i++){ const f=S.feed[i]; if('ck' in f)break; f.ck=r; } } if(S.clk&&S.clk.pend){ const f=S.feed[0]; S.clk.why=f?(f.pid&&S.poss[f.pid-1]?(S.poss[f.pid-1].side==='O'?usName():S.opp)+': '+label(S.poss[f.pid-1]):f.txt):'Whistle'; S.clk.pend=false; } try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(S.final&&!S.sample)seasonUpsertSoon(); syncLiveSoon(); }
 function snap(){hist.push(JSON.stringify(S)); if(hist.length>300)hist.shift();}
 function commit(){save();render();}
 
@@ -945,14 +990,14 @@ function renderLast(){
 function closeSheets(){['foulSheet','tipSheet','huBox'].forEach(id=>$(id).hidden=true); obOpen=false; and1Mode=false; huMode=null;}
 let obOpen=false;
 function obKeep(){
-  snap(); obOpen=false; const c=S.cur, side=c.side, wasReb=!!S.awaitReb; S.tag=null; S.foulFT=false;
+  snap(); clkStop(null); obOpen=false; const c=S.cur, side=c.side, wasReb=!!S.awaitReb; S.tag=null; S.foulFT=false;
   closeInto(S,c,'ob'); const p=S.poss[S.poss.length-1]; if(wasReb)p.obReb=true;
   const [u,t]=score(S); S.feed[0].txt=(p.side==='O'?usName():S.opp)+': '+label(p); S.feed[0].sc=u+'-'+t;
   S.cur={side,ev:[]}; if(wasReb)S.cur.after2=true;
   commit(); toast((side==='O'?usName():S.opp)+' keeps it. New possession');
 }
 function obLose(){
-  snap(); obOpen=false; const c=S.cur; S.tag=null; S.foulFT=false;
+  snap(); clkStop(null); obOpen=false; const c=S.cur; S.tag=null; S.foulFT=false;
   S.awaitReb=false;  // out of bounds to the defense is always a turnover and a stop, even after a miss
   c.ev.push('to'); const i=c.ev.length-1; closeInto(S,c,'to'); const p=S.poss[S.poss.length-1]; p.ob=true;
   S.feed[0].txt=(p.side==='O'?usName():S.opp)+': '+label(p); queueTag(S.poss.length-1,i); commit(); toast('Out of bounds turnover');
@@ -1015,12 +1060,13 @@ function act(a){
   if(a==='foul'){openFoul();return;}
   if(a==='ob'){closeSheets();obOpen=true;render();try{$('obBox').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}return;}
   snap();
+  if(['m2','m3','x2','x3','orb','drb'].includes(a)&&clkOn()&&S.clk&&!S.clk.run&&S.clk.t>0)clkStart(true);
   const c=S.cur; S.tag=null; S.foulFT=false;
   if(a==='m2'||a==='m3'){c.ev.push(a);const i=c.ev.length-1;closeInto(S,c,'score');queueTag(S.poss.length-1,i);}
   else if(a==='x2'||a==='x3'){c.ev.push(a);S.awaitReb=true;queueTag('cur',c.ev.length-1);}
   else if(a==='orb'){if(!S.awaitReb){hist.pop();toast('Log the miss first');return;}c.ev.push('orb');S.awaitReb=false;queueTag('cur',c.ev.length-1);}
   else if(a==='drb'){if(!S.awaitReb){hist.pop();toast('Log the miss first');return;}closeInto(S,c,'miss');queueTag(S.poss.length-1,'end');}
-  else if(a==='to'){c.ev.push('to');const i=c.ev.length-1;closeInto(S,c,'to');queueTag(S.poss.length-1,i);}
+  else if(a==='to'){clkStop(null,true);c.ev.push('to');const i=c.ev.length-1;closeInto(S,c,'to');queueTag(S.poss.length-1,i);}
   commit();
 }
 
@@ -1077,7 +1123,7 @@ function queueTag(pref,key){
 function curSlot(){ const P=tagTarget(); if(!P)return null; const t=S.tag; return slotsFor(P).find(x=>x.key===t.key&&x.field===t.fields[0])||null; }
 function answerTag(val){
   const P=tagTarget(), sl=curSlot(); if(!P||!sl){S.tag=null;render();return;}
-  snap(); setTag(P,sl.key,sl.field,val); S.tag.fields.shift(); if(!S.tag.fields.length)S.tag=null;
+  snap(); setTag(P,sl.key,sl.field,val); if(S.clk&&S.clk.steal&&P.side==='D'&&sl.field==='by'&&P.ev[sl.key]==='to'&&!P.ob&&validN(val))clkNoStop(); S.tag.fields.shift(); if(!S.tag.fields.length)S.tag=null;
   commit(); if(validN(val))toast('#'+val+' · '+SLOTNAME[sl.kind](sl.e));
 }
 function skipTag(){ if(!S.tag)return; locAsk=null; snap(); S.tag.fields.shift(); if(!S.tag.fields.length)S.tag=null; commit(); }
@@ -1160,7 +1206,13 @@ function ptable(list,team){
   const un={}; Object.keys(sum).forEach(k=>un[k]=T[k]-sum[k]);
   const unCells=cols.map(([h,f])=>(h==='AST'||h==='STL'||h==='BLK')?'–':(h==='FG%'?'':f(un)));
   const anyUn=['pts','fga','fta','oreb','dreb','tov'].some(k=>un[k]>0);
-  return {head:['#','Player',...cols.map(c=>c[0])],rows,un:anyUn?unCells:null,tot:cols.map(([h,f])=>(h==='STL')?T.stl:(h==='BLK')?T.blk:f(T))};
+  const out={head:['#','Player',...cols.map(c=>c[0])],rows,un:anyUn?unCells:null,tot:cols.map(([h,f])=>(h==='STL')?T.stl:(h==='BLK')?T.blk:f(T))};
+  if(team!=='them'&&luOn()){ const L=luStats(); if(L.has||clkOn()){ const ex=[]; if(clkOn())ex.push(['MIN',n=>L.min[n]?fmtMin(L.min[n]):'–']); ex.push(['+/-',n=>L.pm[n]!=null?pmTxt(L.pm[n]):'–']);
+    S.roster.forEach(p=>{ if(!rows.some(r=>String(r.n)===String(p.n))&&(L.pm[p.n]!=null||L.min[p.n]))rows.push({n:p.n,name:p.name,cells:cols.map(()=>'–')}); });
+    rows.sort((a,b)=>(+a.n)-(+b.n));
+    rows.forEach(r=>ex.forEach(([h,f])=>r.cells.push(f(+r.n))));
+    out.head.push(...ex.map(e=>e[0])); if(out.un)out.un.push(...ex.map(()=>'')); out.tot.push(...ex.map(()=>'')); } }
+  return out;
 }
 function openPlay(pi){ fixDel=false;
   const P=S.poss[pi]; if(!P)return; dlgPid=pi; dlgShot=0; if(locAsk&&locAsk.where==='dlg')locAsk=null; renderDlg(); $('dlg').hidden=false; $('dlgDone').focus();
@@ -1397,11 +1449,12 @@ function doTip(w){
   if(!tipOT)S.arrow=w==='us'?'them':'us';
   const [a,c]=score(S);
   S.feed.unshift({q:S.period,txt:'Tip won by '+tName(w)+'. Arrow points to '+tName(S.arrow),sc:a+'-'+c});
+  if(clkOn()){ ensureClk(); if(S.clk.t<=0)S.clk.t=perLen(S.period); clkStart(); const L=luState(); if(L.on.length===5&&(L.t==null||L.q!==S.period)){L.q=S.period;L.t=clkRem();} }
   commit(); toast(tName(w)+' ball. Arrow to '+tName(S.arrow));
 }
 function jumpBall(){
   if(!S.poss.length&&!S.cur.ev.length&&S.period===0){openTip(false);return;}
-  snap();
+  snap(); clkStop(null);
   const team=S.arrow, side=team==='us'?'O':'D';
   if(S.cur.side===side){ if(S.cur.ev.length||S.awaitReb)S.cur.ev.push('jb'); S.awaitReb=false; }
   else if(S.cur.ev.length||S.awaitReb){ closeInto(S,S.cur,'jump'); }
@@ -1416,7 +1469,10 @@ function setPeriod(np){
   snap();
   const next=np===S.period+1;
   if(next&&(S.cur.ev.length||S.awaitReb))closeInto(S,S.cur,'other');
+  if(next)luClose();
   S.period=np;
+  if(np>=4&&!S.otN)S.otN=1;
+  if(next){ S.clk={t:perLen(np),run:false,at:0,why:'Start of '+perName(np)}; const L=luState(); L.q=np; L.t=perLen(np); }
   const [a,c]=score(S);
   if(next&&np>=1&&np<=3){
     const team=S.arrow; S.cur.side=team==='us'?'O':'D'; flipArrow();
@@ -1429,16 +1485,16 @@ function setPeriod(np){
   }
 }
 function timeout(team,kind){
-  snap(); const t=S.to[team]; const max=kind==='full'?3:2;
+  snap(); const t=S.to[team]; const max=toMax(kind);
   let called=false;
-  if(t[kind]>=max){t[kind]=0;} else {t[kind]++; called=true; const [u,s]=score(S); S.feed.unshift({q:S.period,txt:'Timeout '+tName(team)+' ('+(kind==='full'?'full':'30s')+')',sc:u+'-'+s});}
+  if(t[kind]>=max){t[kind]=0;} else {t[kind]++; called=true; const [u,s]=score(S); S.feed.unshift({q:S.period,txt:'Timeout '+tName(team)+' ('+(kind==='full'?'full':'30s')+')',sc:u+'-'+s}); clkStop(null);}
   commit(); if(called)openCard();
 }
 
 /* Stats */
 let filt='game';
 // team fouls by period (OT kept apart here; the bonus count still folds OT into Q4)
-function pfAdd(k,d){ if(!S.pf)S.pf={us:S.tf.us.slice(),them:S.tf.them.slice()}; const a=S.pf[k]; while(a.length<=S.period)a.push(0); a[S.period]=Math.max(0,(a[S.period]||0)+d); }
+function pfAdd(k,d){ if(d>0)clkStop(null); if(!S.pf)S.pf={us:S.tf.us.slice(),them:S.tf.them.slice()}; const a=S.pf[k]; while(a.length<=S.period)a.push(0); a[S.period]=Math.max(0,(a[S.period]||0)+d); }
 function foulsIn(k){ const a=(S.pf&&S.pf[k])||S.tf[k], g=i=>a[i]||0;
   if(filt==='game')return a.reduce((x,y)=>x+(y||0),0);
   if(filt==='h1')return g(0)+g(1);
@@ -1546,7 +1602,7 @@ function renderStrip(){
   el.innerHTML=(us.length?`<span class="fk">Foul trouble</span>${us.join('')}`:'')+(th.length?`<span class="fk ${us.length?'them':''}">${esc(S.opp).slice(0,12)}</span>${th.join('')}`:'');
 }
 function foulTrouble(p){ const q=S.period; return p.f>=4||(q<=1&&p.f>=2)||(q===2&&p.f>=3); }
-function fixTO(k,kind,d){ const max=kind==='full'?3:2, t=S.to[k]; const nv=Math.max(0,Math.min(max,t[kind]+d)); if(nv===t[kind])return; snap(); t[kind]=nv; commit(); renderCard(); toast(tName(k)+' timeouts fixed'); }
+function fixTO(k,kind,d){ const max=toMax(kind), t=S.to[k]; const nv=Math.max(0,Math.min(max,t[kind]+d)); if(nv===t[kind])return; snap(); t[kind]=nv; commit(); renderCard(); toast(tName(k)+' timeouts fixed'); }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tfix]'); if(!b)return; const [k,kind,d]=b.dataset.tfix.split('|'); fixTO(k,kind,+d);});
 function openCard(){ renderCard(); $('tcLabel').textContent='Timeout card'; $('tocard').hidden=false; $('tcDone').focus(); }
 /* Quarter recap: opens when you move to the next quarter */
@@ -1583,7 +1639,7 @@ function renderCard(){
     return `<div class="tcteam ${k==='them'?'r':''}"><div class="tcname">${esc(tName(k))}</div><div class="tcscore">${k==='us'?u:t}</div>
       <div class="tcmeta">Fouls ${tf}${tf>=5?' <span class="tcbonus">'+(k==='us'?'They':'We')+' shoot bonus</span>':tf===4?' <span class="tcwarn">1 to bonus</span>':''}</div>
       <div class="tcto"><div class="tctol">Timeouts left · tap a box to fix</div>
-        <div class="tcrow"><span class="tck">Full</span>${[0,1,2].map(i=>`<i role="button" tabindex="0" data-tfix="${k}|full|${i<3-to.full?1:-1}" aria-label="${i<3-to.full?'Mark a full timeout used':'Give back a full timeout'}" class="${i<3-to.full?'left':'used'}"></i>`).join('')}<b class="${3-to.full===0?'zero':''}">${3-to.full}</b></div>
+        <div class="tcrow"><span class="tck">Full</span>${[...Array(toMax('full')).keys()].map(i=>`<i role="button" tabindex="0" data-tfix="${k}|full|${i<toMax('full')-to.full?1:-1}" aria-label="${i<toMax('full')-to.full?'Mark a full timeout used':'Give back a full timeout'}" class="${i<toMax('full')-to.full?'left':'used'}"></i>`).join('')}<b class="${toMax('full')-to.full===0?'zero':''}">${toMax('full')-to.full}</b></div>
         <div class="tcrow"><span class="tck">30s</span>${[0,1].map(i=>`<i role="button" tabindex="0" data-tfix="${k}|s30|${i<2-to.s30?1:-1}" aria-label="${i<2-to.s30?'Mark a 30 second timeout used':'Give back a 30 second timeout'}" class="${i<2-to.s30?'left':'used'}"></i>`).join('')}<b class="${2-to.s30===0?'zero':''}">${2-to.s30}</b></div></div></div>`;};
   const pfq=k=>(S.pf&&S.pf[k]&&S.pf[k][S.period])||0, pfg=k=>((S.pf&&S.pf[k])||S.tf[k]).reduce((x,y)=>x+(y||0),0);
   const fftab=(title,r,game)=>countTable(title,r,game?pfg('us'):pfq('us'),game?pfg('them'):pfq('them'));
@@ -1598,7 +1654,7 @@ function renderCard(){
 
 /* Shot chart */
 const CT={bx:25,by:5.25,r3:19.75};
-const COL={us:'#1593b3',them:'#d63b35'};
+const COL={us:'#1593b3',get them(){return oppInk();}};
 function isThreeAt(x,y){ return y<=CT.by?Math.abs(x-CT.bx)>CT.r3:Math.hypot(x-CT.bx,y-CT.by)>CT.r3; }
 function zoneAt(x,y){ if(isThreeAt(x,y))return y<=14?'c3':'a3'; if(Math.abs(x-25)<=6&&y<=19)return 'paint'; return 'mid'; }
 const ZONES=[['paint','Paint'],['mid','Mid-range'],['c3','Corner 3'],['a3','Above the break 3']];
@@ -1883,11 +1939,12 @@ function nrBox(m){
   const cols=[['FG',r=>nrFA(r.fgm,r.fga),'s'],['3PT',r=>nrFA(r.t3m,r.t3a),'s'],['FT',r=>nrFA(r.ftm,r.fta),'s']];
   const def=[]; if(t.ast)def.push(['AST',r=>r.ast]); if(t.stl)def.push(['STL',r=>r.stl]); def.push(['TO',r=>r.tov]); if(t.blk)def.push(['BLK',r=>r.blk]); if(t.defl)def.push(['DEFL',r=>r.defl]); if(t.chg)def.push(['CHG',r=>r.chg]);
   const all=[...cols,...def];
-  const row=(r,cls,name)=>`<tr class="${cls||''}"><td class="l">${name}</td><td><b class="pts">${r.pts}</b></td>${all.map(c=>`<td>${c[1](r)}</td>`).join('')}<td>${r.pf==null?'':r.pf}</td></tr>`;
+  const LS=luOn()?luStats():null, ex=[]; if(LS&&(LS.has||clkOn())){ if(clkOn())ex.push(['MIN',n=>LS.min[n]?fmtMin(LS.min[n]):'–']); ex.push(['+/-',n=>LS.pm[n]!=null?pmTxt(LS.pm[n]):'–']); }
+  const row=(r,cls,name,n)=>`<tr class="${cls||''}"><td class="l">${name}</td><td><b class="pts">${r.pts}</b></td>${all.map(c=>`<td>${c[1](r)}</td>`).join('')}<td>${r.pf==null?'':r.pf}</td>${ex.map(e=>`<td class="${e[0]==='+/-'&&n!=null&&LS.pm[n]>0?'pmp':e[0]==='+/-'&&n!=null&&LS.pm[n]<0?'pmn':''}">${n==null?'':e[1](n)}</td>`).join('')}</tr>`;
   let h=`<div class="nrteam"><span class="dot us"></span>${esc(usName())} <span class="n">${m.u}</span></div>
-  <div class="tw"><table class="nrt"><tr><th></th><th></th><th class="grp" colspan="3">Shooting</th><th class="grp" colspan="${def.length}">${def.length>1?'Defense & hustle':''}</th><th></th></tr>
-  <tr class="head"><th class="l">Player</th><th>PTS</th>${all.map(c=>`<th>${c[0]}</th>`).join('')}<th>PF</th></tr>
-  ${bu.players.map(p=>row(p,'',`<b class="nrnum">${esc(p.n)}</b>${esc(p.name)}${p.gs?' <small class="st">S</small>':''}`)).join('')}
+  <div class="tw"><table class="nrt"><tr><th></th><th></th><th class="grp" colspan="3">Shooting</th><th class="grp" colspan="${def.length}">${def.length>1?'Defense & hustle':''}</th><th></th>${ex.length?`<th class="grp" colspan="${ex.length}">On court</th>`:''}</tr>
+  <tr class="head"><th class="l">Player</th><th>PTS</th>${all.map(c=>`<th>${c[0]}</th>`).join('')}<th>PF</th>${ex.map(e=>`<th>${e[0]}</th>`).join('')}</tr>
+  ${bu.players.map(p=>row(p,'',`<b class="nrnum">${esc(p.n)}</b>${esc(p.name)}${p.gs?' <small class="st">S</small>':''}`,p.n)).join('')}
   ${bu.tm?row(Object.assign({},bu.tm,{pf:''}),'nrtm','Team (not tagged)'):''}
   ${row(bu.tot,'tot','Totals')}</table></div>
   <div class="nrnote">FG ${pct(bu.tot.fgm,bu.tot.fga)} · 3PT ${pct(bu.tot.t3m,bu.tot.t3a)} · FT ${pct(bu.tot.ftm,bu.tot.fta)}</div>
@@ -1908,6 +1965,10 @@ function nrBox(m){
    ${qrow('Our turnovers',r=>`<td>${r.O.to}</td>`)}
    ${qrow('Their turnovers',r=>`<td>${r.D.to}</td>`)}</table></div>
   <div class="nrto"><b>TIMEOUTS USED</b><span><span class="dot us sm"></span>${esc(usName())}: <b>${S.to.us.full} full, ${S.to.us.s30} thirty</b></span><span><span class="dot them sm"></span>${esc(m.opp)}: <b>${S.to.them.full} full, ${S.to.them.s30} thirty</b></span></div>`;
+  if(LS&&LS.lineups.length){ const nm=n=>{const p=S.roster.find(x=>x.n===n);return p?p.name.split(' ').pop():'#'+n;}; const top=LS.lineups.slice(0,6);
+    h+=`<div class="nrsec">Lineups</div><div class="tw"><table class="nrt"><tr class="head"><th class="l">Five on the court</th>${clkOn()?'<th>MIN</th>':''}<th>Poss</th><th>Pts for</th><th>Pts against</th><th>+/-</th></tr>
+    ${top.map(r=>`<tr><td class="l">${r.on.map(n=>`<b class="nrnum" style="width:auto;margin-right:2px">${n}</b>${esc(nm(n))}`).join(', ')}</td>${clkOn()?`<td>${fmtMin(r.sec)}</td>`:''}<td>${r.po+r.pd}</td><td>${r.pf}</td><td>${r.pa}</td><td class="${r.pm>0?'pmp':r.pm<0?'pmn':''}"><b>${pmTxt(r.pm)}</b></td></tr>`).join('')}</table></div>
+    <div class="nrnote">Top ${top.length} of ${LS.lineups.length} lineups by +/-. Points count for the five on the floor when the possession started.</div>`; }
   return `<section class="nrpage" id="nrBox">${nrHeader(m,'BOX SCORE')}${h}</section>`;
 }
 
@@ -1918,17 +1979,17 @@ function nrFlowSVG(m){
   const W=720,H=262,top=52,mid=top+(H-top)/2,sc=((H-top)/2-10)/lim,dx=W/n;
   const yOf=v=>mid-v*sc, xOf=i=>i*dx+dx/2;
   const spread=v=>v===0?'TIED':(v>0?us+' +'+v:opp+' +'+(-v));
-  let bars=''; M.forEach((v,i)=>{const h=Math.abs(v)*sc; if(v)bars+=`<rect x="${i*dx}" y="${v>0?mid-h:mid}" width="${dx+.5}" height="${h}" fill="${v>0?'#454b52':'#d63b35'}"/>`;});
+  let bars=''; M.forEach((v,i)=>{const h=Math.abs(v)*sc; if(v)bars+=`<rect x="${i*dx}" y="${v>0?mid-h:mid}" width="${dx+.5}" height="${h}" fill="${v>0?'#454b52':oppInk()}"/>`;});
   let grid=''; for(let v=5;v<=lim;v+=5)[1,-1].forEach(sg=>{const y=yOf(v*sg);grid+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${v%10?'#eceeee':'#d5d8d8'}" stroke-dasharray="2 4"/><text x="-8" y="${y+3}" text-anchor="end" font-size="9.5" fill="#6b6f70">${v}</text>`;});
   const bounds=[0,...m.QI,n], ends=bounds.slice(1).map(x=>x-1);
-  let strip=''; ends.forEach((e,k)=>{ const last=k===ends.length-1, x=last?W:bounds[k+1]*dx, v=M[e], c=v>0?'#454b52':v<0?'#d63b35':'#091f40', anc=last?'end':'middle', q=m.qOf[e];
+  let strip=''; ends.forEach((e,k)=>{ const last=k===ends.length-1, x=last?W:bounds[k+1]*dx, v=M[e], c=v>0?'#454b52':v<0?oppInk():'#091f40', anc=last?'end':'middle', q=m.qOf[e];
     strip+=`<text x="${x}" y="14" text-anchor="${anc}" font-size="9" font-weight="800" letter-spacing="1.2" fill="#6b6f70">${last&&S.final?'FINAL':'END '+PER[Math.min(q,4)]}</text>
      <text x="${x}" y="30" text-anchor="${anc}" font-size="13" font-weight="800" fill="#091f40">${SC[e]}</text>
      <text x="${x}" y="44" text-anchor="${anc}" font-size="10" font-weight="800" fill="${c}">${spread(v)}</text>`; });
   const pts=new Map();
   for(let k=0;k<bounds.length-1;k++){ const a=bounds[k],b=bounds[k+1]; let lo=a,hi=a; for(let i=a;i<b;i++){ if(Math.abs(M[i])>Math.abs(M[lo]))lo=i; if(Math.abs(M[i])<Math.abs(M[hi]))hi=i; } pts.set(lo,1); pts.set(hi,1); }
   [...pts.keys()].forEach(i=>{ if(ends.some(e=>Math.abs(e-i)<=3))pts.delete(i); });
-  let marks=''; [...pts.keys()].sort((x,y)=>x-y).forEach(i=>{ const v=M[i],x=xOf(i),y=yOf(v),c=v>0?'#454b52':v<0?'#d63b35':'#091f40';
+  let marks=''; [...pts.keys()].sort((x,y)=>x-y).forEach(i=>{ const v=M[i],x=xOf(i),y=yOf(v),c=v>0?'#454b52':v<0?oppInk():'#091f40';
     const small=Math.abs(v)<=5, below=small?v>0:v<0, ty=small?(below?mid+14:mid-17):(v<0?y+13:y-6);
     marks+=`<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="${c}" stroke-width="1.5"/><text x="${x}" y="${ty}" text-anchor="middle" font-size="10" font-weight="800" fill="${c}">${v===0?'TIE':Math.abs(v)}</text>
      <text x="${x}" y="${below?ty+11:ty-11}" text-anchor="middle" font-size="8.5" fill="#6b6f70">${SC[i]}</text>`; });
@@ -1937,7 +1998,7 @@ function nrFlowSVG(m){
   const ql=bounds.slice(0,-1).map((a,k)=>`<text x="${(a+bounds[k+1])/2*dx}" y="${H+18}" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1.5" fill="#091f40">${PER[Math.min(m.qOf[a],4)]}</text>`).join('');
   return `<svg viewBox="-30 0 ${W+40} ${H+26}" class="nrflow">${grid}<line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#9aa0a3"/>${bars}${qs}${ql}${strip}${marks}
    <text x="4" y="${yOf(lim)+12}" font-size="9" font-weight="700" fill="#454b52">▲ ${esc(usName()).toUpperCase()} AHEAD</text>
-   <text x="4" y="${yOf(-lim)-4}" font-size="9" font-weight="700" fill="#d63b35">▼ ${esc(m.opp).toUpperCase()} AHEAD</text></svg>`;
+   <text x="4" y="${yOf(-lim)-4}" font-size="9" font-weight="700" fill="${oppInk()}">▼ ${esc(m.opp).toUpperCase()} AHEAD</text></svg>`;
 }
 function nrFlow(m){
   const {O,D,t,bu,bt,fl,M}=m, fO=ff(O), fD=ff(D), P=v=>v==null?'–':Math.round(v*100)+'%', dec=v=>v==null?'–':v.toFixed(2);
@@ -2058,7 +2119,7 @@ function buildNrPDF(I){
   try{doc.addFileToVFS('GothamBook.ttf',PDF_FONTS.book);doc.addFont('GothamBook.ttf','Gotham','normal');
       doc.addFileToVFS('GothamBold.ttf',PDF_FONTS.bold);doc.addFont('GothamBold.ttf','Gotham','bold');fam='Gotham';}catch(e){}
   const m=I.m, t=m.t, W=612, PH=792, M=36, CW=W-2*M;
-  const K={navy:[9,31,64],ink:[27,36,51],text:[61,64,65],muted:[107,111,112],line:[201,204,204],hair:[228,230,230],us:[69,75,82],usSoft:[238,240,241],them:[214,59,53],g:[46,158,91],y:[184,137,0],yb:[224,168,0],r:[214,59,53]};
+  const K={navy:[9,31,64],ink:[27,36,51],text:[61,64,65],muted:[107,111,112],line:[201,204,204],hair:[228,230,230],us:[69,75,82],usSoft:[238,240,241],them:hexRgb(oppInk()),g:[46,158,91],y:[184,137,0],yb:[224,168,0],r:[214,59,53]};
   const F=(st,sz,col)=>{doc.setFont(fam,st);doc.setFontSize(sz);doc.setTextColor(...(col||K.ink));};
   const sp=(txt,x,y,cs,opt)=>{doc.setCharSpace(cs);doc.text(txt,x,y,opt||{});doc.setCharSpace(0);};
   const per=m.bu.line.map((_,i)=>i<4?'Q'+(i+1):(i===4?'OT':'OT'+(i-3)));
@@ -2099,17 +2160,18 @@ function buildNrPDF(I){
   const bu=m.bu, bt=m.bt;
   let y=136; teamLabel(usName(),m.u,y,K.us); y+=8;
   const def=[]; if(t.ast)def.push(['AST','ast']); if(t.stl)def.push(['STL','stl']); def.push(['TO','tov']); if(t.blk)def.push(['BLK','blk']); if(t.defl)def.push(['DEFL','defl']); if(t.chg)def.push(['CHG','chg']);
+  const LS=luOn()?luStats():null, ex=[]; if(LS&&(LS.has||clkOn())){ if(clkOn())ex.push(['MIN',n=>LS.min[n]?fmtMin(LS.min[n]):'–']); ex.push(['+/-',n=>LS.pm[n]!=null?pmTxt(LS.pm[n]):'–']); }
   const rowOf=(r,name,num,kind)=>{ const st=kind==='tot'?{fontStyle:'bold',textColor:K.navy}:kind==='tm'?{textColor:K.muted}:{};
     return [{content:(num!=null?num+'   ':'')+name,styles:Object.assign({halign:'left'},st)},{content:String(r.pts),styles:Object.assign({fontStyle:'bold',textColor:K.navy},st)},
-      ...[[r.fgm,r.fga],[r.t3m,r.t3a],[r.ftm,r.fta]].map(([a,b])=>({content:a+'-'+b,styles:st})),...def.map(([,k])=>({content:String(r[k]||0),styles:st})),{content:kind==='tm'?'':String(r.pf==null?'':r.pf),styles:st}]; };
+      ...[[r.fgm,r.fga],[r.t3m,r.t3a],[r.ftm,r.fta]].map(([a,b])=>({content:a+'-'+b,styles:st})),...def.map(([,k])=>({content:String(r[k]||0),styles:st})),{content:kind==='tm'?'':String(r.pf==null?'':r.pf),styles:st},...ex.map(([h,f])=>({content:num==null?'':f(num),styles:Object.assign({},st,h==='+/-'&&num!=null&&LS.pm[num]?{fontStyle:'bold',textColor:LS.pm[num]>0?K.g:K.r}:{})}))]; };
   const body=bu.players.map(p=>rowOf(p,p.name+(p.gs?' (S)':''),p.n,''));
   if(bu.tm)body.push(rowOf(bu.tm,'Team (not tagged)',null,'tm'));
   body.push(rowOf(bu.tot,'Totals',null,'tot'));
   const nc=6+def.length;
   doc.autoTable({startY:y,margin:{left:M,right:M},theme:'plain',styles:base,headStyles:headS,
-    head:[[{content:'',styles:{lineWidth:0}},{content:'',styles:{lineWidth:0}},{content:'SHOOTING',colSpan:3,styles:{lineColor:K.line,lineWidth:{bottom:.75},fontSize:6.5}},{content:def.length>1?'DEFENSE & HUSTLE':'',colSpan:def.length,styles:{lineColor:K.line,lineWidth:{bottom:def.length>1?.75:0},fontSize:6.5}},{content:'',styles:{lineWidth:0}}],
-      [{content:'PLAYER',styles:{halign:'left'}},'PTS','FG','3PT','FT',...def.map(d=>d[0]),'PF']],
-    body,columnStyles:{0:{cellWidth:150}},
+    head:[[{content:'',styles:{lineWidth:0}},{content:'',styles:{lineWidth:0}},{content:'SHOOTING',colSpan:3,styles:{lineColor:K.line,lineWidth:{bottom:.75},fontSize:6.5}},{content:def.length>1?'DEFENSE & HUSTLE':'',colSpan:def.length,styles:{lineColor:K.line,lineWidth:{bottom:def.length>1?.75:0},fontSize:6.5}},{content:'',styles:{lineWidth:0}},...(ex.length?[{content:'ON COURT',colSpan:ex.length,styles:{lineColor:K.line,lineWidth:{bottom:.75},fontSize:6.5}}]:[])],
+      [{content:'PLAYER',styles:{halign:'left'}},'PTS','FG','3PT','FT',...def.map(d=>d[0]),'PF',...ex.map(e=>e[0])]],
+    body,columnStyles:{0:{cellWidth:ex.length?128:150}},
     didParseCell:h=>{ if(h.section==='body'&&h.row.index===body.length-1){h.cell.styles.lineWidth={top:1.5};h.cell.styles.lineColor=K.navy;} }});
   y=doc.lastAutoTable.finalY+11; note(`FG ${pct(bu.tot.fgm,bu.tot.fga)} · 3PT ${pct(bu.tot.t3m,bu.tot.t3a)} · FT ${pct(bu.tot.ftm,bu.tot.fta)}`,y); y+=8;
   // rebounds band
@@ -2203,7 +2265,14 @@ function buildNrPDF(I){
       doc.addImage(p.png,'PNG',x,y+15,w,h); });
   }
   /* DETAIL PAGES */
-  { const d=reportData(); header('DETAIL'); y=sec('Team stats by quarter, half and game',136);
+  { const d=reportData(); header('DETAIL'); y=136;
+    if(LS&&LS.lineups.length){ y=sec('Lineups',y); const nm=n=>{const p=S.roster.find(x=>x.n===n);return p?p.name.split(' ').pop():'#'+n;};
+      doc.autoTable({startY:y,margin:{left:M,right:M,top:50,bottom:44},theme:'plain',styles:Object.assign({},base,{fontSize:7.8,cellPadding:{top:3,bottom:3,left:3,right:3}}),headStyles:headS,
+        head:[[{content:'FIVE ON THE COURT',styles:{halign:'left'}},...(clkOn()?['MIN']:[]),'POSS','PTS FOR','PTS AGAINST','+/-']],
+        body:LS.lineups.slice(0,10).map(r=>[{content:r.on.map(n=>n+' '+nm(n)).join(', '),styles:{halign:'left'}},...(clkOn()?[fmtMin(r.sec)]:[]),String(r.po+r.pd),String(r.pf),String(r.pa),{content:pmTxt(r.pm),styles:{fontStyle:'bold',textColor:r.pm>0?K.g:r.pm<0?K.r:K.ink}}]),
+        columnStyles:{0:{cellWidth:250}}});
+      y=doc.lastAutoTable.finalY+8; note('Top lineups by +/-. Points count for the five on the floor when the possession started.',y+4); y+=22; }
+    y=sec('Team stats by quarter, half and game',y);
     const body=[]; d.rows.forEach(r=>{ if(r.grp){body.push([{content:r.grp.toUpperCase(),colSpan:d.cols.length+1,styles:{fontStyle:'bold',textColor:K.navy,fillColor:[243,244,244],halign:'left'}}]);return;} body.push(r.map(String)); });
     doc.autoTable({startY:y,margin:{left:M,right:M,top:50,bottom:44},theme:'plain',styles:Object.assign({},base,{fontSize:7.5,cellPadding:{top:2.6,bottom:2.6,left:3,right:3},halign:'right'}),headStyles:Object.assign({},headS,{halign:'right'}),
       head:[['',...d.cols.map(c=>c.lab.toUpperCase())]],body,columnStyles:{0:{halign:'left',textColor:K.navy,cellWidth:110}}});
@@ -2503,23 +2572,141 @@ function renderSetup(){
   if(!renderSetup.bound){renderSetup.bound=true; ['stUs','stThem'].forEach(id=>$(id).addEventListener('click',ev=>{const b=ev.target.closest('[data-st]'); if(!b)return; stTap(b);}));}
 }
 function stTap(b){ (()=>{const [team,n]=b.dataset.st.split('|'); const arr=S.starters[team]||(S.starters[team]=[]); const v=+n; const i=arr.indexOf(v);
-    snap(); if(i>=0)arr.splice(i,1); else { if(arr.length>=5){hist.pop();toast('Already 5 starters. Tap one to remove it first');return;} arr.push(v);} commit();})();
+    snap(); if(i>=0)arr.splice(i,1); else { if(arr.length>=5){hist.pop();toast('Already 5 starters. Tap one to remove it first');return;} arr.push(v);} if(team==='us'&&!S.poss.length&&!S.cur.ev.length&&arr.length===5){const L=luState();L.on=arr.slice();L.q=S.period;L.t=null;} commit();})();
 }
+
+/* ===== Game clock and lineups ===== */
+const clkOn=()=>!!TRK().clock;
+const luOn=()=>!!TRK().lineup;
+const qMin=()=>{const v=+TRK().qmin;return v>0&&v<=20?v:8;};
+const otMin=()=>{const v=+TRK().otmin;return v>0&&v<=10?v:4;};
+const perLen=q=>(q>=4?otMin():qMin())*60;
+const toMax=kind=>kind==='full'?3+(S.otN||0):2;
+function perName(q){ return q>=4?((S.otN||1)>1?'OT'+(S.otN||1):'OT'):PER[q]; }
+function ensureClk(){ if(!S.clk)S.clk={t:perLen(S.period),run:false,at:0,why:'Start of '+perName(S.period)}; return S.clk; }
+function clkRem(){ const c=S.clk; if(!c)return perLen(S.period); return c.run?Math.max(0,c.t-(Date.now()-c.at)/1000):c.t; }
+function fmtClk(t){ t=Math.max(0,t); if(t<60)return (Math.floor(t*10)/10).toFixed(1); const s=Math.ceil(t-1e-6); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+// stop on a whistle. why=null takes the reason from the newest log line when the play is saved
+function clkStop(why,steal){ if(!clkOn())return; const c=ensureClk();
+  if(c.run){ c.resume={t:c.t,at:c.at}; c.t=clkRem(); c.run=false; } else c.resume=null;
+  c.why=why||''; c.pend=!why; c.steal=!!steal&&!!c.resume; c.late=0; }
+function clkStart(late){ if(!clkOn())return; const c=ensureClk(); if(c.run||c.t<=0)return; c.run=true; c.at=Date.now(); c.resume=null; c.steal=false; c.late=late?Date.now():0; }
+function clkNoStop(){ const c=S.clk; if(!c||c.run||!c.resume)return; c.run=true; c.t=c.resume.t; c.at=c.resume.at; c.resume=null; c.steal=false; c.why=''; }
+function clkSet(t){ const c=ensureClk(); t=Math.max(0,Math.min(perLen(S.period),t)); if(c.run){c.t=t;c.at=Date.now();} else c.t=t; c.resume=null; c.steal=false; }
+// lineups and minutes
+function luState(){ if(!S.lu)S.lu={on:[],q:S.period,t:null}; if(!S.min)S.min={}; if(!S.luSec)S.luSec={}; return S.lu; }
+const luKey=on=>on.slice().sort((a,b)=>a-b).join('-');
+function luClose(){ const L=luState(); if(!clkOn()||L.on.length!==5)return; const now=clkRem(), st=L.q===S.period&&L.t!=null?L.t:perLen(S.period);
+  const d=Math.max(0,st-now); if(d>0){ L.on.forEach(n=>S.min[n]=(S.min[n]||0)+d); const k=luKey(L.on); S.luSec[k]=(S.luSec[k]||0)+d; }
+  L.q=S.period; L.t=now; }
+function luMinutes(){ const L=luState(), m=Object.assign({},S.min), sec=Object.assign({},S.luSec);
+  if(clkOn()&&L.on.length===5){ const st=L.q===S.period&&L.t!=null?L.t:perLen(S.period), d=Math.max(0,st-clkRem()); L.on.forEach(n=>m[n]=(m[n]||0)+d); const k=luKey(L.on); sec[k]=(sec[k]||0)+d; }
+  return {m,sec}; }
+function luStats(){ const pm={}, lu={};
+  const list=S.poss.slice(); if(S.cur.ev.length)list.push({side:S.cur.side,q:S.period,pts:ptsOf(S.cur.ev),on:S.cur.on||(luOn()&&S.lu&&S.lu.on.length===5?S.lu.on:null)});
+  list.forEach(p=>{ const on=p.on; if(!on||on.length!==5)return;
+    const v=p.side==='O'?p.pts:-p.pts; on.forEach(n=>pm[n]=(pm[n]||0)+v);
+    const k=luKey(on), r=lu[k]||(lu[k]={on:on.slice().sort((a,b)=>a-b),po:0,pd:0,pf:0,pa:0});
+    if(p.side==='O'){r.po++;r.pf+=p.pts;} else {r.pd++;r.pa+=p.pts;} });
+  const mm=luMinutes(); Object.keys(lu).forEach(k=>lu[k].sec=mm.sec[k]||0);
+  const lus=Object.values(lu).map(r=>Object.assign(r,{pm:r.pf-r.pa})).sort((a,b)=>b.pm-a.pm||(b.po+b.pd)-(a.po+a.pd));
+  return {pm,min:mm.m,lineups:lus,has:Object.keys(pm).length>0}; }
+const fmtMin=s=>{ s=Math.round(s||0); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const pmTxt=v=>v==null?'–':(v>0?'+':'')+v;
+let subOut=null;
+function luSub(outN,inN){ const L=luState(); if(!L.on.includes(outN)||L.on.includes(inN))return;
+  snap(); luClose(); if(S.cur.ev.length&&!S.cur.on)S.cur.on=L.on.slice();
+  L.on=L.on.map(n=>n===outN?inN:n); subOut=null;
+  const nm=n=>{const p=S.roster.find(x=>x.n===n);return '#'+n+(p?' '+p.name.split(' ').pop():'');};
+  const [u,t]=score(S); S.feed.unshift({q:S.period,txt:'Sub: '+nm(inN)+' in for '+nm(outN),sc:u+'-'+t});
+  commit(); toast(nm(inN)+' in, '+nm(outN)+' out'); }
+function luAdd(n){ const L=luState(); if(L.on.includes(n)){ snap(); L.on=L.on.filter(x=>x!==n); commit(); return; } if(L.on.length>=5){toast('Already 5 on the court');return;}
+  snap(); L.on.push(n); if(L.on.length===5){ L.q=S.period; L.t=clkOn()?clkRem():null; if(!S.poss.length&&!S.cur.ev.length)S.starters.us=L.on.slice(); } commit(); }
+function renderOnCourt(){
+  const w=$('ocWrap'); if(!w)return; w.hidden=!luOn(); if(!luOn())return;
+  const L=luState(), st=luStats(), canSub=!clkOn()||!S.clk||!S.clk.run, nm=p=>esc(p.name.split(' ').pop());
+  if(L.on.length<5){
+    w.innerHTML=`<div class="ochd"><h2 class="h" style="margin:0">On court <small>${L.on.length}/5</small></h2><small class="ocnote">Tap your 5 players on the floor</small></div>
+     <div class="pchips">${S.roster.map(p=>`<button class="pchip ${L.on.includes(p.n)?'on':''}" data-oca="${p.n}"><b>${p.n}</b><small>${nm(p)}</small></button>`).join('')}</div>`;
+    w.querySelectorAll('[data-oca]').forEach(b=>b.onclick=()=>luAdd(+b.dataset.oca)); return; }
+  const P=n=>S.roster.find(x=>x.n===n)||{n,name:'#'+n};
+  const hint=subOut!=null?`Who comes in for #${subOut}?`:canSub?'Tap a player to sub them out':'Subs wait for a dead ball';
+  w.innerHTML=`<div class="ochd"><h2 class="h" style="margin:0">On court</h2><small class="ocnote ${subOut!=null?'hot':''}">${hint}</small></div>
+   <div class="ocfive">${L.on.map(n=>{const p=P(n),v=st.pm[n]||0;return `<button class="occ ${subOut===n?'sel':''}" data-oc="${n}"><b>${n}</b><span>${nm(p)}</span><small class="${v>0?'pmp':v<0?'pmn':''}">${pmTxt(v)}${clkOn()?' · '+fmtMin(st.min[n]):''}</small></button>`;}).join('')}</div>
+   ${subOut!=null?`<div class="pchips ocbench">${S.roster.filter(p=>!L.on.includes(p.n)).map(p=>`<button class="pchip ${isOut(p)?'out':''}" data-oi="${p.n}"><b>${p.n}</b><small>${nm(p)} ${pmTxt(st.pm[p.n]||0)}</small></button>`).join('')}<button class="pchip" data-ox="1"><b>✕</b><small>Cancel</small></button></div>`:''}`;
+  w.querySelectorAll('[data-oc]').forEach(b=>b.onclick=()=>{ if(!canSub){toast('Subs happen at a dead ball. The clock is running');return;} const n=+b.dataset.oc; subOut=subOut===n?null:n; renderOnCourt(); });
+  w.querySelectorAll('[data-oi]').forEach(b=>b.onclick=()=>luSub(subOut,+b.dataset.oi));
+  const x=w.querySelector('[data-ox]'); if(x)x.onclick=()=>{subOut=null;renderOnCourt();};
+}
+// clock UI
+function clkMidHTML(){ if(!clkOn())return ''; const c=ensureClk(); return `<button class="gclk ${c.run?'run':'stop'}" id="gclk" aria-label="Game clock ${fmtClk(clkRem())}. Tap to set the time">${fmtClk(clkRem())}</button>`; }
+function clkBarHTML(){ if(!clkOn())return ''; const c=ensureClk();
+  if(c.run){ const late=c.late&&Date.now()-c.late<9000;
+    return `<div class="cbar run"><span class="dot"></span><span class="tx">${late?'Clock started from your last play. Started late?':'Clock running'}</span>${late?'<button id="cFix">Fix time</button>':''}<button id="cStop">Stop</button></div>`; }
+  const end=c.t<=0, nextQ=S.period<3?PER[S.period+1]:'OT'+((S.period>=4?(S.otN||1)+1:1)>1?((S.period>=4?(S.otN||1)+1:1)):'');
+  return `<div class="cbar stop"><div class="why">⏸ <b>${fmtClk(c.t)}</b> ${perName(S.period)}<br><span>${esc(c.why||'Clock stopped')}</span></div>
+   ${c.steal?'<button class="n wide" id="cSteal">Steal: clock never stopped</button>':''}
+   <button class="n" id="cM1" aria-label="Minus one second">−1</button><button class="n" id="cP1" aria-label="Plus one second">+1</button><button class="n set" id="cSet">Set time</button>
+   ${end?`<button class="go" id="cNext">Start ${nextQ} ▶</button>`:'<button class="go" id="cGo">▶ START CLOCK</button>'}</div>`; }
+function bindClk(){ if(!clkOn())return; const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
+  on('gclk',openClkSheet); on('cSet',openClkSheet); on('cFix',()=>{snap();clkStop('Fixing the time');commit();openClkSheet();});
+  on('cStop',()=>{snap();clkStop('Whistle');commit();});
+  on('cGo',()=>{snap();clkStart();commit();});
+  on('cM1',()=>{snap();clkSet(S.clk.t-1);commit();}); on('cP1',()=>{snap();clkSet(S.clk.t+1);commit();});
+  on('cSteal',()=>{snap();clkNoStop();commit();toast('Steal. Clock kept running');});
+  on('cNext',()=>{ if(S.period<3)setPeriod(S.period+1); else if(S.period===3)setPeriod(4); else nextOT(); });
+}
+function nextOT(){ snap(); luClose(); if(S.cur.ev.length||S.awaitReb)closeInto(S,S.cur,'other'); S.otN=(S.otN||1)+1; S.clk={t:perLen(4),run:false,at:0,why:'Start of '+perName(4)};
+  const L=luState(); L.q=S.period; L.t=perLen(4);
+  const [a,c]=score(S); S.feed.unshift({q:S.period,txt:'Start '+perName(4)+'. Each team gets 1 more full timeout',sc:a+'-'+c}); commit(); openTip(true); }
+let ckEntry='';
+function openClkSheet(){ ckEntry=''; let sh=$('clkSheet');
+  if(!sh){ sh=document.createElement('div'); sh.id='clkSheet'; sh.className='ckwrap'; document.body.appendChild(sh);
+    sh.innerHTML=`<div class="ckbox" role="dialog" aria-label="Set the game clock"><h3>Set clock to match the scoreboard</h3><p>Type minutes and seconds, like 4 1 0 for 4:10. Under a minute, use the dot for tenths.</p><div class="ckdisp" id="ckDisp"></div>
+      <div class="ckpad">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button data-ck="${k}">${k}</button>`).join('')}<button class="ok" data-ck="x">Cancel</button><button class="ok" data-ck="ok" style="grid-column:span 2">Done</button></div></div>`;
+    sh.addEventListener('click',e=>{ const b=e.target.closest('[data-ck]'); if(!b){ if(e.target===sh)sh.hidden=true; return; } const k=b.dataset.ck;
+      if(k==='x'){sh.hidden=true;return;}
+      if(k==='ok'){ if(ckEntry){ let t; if(ckEntry.includes('.'))t=parseFloat(ckEntry); else {const d=ckEntry.padStart(3,'0'); t=(+d.slice(0,-2))*60+(+d.slice(-2));} if(!isNaN(t)){ snap(); clkSet(t); commit(); toast('Clock set to '+fmtClk(S.clk.t)); } } sh.hidden=true; return; }
+      if(k==='⌫')ckEntry=ckEntry.slice(0,-1); else if(ckEntry.length<4&&!(k==='.'&&ckEntry.includes('.')))ckEntry+=k; ckShow(); }); }
+  ckShow(); sh.hidden=false; }
+function ckShow(){ const d=$('ckDisp'); if(!d)return; if(!ckEntry){d.textContent=fmtClk(clkRem());d.classList.add('ph');return;} d.classList.remove('ph');
+  if(ckEntry.includes('.')){d.textContent=ckEntry;return;} const s=ckEntry.padStart(3,'0'); d.textContent=(+s.slice(0,-2))+':'+s.slice(-2); }
+setInterval(()=>{ if(!S||!clkOn()||!S.clk||!S.clk.run)return; const r=clkRem(), el=$('gclk'); if(el)el.textContent=fmtClk(r);
+  if(r<=0){ S.clk.t=0; S.clk.run=false; S.clk.why='End of '+perName(S.period); S.clk.resume=null; save(); render(); toast('End of '+perName(S.period)); }
+  else if(S.clk.late&&Date.now()-S.clk.late>9000&&document.querySelector('#cFix')){ S.clk.late=0; render(); } },200);
+
+
+/* Opponent color */
+const OPP_SW=[['Red','#c8102e'],['Maroon','#7a1f2b'],['Orange','#e35205'],['Gold','#f1b82d'],['Green','#00843d'],['Royal','#1d4ed8'],['Navy','#13294b'],['Purple','#5b2c83'],['Black','#111111'],['Gray','#6b7280'],['Teal','#00808a'],['Columbia','#6cace4']];
+function hexRgb(h){ h=String(h||'').replace('#',''); if(h.length===3)h=h.split('').map(c=>c+c).join(''); const n=parseInt(h,16); return isNaN(n)||h.length!==6?null:[n>>16&255,n>>8&255,n&255]; }
+function rgbHex(a){ return '#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join(''); }
+function lum(a){ const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}; return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2]); }
+function contrast(a,b){ const x=lum(a),y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
+// a version of the color dark enough for white text on it and for text on white
+function oppInk(){ let c=hexRgb(S&&S.info&&S.info.oppColor)||[214,59,53]; let i=0; while(contrast(c,[255,255,255])<4.5&&i<40){ c=c.map(v=>v*.92); i++; } return rgbHex(c); }
+function oppRaw(){ return (S&&S.info&&hexRgb(S.info.oppColor))?S.info.oppColor:'#d63b35'; }
+function applyOppColor(){ const ink=oppInk(), c=hexRgb(ink), soft=rgbHex(c.map(v=>v+(255-v)*.88)); const r=document.documentElement.style;
+  r.setProperty('--def',ink); r.setProperty('--def-soft',soft); r.setProperty('--nthem',ink); }
+function renderOppColor(){ const w=$('oppSw'); if(!w)return; const cur=(S.info.oppColor||'#d63b35').toLowerCase();
+  const html=OPP_SW.map(([n,h])=>`<button class="sw ${cur===h?'on':''}" data-sw="${h}" style="background:${h}" aria-label="${n}" title="${n}"></button>`).join('');
+  if(w._h!==html){w._h=html;w.innerHTML=html;} const ci=$('oppColor'); if(ci&&document.activeElement!==ci)ci.value=hexRgb(cur)?cur:'#d63b35'; }
 
 /* Render */
 let fixMode=false;
 function render(){
+  applyOppColor(); renderOppColor();
   const [u,t]=score(S); const q=Math.min(S.period,3);
   $('board').innerHTML=`
     <div class="team"><div class="score">${u}</div><div style="min-width:0"><div class="tname">${esc(usName())}</div><div class="tsub">Fouls ${S.tf.us[q]}${S.tf.them[q]>=5?' · we shoot bonus':''}</div></div></div>
-    <div class="mid"><div class="periods">${PER.map((p,i)=>`<button data-p="${i}" class="${i===S.period?'on':''}">${p}</button>`).join('')}</div>
-      <button class="arrow" id="arrow" aria-label="Possession arrow, tap to flip">${S.arrow==='us'?'◀ ARROW':'ARROW ▶'}</button><button class="tcmini" id="tcMini">Timeout card</button>${S.final?'<div class="finaltag">FINAL</div>':''}</div>
+    <div class="mid">${clkMidHTML()}<div class="periods">${PER.map((p,i)=>`<button data-p="${i}" class="${i===S.period?'on':''}">${i===4?perName(4):p}</button>`).join('')}</div>
+      <div class="arow"><button class="arrow" id="arrow" aria-label="Possession arrow, tap to flip">${S.arrow==='us'?'◀ ARROW':'ARROW ▶'}</button><button class="tcmini" id="tcMini">Timeout card</button></div>${S.final?'<div class="finaltag">FINAL</div>':''}</div>
     <div class="team r"><div style="min-width:0"><div class="tname">${esc(S.opp)}</div><div class="tsub">Fouls ${S.tf.them[q]}${S.tf.us[q]>=5?' · they shoot bonus':''}</div></div><div class="score">${t}</div></div>
-    <div class="tobar">${[['us','full'],['us','s30'],['them','full'],['them','s30']].map(([k,kind])=>{const left=(kind==='full'?3:2)-S.to[k][kind];
-      return `<button class="${k==='us'?'us':'th'}" data-tb="${k}|${kind}" ${left?'':'disabled'}>${esc((k==='us'?usName():S.opp).slice(0,12))} ${kind==='full'?'full TO':'30 TO'}<small>${left} left</small></button>`;}).join('')}</div>`;
+    <div class="tobar">${[['us','full'],['us','s30'],['them','full'],['them','s30']].map(([k,kind])=>{const left=toMax(kind)-S.to[k][kind];
+      return `<button class="${k==='us'?'us':'th'}" data-tb="${k}|${kind}" ${left?'':'disabled'}>${esc((k==='us'?usName():S.opp).slice(0,12))} ${kind==='full'?'full TO':'30 TO'}<small>${left} left</small></button>`;}).join('')}</div>${clkBarHTML()}`;
   $('board').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPeriod(+b.dataset.p));
   $('tcMini').onclick=openCard;
-  $('board').querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{const [k,kind]=b.dataset.tb.split('|'); if((kind==='full'?3:2)-S.to[k][kind]>0)timeout(k,kind);});
+  $('board').querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{const [k,kind]=b.dataset.tb.split('|'); if(toMax(kind)-S.to[k][kind]>0)timeout(k,kind);});
+  bindClk();
   $('arrow').onclick=()=>{snap();flipArrow();commit();toast('Arrow now to '+tName(S.arrow));};
   $('sampleNote').hidden=!S.sample;
 
@@ -2531,6 +2718,8 @@ function render(){
     return a.length?`<small>${a.join(' · ')}</small>`:'';};
   $('plist').innerHTML=S.roster.map((p,i)=>`<button class="p ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-i="${i}"><span class="no">${p.n}</span><span class="nm">${esc(p.name)}${isOut(p)?`<small class="whyout">${outWhy(p)}</small>`:techs(p)?`<small class="techline">1 technical</small>`:''}${pline(p.n)}</span><span class="dots">${dotsHTML(p)}</span></button>`).join('');
   $('plist').querySelectorAll('.p').forEach(b=>b.onclick=()=>foul(+b.dataset.i));
+  if(luOn()){ const on=luState().on; $('plist').querySelectorAll('.p').forEach(b=>{const p=S.roster[+b.dataset.i]; b.classList.toggle('oncourt',!!p&&on.includes(p.n));}); }
+  renderOnCourt();
   $('fixBtn').classList.toggle('on',fixMode);
   $('fixHint').textContent=fixMode?'Tap the player to remove one foul':'Tap a player to add a foul';
 
@@ -2587,7 +2776,7 @@ function render(){
     const to=S.to[k];
     $(id).innerHTML=`<div class="t"><span>${esc(name)}</span><span>${PER[S.period]}</span></div>
       <div class="tf"><span class="num">${tf}</span><span style="font-size:11px;color:var(--muted)">team fouls</span>${tf>=5?`<span class="pill bonus">${k==='us'?'They':'We'} shoot 2</span>`:tf===4?'<span class="pill">Next foul = bonus</span>':''}</div>
-      <div class="tf" style="font-size:12px;color:var(--muted)">Timeouts left: ${3-to.full} full, ${2-to.s30} thirty</div>`;
+      <div class="tf" style="font-size:12px;color:var(--muted)">Timeouts left: ${toMax('full')-to.full} full, ${2-to.s30} thirty</div>`;
   });
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const [k,kind]=b.dataset.t.split('|');timeout(k,kind);});
 
@@ -2648,6 +2837,7 @@ function render(){
     return `<div class="${ok?'click':''}" ${ok?`data-pid="${f.pid}" role="button" tabindex="0"`:''}><span><span style="color:var(--muted)">${PER[f.q]}</span> ${esc(txt)}${un&&untagOnly?`<span class="tagme">${un} to tag</span>`:''}</span><b>${f.sc}</b></div>`;}).join('')||`<div>${untagOnly?'Everything is tagged':'Nothing logged yet'}</div>`;
   $('feed').querySelectorAll('[data-pid]').forEach(d=>{d.onclick=()=>openPlay(+d.dataset.pid-1);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPlay(+d.dataset.pid-1);}};});
   document.querySelectorAll('[data-trk]').forEach(cb=>{cb.checked=!!TRK()[cb.dataset.trk];});
+  { const a=$('qMin'),b=$('otMin'); if(a&&document.activeElement!==a)a.value=qMin(); if(b&&document.activeElement!==b)b.value=otMin(); }
   renderSetup();
   try{renderStrip();}catch(e){}
   if($('finalBtn'))$('finalBtn').textContent=S.final?'Final ✓ saved to season':'Final: save to season';
@@ -2741,6 +2931,8 @@ document.querySelectorAll('#scTeam [data-sct]').forEach(b=>b.onclick=()=>{scT=b.
 $('scPlayer').onchange=e=>{scP=e.target.value;render();};
 ['gDate','gSite','gLoc','usCode','oppCode'].forEach(id=>{$(id).addEventListener('change',e=>{const k={gDate:'date',gSite:'site',gLoc:'loc',usCode:'usCode',oppCode:'oppCode'}[id]; S.info[k]=e.target.value.trim(); save(); render();});});
 $('gConf').addEventListener('change',e=>{S.info.conf=e.target.checked;save();});
+$('oppSw').addEventListener('click',e=>{const b=e.target.closest('[data-sw]'); if(!b)return; snap(); S.info.oppColor=b.dataset.sw; commit(); toast('Opponent color set');});
+$('oppColor').addEventListener('change',e=>{ if(!hexRgb(e.target.value))return; snap(); S.info.oppColor=e.target.value; commit(); toast('Opponent color set'); });
 $('saveOppRoster').onclick=()=>{
   const old={}; oppR().forEach(p=>old[p.n]=p.f||0);
   const list=$('oppRosterTxt').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\d+)\s*(.*)$/);return m?{n:+m[1],name:(m[2]||'#'+m[1]).trim(),f:old[+m[1]]||0}:null}).filter(Boolean);
@@ -2759,6 +2951,7 @@ $('untagOnly').onclick=()=>{untagOnly=!untagOnly;render();};
 $('dlgDone').onclick=()=>{$('dlg').hidden=true;dlgPid=null;if(locAsk&&locAsk.where==='dlg')locAsk=null;};
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')){$('dlg').hidden=true;dlgPid=null;}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden){$('dlg').hidden=true;dlgPid=null;}});
+['qMin','otMin'].forEach(id=>{const el=$(id); if(el)el.onchange=()=>{ const v=Math.round(+el.value); const key=id==='qMin'?'qmin':'otmin', lim=id==='qMin'?20:10; if(!(v>=1&&v<=lim)){toast('Pick 1 to '+lim+' minutes');renderSetup();render();return;} snap(); TRK()[key]=v; if(S.clk&&!S.clk.run&&!S.poss.some(p=>p.q===S.period)&&!S.cur.ev.length)S.clk.t=perLen(S.period); commit(); toast((id==='qMin'?'Quarters':'Overtime')+': '+v+' minutes'); };});
 document.querySelectorAll('[data-trk]').forEach(cb=>cb.onchange=()=>{snap();TRK()[cb.dataset.trk]=cb.checked;if(!cb.checked&&S.tag)queueTagRefresh();commit();toast((cb.checked?'Tracking ':'Stopped tracking ')+cb.closest('label').querySelector('b').textContent.toLowerCase());});
 function queueTagRefresh(){ if(!S.tag)return; const P=tagTarget(); if(!P){S.tag=null;return;} const ok=slotsFor(P).filter(x=>x.key===S.tag.key).map(x=>x.field); S.tag.fields=S.tag.fields.filter(f=>ok.includes(f)); if(!S.tag.fields.length)S.tag=null; }
 $('repClose').onclick=()=>{$('report').hidden=true; if(viewKeep){S=viewKeep;viewKeep=null;render();}};
@@ -3014,8 +3207,8 @@ function pbpRows(){
   let u=0,t=0; const run=S.poss.map(p=>{ if(p.side==='O')u+=p.pts; else t+=p.pts; return [u,t]; });
   const n=S.feed.length;
   return S.feed.slice(0,300).map((f,i)=>{ const id='f'+(n-i); const P=f.pid?S.poss[f.pid-1]:null;
-    if(P){ const fp=fanPlay(P), sc=run[f.pid-1]||[0,0]; return {k:'p',id,q:PER[P.q]||'',qi:P.q,o:P.side,pts:P.pts,sc:sc[0]+'-'+sc[1],lead:sc[0]-sc[1],txt:fp.txt,who:fp.who,shot:fp.shot}; }
-    return {k:'n',id,q:PER[f.q]||'',qi:f.q,txt:f.txt,sc:f.sc||''}; });
+    if(P){ const fp=fanPlay(P), sc=run[f.pid-1]||[0,0]; return {k:'p',id,q:PER[P.q]||'',qi:P.q,o:P.side,pts:P.pts,sc:sc[0]+'-'+sc[1],lead:sc[0]-sc[1],txt:fp.txt,who:fp.who,shot:fp.shot,ck:f.ck!=null?f.ck:P.ck}; }
+    return {k:'n',id,q:PER[f.q]||'',qi:f.q,txt:f.txt,sc:f.sc||'',ck:f.ck}; });
 }
 function liveModel(){
   const [u,t]=score(S), q=Math.min(S.period,3), r=stats(()=>true), L=flowLines(), tk=TRK();
@@ -3037,7 +3230,7 @@ function liveModel(){
   const C=S.coach||{}, cz=k=>{const c=C[k]; return c?{d:c.d,i:c.i,out:c.d>=2||c.d+c.i>=3}:{d:0,i:0,out:false};};
   return {v:2,gid:S.gid,updated:new Date().toISOString(),final:!!S.final,us:usName(),opp:S.opp,period:PER[S.period],pi:S.period,perLabels:PER.slice(0,S.period+1),score:[u,t],
     line:{us:bu.line,them:bt.line},fouls:{us:S.tf.us[q],them:S.tf.them[q]},
-    to:{us:{full:3-S.to.us.full,s30:2-S.to.us.s30},them:{full:3-S.to.them.full,s30:2-S.to.them.s30}},arrow:S.arrow,
+    to:{us:{full:toMax('full')-S.to.us.full,s30:2-S.to.us.s30},them:{full:toMax('full')-S.to.them.full,s30:2-S.to.them.s30}},arrow:S.arrow,toMax:toMax('full'),oppColor:oppRaw(),ball:S.cur.side,clock:clkOn()&&S.clk?{t:Math.round(clkRem()*10)/10,run:!!S.clk.run,at:Date.now()}:null,on:luOn()&&S.lu&&S.lu.on.length===5?S.lu.on.map(n=>{const p=S.roster.find(x=>x.n===n);return {n,name:p?p.name:''};}):null,
     info:{date:S.info.date||'',site:S.info.site||'home',loc:S.info.loc||''},
     flow:{run:L.run,longest:L.longest,lead:L.lead,changes:L.changes,dry:L.dry,leadU:L.f?L.f.maxU:0,leadT:L.f?L.f.maxT:0,nChanges:L.f?L.f.changes:0},
     team:{O:team('O'),D:team('D')},per,avail,margin,coach:{us:cz('us'),them:cz('them')},
