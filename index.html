@@ -1073,8 +1073,8 @@ function foulType(kind){
 }
 function act(a){
   if(a==='ft'){closeSheets();openFT();return;}
-  if(a==='foul'){openFoul();return;}
-  if(a==='ob'){closeSheets();obOpen=true;render();try{$('obBox').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}return;}
+  if(a==='foul'){ if(clkOn()&&S.clk&&S.clk.run){clkStop('Foul');save();render();} openFoul();return;}
+  if(a==='ob'){closeSheets();obOpen=true; if(clkOn()&&S.clk&&S.clk.run){clkStop('Out of bounds');save();} render();try{$('obBox').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}return;}
   snap();
   if(['m2','m3','x2','x3','orb','drb','to'].includes(a)&&clkOn()&&S.clk&&!S.clk.run&&S.clk.t>0)clkStart(false);
   const c=S.cur; S.tag=null; S.foulFT=false;
@@ -1082,7 +1082,7 @@ function act(a){
   else if(a==='x2'||a==='x3'){c.ev.push(a);S.awaitReb=true;queueTag('cur',c.ev.length-1);}
   else if(a==='orb'){if(!S.awaitReb){hist.pop();toast('Log the miss first');return;}c.ev.push('orb');S.awaitReb=false;queueTag('cur',c.ev.length-1);}
   else if(a==='drb'){if(!S.awaitReb){hist.pop();toast('Log the miss first');return;}closeInto(S,c,'miss');queueTag(S.poss.length-1,'end');}
-  else if(a==='to'){clkStop(null,true);c.ev.push('to');const i=c.ev.length-1;closeInto(S,c,'to');queueTag(S.poss.length-1,i);}
+  else if(a==='to'){c.ev.push('to');const i=c.ev.length-1;closeInto(S,c,'to');queueTag(S.poss.length-1,i);}
   commit();
 }
 
