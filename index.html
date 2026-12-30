@@ -533,6 +533,9 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
 .occ .pmp,.ocbench .pmp{color:#1f8a3b}.occ .pmn{color:var(--def)}
 .ocbench{margin-top:8px}
 .plist .p.oncourt{box-shadow:inset 4px 0 0 var(--off)}
+.plist .p.bench{opacity:.6}
+.plbench{font:700 11px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#6b7480);margin:10px 2px 4px}
+.benchx{border-style:dashed!important;opacity:.85}
 .swrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sws{display:flex;gap:6px;flex-wrap:wrap}
 .sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.sw.on{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--ink)}
 #oppColor{width:44px;height:38px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
@@ -986,7 +989,8 @@ if(!S.us)S.us='FAIRMONT';
 ensureState();
 function save(){ if(viewKeep)return; if(S.clk&&S.track&&S.track.clock){ const r=Math.round(clkRem()*10)/10; for(let i=0;i<Math.min(6,S.feed.length);i++){ const f=S.feed[i]; if('ck' in f)break; f.ck=r; } } if(S.clk&&S.clk.pend){ const f=S.feed[0]; S.clk.why=f?(f.pid&&S.poss[f.pid-1]?(S.poss[f.pid-1].side==='O'?usName():S.opp)+': '+label(S.poss[f.pid-1]):f.txt):'Whistle'; S.clk.pend=false; } try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(S.final&&!S.sample)seasonUpsertSoon(); syncLiveSoon(); }
 function snap(){hist.push(JSON.stringify(S)); if(hist.length>300)hist.shift();}
-function commit(){save();render();}
+let plArm=null,plArmT=null;
+function commit(){benchOpen=false;save();render();}
 
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),1400);}
 
@@ -1016,8 +1020,8 @@ function obLose(){
 }
 function openFoul(){
   closeSheets(); $('ctWrap').hidden=false; $('ctUsC').textContent=usName()+' head coach'; $('ctUsB').textContent=usName()+' bench'; $('ctThC').textContent=S.opp+' coach'; $('ctThB').textContent=S.opp+' bench'; $('foulTitle').textContent='Foul on'; $('foulUsLab').hidden=false; $('foulRow').hidden=false; $('foulOppLab').hidden=false; $('foulOpp').parentElement.hidden=false;
-  $('foulRow').innerHTML=S.roster.map((p,i)=>`<button class="btn fchip ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-fi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f}${techs(p)?' ('+techs(p)+'T)':''}</small></button>`).join('');
-  $('foulRow').querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{$('foulSheet').hidden=true;foul(+b.dataset.fi,true);});
+  const drawFR=()=>{ $('foulRow').innerHTML=S.roster.map((p,i)=>floorOK(p)?`<button class="btn fchip ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-fi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f}${techs(p)?' ('+techs(p)+'T)':''}</small></button>`:'').join('')+benchChip('btn fchip');
+    $('foulRow').querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{$('foulSheet').hidden=true;foul(+b.dataset.fi,true);}); bindBench($('foulRow'),drawFR); }; drawFR();
   const oon=oppOn(); $('foulOppRow').hidden=!oon;
   if(oon){$('foulOppRow').innerHTML=oppR().map((p,i)=>`<button class="pchip ${(p.f||0)>=5?'out':''}" data-ofi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f||0}</small></button>`).join('');
     $('foulOppRow').querySelectorAll('[data-ofi]').forEach(b=>b.onclick=()=>{$('foulSheet').hidden=true;oppFoul(+b.dataset.ofi);});}
@@ -1139,8 +1143,14 @@ function answerTag(val){
   commit(); if(validN(val))toast('#'+val+' · '+SLOTNAME[sl.kind](sl.e));
 }
 function skipTag(){ if(!S.tag)return; locAsk=null; snap(); S.tag.fields.shift(); if(!S.tag.fields.length)S.tag=null; commit(); }
-function chipsHTML(sel,excl,attr,team){
-  return (team==='them'?oppR():S.roster).map(p=>p.n===excl?'':`<button class="pchip ${isOut(p)?'out':''} ${p.n===sel?'on':''}" ${attr}="${p.n}" aria-label="#${p.n} ${esc(p.name)}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())}</small></button>`).join('');
+let benchOpen=false;
+function onFloor(){ if(!luOn())return null; const L=luState(); return L.on.length===5?L.on:null; }
+function floorOK(p){ const on=onFloor(); return !on||benchOpen||on.includes(p.n); }
+function benchChip(cls){ const on=onFloor(); if(!on)return ''; return `<button class="${cls} benchx" data-bench="1"><b style="font-family:system-ui,sans-serif">${benchOpen?'−':'+'}</b><small>${benchOpen?'Floor only':'Bench'}</small></button>`; }
+function bindBench(el,redraw){ const b=el&&el.querySelector('[data-bench]'); if(b)b.onclick=e=>{e.stopPropagation(); benchOpen=!benchOpen; redraw();}; }
+function chipsHTML(sel,excl,attr,team,live){
+  const list=(team==='them'?oppR():S.roster).filter(p=>!live||team==='them'||floorOK(p)||p.n===sel);
+  return list.map(p=>p.n===excl?'':`<button class="pchip ${isOut(p)?'out':''} ${p.n===sel?'on':''}" ${attr}="${p.n}" aria-label="#${p.n} ${esc(p.name)}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())}</small></button>`).join('')+(live&&team!=='them'?benchChip('pchip'):'');
 }
 function renderTag(){
   if(!$('foulSheet').hidden){$('tagStrip').hidden=true;return;}
@@ -1166,8 +1176,8 @@ function renderTag(){
   }
   $('tagChips').className='pchips'; if(locAsk&&locAsk.where==='strip')locAsk=null;
   const excl=sl.field==='ast'?getTag(P,sl.key,'by'):undefined;
-  $('tagChips').innerHTML=chipsHTML(undefined,excl,'data-tagn',sl.team);
-  $('tagChips').querySelectorAll('[data-tagn]').forEach(b=>b.onclick=()=>answerTag(+b.dataset.tagn));
+  $('tagChips').innerHTML=chipsHTML(undefined,excl,'data-tagn',sl.team,true);
+  $('tagChips').querySelectorAll('[data-tagn]').forEach(b=>b.onclick=()=>answerTag(+b.dataset.tagn)); bindBench($('tagChips'),renderTag);
   const nl=NONELAB[sl.kind]; $('tagNone').hidden=!nl; if(nl)$('tagNone').textContent=nl;
 }
 const PZ=()=>({pts:0,fgm:0,fga:0,t3m:0,t3a:0,ftm:0,fta:0,oreb:0,dreb:0,ast:0,stl:0,tov:0,blk:0,chg:0,defl:0});
@@ -1358,7 +1368,7 @@ function renderFT(){
   $('ftCancel').textContent=f.k===0?'Cancel':'Stop here';
   $('ftTech').classList.toggle('sel',!!f.tech); $('ftTech').hidden=!!f.and1||!!f.fromMiss;
   const showSh=!!TRK().pts&&(S.cur.side==='O'||oppOn()); $('ftShoot').hidden=!showSh;
-  if(showSh){$('ftShootChips').innerHTML=chipsHTML(f.by,undefined,'data-shn',S.cur.side==='O'?'us':'them');$('ftShootChips').querySelectorAll('[data-shn]').forEach(b=>b.onclick=()=>setShooter(+b.dataset.shn));}
+  if(showSh){$('ftShootChips').innerHTML=chipsHTML(f.by,undefined,'data-shn',S.cur.side==='O'?'us':'them',true);$('ftShootChips').querySelectorAll('[data-shn]').forEach(b=>b.onclick=()=>setShooter(+b.dataset.shn)); bindBench($('ftShootChips'),renderFT);}
 }
 let ftAnd=false;
 function openFTOld(and1){
@@ -1393,8 +1403,8 @@ function recThemFoul(pi){ const q=Math.min(S.period,3); S.tf.them[q]++; pfAdd('t
 let huMode=null;
 function huOpen(k){ if(k==='chg'&&(S.cur.side!=='D'||S.ft)){toast('Charges happen when '+S.opp+' has the ball');return;}
   closeSheets(); huMode=k; $('huTitle').textContent=k==='chg'?'Charge taken. Who took it?':'Deflection. Who got it?';
-  $('huChips').innerHTML=S.roster.filter(p=>!isOut(p)).map(p=>`<button class="btn fchip" data-hu="${p.n}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())}</small></button>`).join('');
-  $('huChips').querySelectorAll('[data-hu]').forEach(b=>b.onclick=()=>huDo(+b.dataset.hu));
+  const drawHu=()=>{ $('huChips').innerHTML=S.roster.filter(p=>!isOut(p)&&floorOK(p)).map(p=>`<button class="btn fchip" data-hu="${p.n}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())}</small></button>`).join('')+benchChip('btn fchip');
+  $('huChips').querySelectorAll('[data-hu]').forEach(b=>b.onclick=()=>huDo(+b.dataset.hu)); bindBench($('huChips'),drawHu); }; drawHu();
   $('huBox').hidden=false; $('tagStrip').hidden=true; try{$('huBox').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){} }
 function huDo(by){
   const k=huMode; huMode=null; $('huBox').hidden=true; if(!k)return; snap();
@@ -1430,8 +1440,8 @@ function and1Start(){
   $('foulTitle').textContent='And-1: who fouled?';
   $('ctWrap').hidden=true; $('foulUsLab').hidden=weScored; $('foulRow').hidden=weScored; $('foulOppLab').hidden=!weScored; $('foulOppRow').hidden=!(weScored&&oppOn()); $('foulOpp').parentElement.hidden=!weScored;
   if(!weScored){ $('foulUsLab').textContent=usName()+': tap the player who fouled';
-    $('foulRow').innerHTML=S.roster.map((p,i)=>`<button class="btn fchip ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-fi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f}</small></button>`).join('');
-    $('foulRow').querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{ $('foulSheet').hidden=true; and1Mode=false; snap(); recUsFoul(+b.dataset.fi); and1FT(true); }); }
+    const drawA1=()=>{ $('foulRow').innerHTML=S.roster.map((p,i)=>floorOK(p)?`<button class="btn fchip ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-fi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f}</small></button>`:'').join('')+benchChip('btn fchip');
+    $('foulRow').querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{ $('foulSheet').hidden=true; and1Mode=false; snap(); recUsFoul(+b.dataset.fi); and1FT(true); }); bindBench($('foulRow'),drawA1); }; drawA1(); }
   else { $('foulOpp').textContent=S.opp+' team foul';
     $('foulOppRow').innerHTML=oppR().map((p,i)=>`<button class="pchip" data-ofi="${i}"><b>${p.n}</b><small>${esc(p.name.split(' ').pop())} · ${p.f||0}</small></button>`).join('');
     $('foulOppRow').querySelectorAll('[data-ofi]').forEach(b=>b.onclick=()=>{ $('foulSheet').hidden=true; and1Mode=false; snap(); recThemFoul(+b.dataset.ofi); and1FT(true); }); }
@@ -2764,8 +2774,11 @@ function render(){
   const pline=n=>{const r=PSall[n],t=TRK(); if(!r)return ''; const a=[];
     if(t.pts)a.push(r.pts+' pts'); if(t.reb)a.push((r.oreb+r.dreb)+' reb'); if(t.ast&&r.ast)a.push(r.ast+' ast'); if(t.stl&&r.stl)a.push(r.stl+' stl'); if(t.to&&r.tov)a.push(r.tov+' to');
     return a.length?`<small>${a.join(' · ')}</small>`:'';};
-  $('plist').innerHTML=S.roster.map((p,i)=>`<button class="p ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-i="${i}"><span class="no">${p.n}</span><span class="nm">${esc(p.name)}${isOut(p)?`<small class="whyout">${outWhy(p)}</small>`:techs(p)?`<small class="techline">1 technical</small>`:''}${pline(p.n)}</span><span class="dots">${dotsHTML(p)}</span></button>`).join('');
-  $('plist').querySelectorAll('.p').forEach(b=>b.onclick=()=>foul(+b.dataset.i));
+  const flo=onFloor(), ord=S.roster.map((p,i)=>[p,i]).sort((a,b)=>flo?((flo.includes(b[0].n)?1:0)-(flo.includes(a[0].n)?1:0))||a[1]-b[1]:a[1]-b[1]);
+  $('plist').innerHTML=ord.map(([p,i],k)=>(flo&&k===5?'<div class="plbench">Bench</div>':'')+`<button class="p${flo&&!flo.includes(p.n)?' bench':''} ${isOut(p)?'out':p.f===4||techs(p)===1?'f4':p.f===3?'f3':''}" data-i="${i}"><span class="no">${p.n}</span><span class="nm">${esc(p.name)}${isOut(p)?`<small class="whyout">${outWhy(p)}</small>`:techs(p)?`<small class="techline">1 technical</small>`:''}${pline(p.n)}</span><span class="dots">${dotsHTML(p)}</span></button>`).join('');
+  $('plist').querySelectorAll('.p').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i, p=S.roster[i], fl=onFloor();
+    if(fl&&p&&!fl.includes(p.n)&&!fixMode&&plArm!==i){ plArm=i; clearTimeout(plArmT); plArmT=setTimeout(()=>{plArm=null;},3000); toast('#'+p.n+' is on the bench. Tap again to give the foul'); return; }
+    plArm=null; foul(i); });
   if(luOn()){ const on=luState().on; $('plist').querySelectorAll('.p').forEach(b=>{const p=S.roster[+b.dataset.i]; b.classList.toggle('oncourt',!!p&&on.includes(p.n));}); }
   renderOnCourt();
   $('fixBtn').classList.toggle('on',fixMode);
