@@ -508,13 +508,11 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
 .gclk.stop{color:#ffb347}.gclk.run{color:#7be495}
 .arow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}.arow .tcmini{margin-top:0}
 .cbar{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:8px}
-.cbar.stop{padding:8px;background:#fff4e5;border:2px solid var(--warn)}
-.cbar.stop .why{flex:1 1 150px;min-width:0;font-weight:700;color:#7a4300;font-size:13px;line-height:1.25}.cbar.stop .why b{font-size:17px;font-variant-numeric:tabular-nums}.cbar.stop .why span{font-weight:600}
-.cbar .n{border:1px solid #e9b26b;background:#fff;color:#7a4300;border-radius:8px;font:800 14px/1.1 inherit;min-width:46px;min-height:48px;padding:0 8px;cursor:pointer}
+.cbar.stop{padding:4px 6px 4px 10px;background:#fff4e5;border:1.5px solid var(--warn);flex-wrap:nowrap}
+.cbar.stop .why{flex:1;min-width:0;font-weight:700;color:#7a4300;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbar.stop .why b{font-size:14px;font-variant-numeric:tabular-nums}
+.cbar .n{flex:none;border:1px solid #e9b26b;background:#fff;color:#7a4300;border-radius:6px;font:800 13px/1 inherit;min-width:42px;min-height:38px;padding:0 8px;cursor:pointer}
 .cbar .n.wide{background:#e8f6ec;border-color:#9fd3ae;color:#145c28}
-.cbar .go{flex:1 1 180px;min-height:56px;border:0;border-radius:8px;background:var(--warn);color:#fff;font:800 17px/1 inherit;letter-spacing:.06em;cursor:pointer;animation:ckp 1.4s ease-in-out infinite}
-@keyframes ckp{0%,100%{box-shadow:0 0 0 0 rgba(224,123,0,.6)}50%{box-shadow:0 0 0 8px rgba(224,123,0,0)}}
-@media (prefers-reduced-motion:reduce){.cbar .go{animation:none}}
+.cbar .go{flex:none;min-height:38px;min-width:52px;border:0;border-radius:6px;background:var(--warn);color:#fff;font:800 15px/1 inherit;padding:0 12px;cursor:pointer}
 .cbar.run{padding:4px 6px 4px 10px;background:rgba(123,228,149,.12);color:#7be495;font-weight:700;font-size:12px}
 .cbar.run .dot{width:8px;height:8px;border-radius:50%;background:#7be495}.cbar.run .tx{flex:1;min-width:0}
 .cbar.run button{border:1px solid rgba(123,228,149,.5);background:transparent;color:#7be495;border-radius:6px;font:700 12px/1 inherit;min-height:36px;padding:0 12px;cursor:pointer}
@@ -538,6 +536,18 @@ textarea{min-height:170px;font-variant-numeric:tabular-nums}
 .swrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sws{display:flex;gap:6px;flex-wrap:wrap}
 .sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.sw.on{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--ink)}
 #oppColor{width:44px;height:38px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+.subbox{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.subhd{display:flex;justify-content:space-between;align-items:baseline}.subhd b{font-size:15px;color:var(--ink)}.subhd b.warn{color:var(--warn)}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.subp{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 4px;min-height:70px;font:inherit;cursor:pointer;text-align:center}
+.subp b{display:block;font-size:22px;line-height:1}.subp span{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.subp small{display:block;font-size:10.5px;font-weight:800;color:var(--muted);min-height:13px}
+.subp.on{background:var(--navy);border-color:var(--navy);color:#fff}.subp.on small{color:#c9d2e0}
+.subp.in{box-shadow:0 0 0 3px #1f8a3b}.subp.in small{color:#9be3b0}.subp.out{border-color:var(--warn);border-style:dashed}.subp.out small{color:var(--warn)}
+.subwhen{display:flex;flex-direction:column;gap:4px;margin-top:14px;font-size:13px;font-weight:700;color:var(--ink);text-transform:none;letter-spacing:0}
+.subwhen select{min-height:44px;font-size:14px}
+.subact{display:flex;gap:10px;margin-top:14px}.subact button{flex:1;min-height:52px;border-radius:10px;font:800 16px/1 inherit;cursor:pointer}
+.subx{border:1px solid var(--line);background:var(--bg);color:var(--ink)}.subok{border:0;background:var(--navy);color:#fff}.subok:disabled{opacity:.4;cursor:not-allowed}
+.subsb{background:var(--warn)!important;border-color:var(--warn)!important;color:#fff!important}
 .clkcfg{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 6px;font-size:13px;color:var(--ink)}.clkcfg label{display:flex;align-items:center;gap:6px;font-weight:600;text-transform:none;letter-spacing:0;margin:0}
 .clkcfg input{width:64px;min-height:40px}
 
@@ -909,7 +919,7 @@ details.nrmore>summary{cursor:pointer;padding:14px 16px;font-weight:700;color:va
 <script>
 (function(){
 const KEY='fbBenchTracker.v1';
-const ROSTER=[[0,'Jaion Walker'],[1,'Ashton Adams'],[2,'Hudson Lane'],[3,'Cayden Brown'],[4,'Reagan Heffner'],[5,'Vinny Seaton'],[10,'Carter Loyd'],[11,'Jadney Kasule'],[12,'Quentin Bray'],[15,'Theo VonHandorf'],[21,''],[23,'Eli Caldwell'],[24,'Jayden McGraw'],[25,'Eli Wade'],[30,'Jayce McGraw']];
+const ROSTER=[[0,'Jaion Walker'],[1,'Cayden Brown'],[2,'Hudson Lane'],[3,'Ashton Adams'],[4,'Reagan Heffner'],[5,'Vinny Seaton'],[10,'Carter Loyd'],[11,'Jadney Kasule'],[12,'Quentin Bray'],[15,'Theo VonHandorf'],[21,''],[23,'Eli Caldwell'],[24,'Jayden McGraw'],[25,'Eli Wade'],[30,'Jayce McGraw']];
 // Earlier default roster. A saved roster that still matches it gets swapped for the new default once.
 const OLD_ROSTER='0 Nolan Stringer|1 Kaden Ralston|2 Kaleb Moore|3 Ashton Adams|4 Frank Mugisha|5 Kam Thornton|10 Carter Loyd|11 Sawyer Newman|12 Jadney Kasule|15 Jaxen Overfield|21 Chase Cordelle|23 Jaden Hawker|24 Jayden McGraw|25 Cayden Brown|30 Brett Hilty';
 const PER=['Q1','Q2','Q3','Q4','OT'];
@@ -969,6 +979,7 @@ function label(p){ return labelParts(p).join(', ')+(p.pts?'  (+'+p.pts+')':''); 
 let S, hist=[];
 try{const raw=localStorage.getItem(KEY); S=raw?JSON.parse(raw):null;}catch(e){S=null}
 if(!S)S=sample();
+try{ if(S&&Array.isArray(S.roster)&&S.roster.map(p=>p.n+' '+p.name).join('|')==='0 Jaion Walker|1 Ashton Adams|2 Hudson Lane|3 Cayden Brown|4 Reagan Heffner|5 Vinny Seaton|10 Carter Loyd|11 Jadney Kasule|12 Quentin Bray|15 Theo VonHandorf|21 |23 Eli Caldwell|24 Jayden McGraw|25 Eli Wade|30 Jayce McGraw'){ S.roster.forEach(p=>{ if(p.n===1)p.name='Cayden Brown'; else if(p.n===3)p.name='Ashton Adams'; }); } }catch(e){}
 try{ if(S&&Array.isArray(S.roster)&&S.roster.map(p=>p.n+' '+p.name).join('|')===OLD_ROSTER){ const f={}; S.roster.forEach(p=>f[p.n]=p.f||0); S.roster=ROSTER.map(([n,name])=>({n,name,f:f[n]||0})); if(S.starters)S.starters.us=(S.starters.us||[]).filter(n=>S.roster.some(p=>p.n===n)); localStorage.setItem(KEY,JSON.stringify(S)); } }catch(e){}
 if(!S.us)S.us='FAIRMONT';
 ensureState();
@@ -1060,7 +1071,7 @@ function act(a){
   if(a==='foul'){openFoul();return;}
   if(a==='ob'){closeSheets();obOpen=true;render();try{$('obBox').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}return;}
   snap();
-  if(['m2','m3','x2','x3','orb','drb'].includes(a)&&clkOn()&&S.clk&&!S.clk.run&&S.clk.t>0)clkStart(true);
+  if(['m2','m3','x2','x3','orb','drb','to'].includes(a)&&clkOn()&&S.clk&&!S.clk.run&&S.clk.t>0)clkStart(false);
   const c=S.cur; S.tag=null; S.foulFT=false;
   if(a==='m2'||a==='m3'){c.ev.push(a);const i=c.ev.length-1;closeInto(S,c,'score');queueTag(S.poss.length-1,i);}
   else if(a==='x2'||a==='x3'){c.ev.push(a);S.awaitReb=true;queueTag('cur',c.ev.length-1);}
@@ -2624,13 +2635,13 @@ function luAdd(n){ const L=luState(); if(L.on.includes(n)){ snap(); L.on=L.on.fi
   snap(); L.on.push(n); if(L.on.length===5){ L.q=S.period; L.t=clkOn()?clkRem():null; if(!S.poss.length&&!S.cur.ev.length)S.starters.us=L.on.slice(); } commit(); }
 function renderOnCourt(){
   const w=$('ocWrap'); if(!w)return; w.hidden=!luOn(); if(!luOn())return;
-  const L=luState(), st=luStats(), canSub=!clkOn()||!S.clk||!S.clk.run, nm=p=>esc(p.name.split(' ').pop());
+  const L=luState(), st=luStats(), canSub=true, nm=p=>esc(p.name.split(' ').pop());
   if(L.on.length<5){
     w.innerHTML=`<div class="ochd"><h2 class="h" style="margin:0">On court <small>${L.on.length}/5</small></h2><small class="ocnote">Tap your 5 players on the floor</small></div>
      <div class="pchips">${S.roster.map(p=>`<button class="pchip ${L.on.includes(p.n)?'on':''}" data-oca="${p.n}"><b>${p.n}</b><small>${nm(p)}</small></button>`).join('')}</div>`;
     w.querySelectorAll('[data-oca]').forEach(b=>b.onclick=()=>luAdd(+b.dataset.oca)); return; }
   const P=n=>S.roster.find(x=>x.n===n)||{n,name:'#'+n};
-  const hint=subOut!=null?`Who comes in for #${subOut}?`:canSub?'Tap a player to sub them out':'Subs wait for a dead ball';
+  const hint=subOut!=null?`Who comes in for #${subOut}?`:'Tap a player to sub them out, or use Subs on the scoreboard';
   w.innerHTML=`<div class="ochd"><h2 class="h" style="margin:0">On court</h2><small class="ocnote ${subOut!=null?'hot':''}">${hint}</small></div>
    <div class="ocfive">${L.on.map(n=>{const p=P(n),v=st.pm[n]||0;return `<button class="occ ${subOut===n?'sel':''}" data-oc="${n}"><b>${n}</b><span>${nm(p)}</span><small class="${v>0?'pmp':v<0?'pmn':''}">${pmTxt(v)}${clkOn()?' · '+fmtMin(st.min[n]):''}</small></button>`;}).join('')}</div>
    ${subOut!=null?`<div class="pchips ocbench">${S.roster.filter(p=>!L.on.includes(p.n)).map(p=>`<button class="pchip ${isOut(p)?'out':''}" data-oi="${p.n}"><b>${p.n}</b><small>${nm(p)} ${pmTxt(st.pm[p.n]||0)}</small></button>`).join('')}<button class="pchip" data-ox="1"><b>✕</b><small>Cancel</small></button></div>`:''}`;
@@ -2638,16 +2649,52 @@ function renderOnCourt(){
   w.querySelectorAll('[data-oi]').forEach(b=>b.onclick=()=>luSub(subOut,+b.dataset.oi));
   const x=w.querySelector('[data-ox]'); if(x)x.onclick=()=>{subOut=null;renderOnCourt();};
 }
+
+/* Subs sheet: swap any number of players at once, now or after an earlier play */
+let subSel=null, subAfter='now';
+function openSubs(){ const L=luState(); subSel=L.on.slice(); subAfter='now'; let sh=$('subSheet');
+  if(!sh){ sh=document.createElement('div'); sh.id='subSheet'; sh.className='ckwrap'; document.body.appendChild(sh);
+    sh.addEventListener('click',e=>{ if(e.target===sh){sh.hidden=true;return;}
+      const b=e.target.closest('[data-sp]'); if(b){ const n=+b.dataset.sp; if(subSel.includes(n))subSel=subSel.filter(x=>x!==n); else if(subSel.length<5)subSel.push(n); else {toast('5 already on. Tap someone to take them off first');return;} drawSubs(); return; }
+      if(e.target.closest('#subX')){sh.hidden=true;return;}
+      if(e.target.closest('#subOk')){ applySubs(); return; } });
+    sh.addEventListener('change',e=>{ if(e.target.id==='subWhen')subAfter=e.target.value; }); }
+  drawSubs(); sh.hidden=false; }
+function subPlays(){ // recent closed possessions to pick from
+  return S.poss.map((p,i)=>({p,i})).slice(-10).reverse(); }
+function drawSubs(){ const sh=$('subSheet'), L=luState(), st=luStats(), nm=p=>esc(p.name.split(' ').pop());
+  const outs=L.on.filter(n=>!subSel.includes(n)), ins=subSel.filter(n=>!L.on.includes(n)), ok=subSel.length===5&&(outs.length>0||L.on.length<5);
+  const opts=['<option value="now">Just now</option>'].concat(subPlays().map(({p,i})=>`<option value="${i}" ${String(i)===String(subAfter)?'selected':''}>After: ${esc(perName(p.q))}${p.ck!=null?' '+fmtClk(p.ck):''} · ${esc((p.side==='O'?usName():S.opp)+': '+label(p)).slice(0,60)}</option>`)).join('');
+  sh.innerHTML=`<div class="ckbox subbox" role="dialog" aria-label="Substitutions"><div class="subhd"><h3>Who's on the court</h3><b class="${subSel.length===5?'':'warn'}">${subSel.length} of 5</b></div>
+   <p>Tap players to put them on or take them off. Navy = on the court.</p>
+   <div class="subgrid">${S.roster.map(p=>{const on=subSel.includes(p.n), was=L.on.includes(p.n), v=st.pm[p.n];return `<button class="subp ${on?'on':''} ${on&&!was?'in':''} ${!on&&was?'out':''}" data-sp="${p.n}"><b>${p.n}</b><span>${nm(p)}</span><small>${on&&!was?'IN':!on&&was?'OUT':v!=null?pmTxt(v):''}</small></button>`;}).join('')}</div>
+   ${L.on.length===5?`<label class="subwhen">When did it happen? <select id="subWhen">${opts}</select></label>`:''}
+   <div class="subact"><button class="subx" id="subX">Cancel</button><button class="subok" id="subOk" ${ok?'':'disabled'}>${outs.length?`Sub ${ins.length} in, ${outs.length} out`:L.on.length<5?'Set lineup':'No change'}</button></div></div>`; }
+function applySubs(){ const L=luState(); if(subSel.length!==5)return; const old=L.on.slice(), outs=old.filter(n=>!subSel.includes(n)), ins=subSel.filter(n=>!old.includes(n));
+  const sh=$('subSheet'); if(sh)sh.hidden=true;
+  if(old.length<5){ snap(); L.on=subSel.slice(); L.q=S.period; L.t=clkOn()?clkRem():null; if(!S.poss.length&&!S.cur.ev.length)S.starters.us=L.on.slice(); commit(); return; }
+  if(!outs.length)return;
+  snap(); luClose(); const swap=on=>on.map(n=>{const k=outs.indexOf(n);return k>=0?ins[k]:n;});
+  let when='';
+  if(subAfter!=='now'){ const k=+subAfter, P=S.poss[k];
+    for(let i=k+1;i<S.poss.length;i++){ const p=S.poss[i]; if(p.on)p.on=swap(p.on); }
+    if(S.cur.on)S.cur.on=swap(S.cur.on);
+    if(clkOn()&&P&&P.q===S.period&&P.ck!=null){ const d=Math.max(0,P.ck-clkRem()); if(d>0){ outs.forEach(n=>S.min[n]=Math.max(0,(S.min[n]||0)-d)); ins.forEach(n=>S.min[n]=(S.min[n]||0)+d); const ko=luKey(old), kn=luKey(subSel); S.luSec[ko]=Math.max(0,(S.luSec[ko]||0)-d); S.luSec[kn]=(S.luSec[kn]||0)+d; } }
+    when=' (after '+perName(P.q)+(P.ck!=null?' '+fmtClk(P.ck):'')+')';
+  } else if(S.cur.ev.length&&!S.cur.on)S.cur.on=old.slice();
+  L.on=subSel.slice(); subOut=null;
+  const nm=n=>{const p=S.roster.find(x=>x.n===n);return '#'+n+(p?' '+p.name.split(' ').pop():'');};
+  const [u,t]=score(S); S.feed.unshift({q:S.period,txt:'Sub: '+ins.map(nm).join(', ')+' in for '+outs.map(nm).join(', ')+when,sc:u+'-'+t});
+  commit(); toast(ins.length+' in, '+outs.length+' out'+when); }
 // clock UI
 function clkMidHTML(){ if(!clkOn())return ''; const c=ensureClk(); return `<button class="gclk ${c.run?'run':'stop'}" id="gclk" aria-label="Game clock ${fmtClk(clkRem())}. Tap to set the time">${fmtClk(clkRem())}</button>`; }
 function clkBarHTML(){ if(!clkOn())return ''; const c=ensureClk();
-  if(c.run){ const late=c.late&&Date.now()-c.late<9000;
-    return `<div class="cbar run"><span class="dot"></span><span class="tx">${late?'Clock started from your last play. Started late?':'Clock running'}</span>${late?'<button id="cFix">Fix time</button>':''}<button id="cStop">Stop</button></div>`; }
+  if(c.run)return `<div class="cbar run"><span class="dot"></span><span class="tx">Clock running</span><button id="cStop">Stop</button></div>`;
   const end=c.t<=0, nextQ=S.period<3?PER[S.period+1]:'OT'+((S.period>=4?(S.otN||1)+1:1)>1?((S.period>=4?(S.otN||1)+1:1)):'');
-  return `<div class="cbar stop"><div class="why">⏸ <b>${fmtClk(c.t)}</b> ${perName(S.period)}<br><span>${esc(c.why||'Clock stopped')}</span></div>
-   ${c.steal?'<button class="n wide" id="cSteal">Steal: clock never stopped</button>':''}
-   <button class="n" id="cM1" aria-label="Minus one second">−1</button><button class="n" id="cP1" aria-label="Plus one second">+1</button><button class="n set" id="cSet">Set time</button>
-   ${end?`<button class="go" id="cNext">Start ${nextQ} ▶</button>`:'<button class="go" id="cGo">▶ START CLOCK</button>'}</div>`; }
+  return `<div class="cbar stop"><span class="why">⏸ <b>${fmtClk(c.t)}</b> ${perName(S.period)} · ${esc(c.why||'Clock stopped')}</span>
+   ${c.steal?'<button class="n wide" id="cSteal">Steal: never stopped</button>':''}
+   <button class="n" id="cM1" aria-label="Minus one second">−1</button><button class="n" id="cP1" aria-label="Plus one second">+1</button><button class="n" id="cSet">Set</button>
+   ${end?`<button class="go" id="cNext">Start ${nextQ} ▶</button>`:'<button class="go" id="cGo" aria-label="Start clock now. It also starts on its own with your next play">▶</button>'}</div>`; }
 function bindClk(){ if(!clkOn())return; const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('gclk',openClkSheet); on('cSet',openClkSheet); on('cFix',()=>{snap();clkStop('Fixing the time');commit();openClkSheet();});
   on('cStop',()=>{snap();clkStop('Whistle');commit();});
@@ -2699,12 +2746,12 @@ function render(){
   $('board').innerHTML=`
     <div class="team"><div class="score">${u}</div><div style="min-width:0"><div class="tname">${esc(usName())}</div><div class="tsub">Fouls ${S.tf.us[q]}${S.tf.them[q]>=5?' · we shoot bonus':''}</div></div></div>
     <div class="mid">${clkMidHTML()}<div class="periods">${PER.map((p,i)=>`<button data-p="${i}" class="${i===S.period?'on':''}">${i===4?perName(4):p}</button>`).join('')}</div>
-      <div class="arow"><button class="arrow" id="arrow" aria-label="Possession arrow, tap to flip">${S.arrow==='us'?'◀ ARROW':'ARROW ▶'}</button><button class="tcmini" id="tcMini">Timeout card</button></div>${S.final?'<div class="finaltag">FINAL</div>':''}</div>
+      <div class="arow"><button class="arrow" id="arrow" aria-label="Possession arrow, tap to flip">${S.arrow==='us'?'◀ ARROW':'ARROW ▶'}</button><button class="tcmini" id="tcMini">Timeout card</button>${luOn()?'<button class="tcmini subsb" id="subsB">Subs</button>':''}</div>${S.final?'<div class="finaltag">FINAL</div>':''}</div>
     <div class="team r"><div style="min-width:0"><div class="tname">${esc(S.opp)}</div><div class="tsub">Fouls ${S.tf.them[q]}${S.tf.us[q]>=5?' · they shoot bonus':''}</div></div><div class="score">${t}</div></div>
     <div class="tobar">${[['us','full'],['us','s30'],['them','full'],['them','s30']].map(([k,kind])=>{const left=toMax(kind)-S.to[k][kind];
       return `<button class="${k==='us'?'us':'th'}" data-tb="${k}|${kind}" ${left?'':'disabled'}>${esc((k==='us'?usName():S.opp).slice(0,12))} ${kind==='full'?'full TO':'30 TO'}<small>${left} left</small></button>`;}).join('')}</div>${clkBarHTML()}`;
   $('board').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPeriod(+b.dataset.p));
-  $('tcMini').onclick=openCard;
+  $('tcMini').onclick=openCard; if($('subsB'))$('subsB').onclick=openSubs;
   $('board').querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{const [k,kind]=b.dataset.tb.split('|'); if(toMax(kind)-S.to[k][kind]>0)timeout(k,kind);});
   bindClk();
   $('arrow').onclick=()=>{snap();flipArrow();commit();toast('Arrow now to '+tName(S.arrow));};
