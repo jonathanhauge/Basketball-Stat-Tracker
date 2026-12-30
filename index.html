@@ -944,6 +944,7 @@ function sample(){
   s.tf.us=[4,3,0,0]; s.tf.them=[2,1,0,0]; s.pf={us:s.tf.us.slice(),them:s.tf.them.slice()}; s.to.us.full=1; s.to.them.s30=1;
   s.feed.unshift({q:0,txt:'Timeout Miamisburg (30s)',sc:'9-5'});
   s.feed.unshift({q:1,txt:'Timeout FAIRMONT (full)',sc:'17-10'});
+  s.track={sq:true,clock:true,lineup:true,sv:2}; s.starters.us=[0,1,2,3,11]; s.lu={on:[0,1,2,3,11],q:1,t:null}; s.clk={t:312,run:false,at:0,why:'Timeout FAIRMONT (full)'};
   return s;
 }
 function endOf(ev){const l=ev[ev.length-1];return l==='to'?'to':(l.startsWith('m')||(l.startsWith('ft')&&!ftMiss(l)))?'score':'miss';}
@@ -978,7 +979,7 @@ function label(p){ return labelParts(p).join(', ')+(p.pts?'  (+'+p.pts+')':''); 
 
 let S, hist=[];
 try{const raw=localStorage.getItem(KEY); S=raw?JSON.parse(raw):null;}catch(e){S=null}
-if(!S)S=sample();
+if(!S||(S.sample&&!(S.track&&S.track.sv===2)))S=sample();
 try{ if(S&&Array.isArray(S.roster)&&S.roster.map(p=>p.n+' '+p.name).join('|')==='0 Jaion Walker|1 Ashton Adams|2 Hudson Lane|3 Cayden Brown|4 Reagan Heffner|5 Vinny Seaton|10 Carter Loyd|11 Jadney Kasule|12 Quentin Bray|15 Theo VonHandorf|21 |23 Eli Caldwell|24 Jayden McGraw|25 Eli Wade|30 Jayce McGraw'){ S.roster.forEach(p=>{ if(p.n===1)p.name='Cayden Brown'; else if(p.n===3)p.name='Ashton Adams'; }); } }catch(e){}
 try{ if(S&&Array.isArray(S.roster)&&S.roster.map(p=>p.n+' '+p.name).join('|')===OLD_ROSTER){ const f={}; S.roster.forEach(p=>f[p.n]=p.f||0); S.roster=ROSTER.map(([n,name])=>({n,name,f:f[n]||0})); if(S.starters)S.starters.us=(S.starters.us||[]).filter(n=>S.roster.some(p=>p.n===n)); localStorage.setItem(KEY,JSON.stringify(S)); } }catch(e){}
 if(!S.us)S.us='FAIRMONT';
@@ -3351,7 +3352,7 @@ render();
   const brd=document.getElementById('board'); if(brd)brd.after(chip);
   function show(state,msg){chip.hidden=false;chip.className='offchip '+state;txt.textContent=msg;}
   if(!('serviceWorker' in navigator)||!('caches' in window)){show('bad','Offline not supported in this browser');return;}
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const hadSW=!!navigator.serviceWorker.controller; let swRl=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!hadSW||swRl)return; swRl=true; try{save();}catch(e){} location.reload(); }); navigator.serviceWorker.register('sw.js').then(rg=>{ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible')rg.update().catch(()=>{}); }); }).catch(()=>{});
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
   async function ready(){
     const keys=(await caches.keys()).filter(k=>k.startsWith('bench-tracker-'));
